@@ -2,29 +2,24 @@ package src.main.java.scenarios;
 
 public abstract class  Scenario {
     public abstract String getName();
+    public abstract void initiate();
 
     //Construction Costs and Emissions
-
-    //Costs
     public abstract int getConstructionCosts();
-    abstract int calculateShellConstructionCosts();
-    abstract int calculateFinishingConstructionCosts();
-
-    //Emissions
     public abstract int getConstructionEmissions();
-    abstract int calculateShellConstructionEmissions();
-    abstract int calculateFinishingConstructionEmissions();
+
 
 
     //Renovations
     public abstract int getRenovationCosts();
     public abstract int getRenovationEmissions();
-    public abstract int getNegativeCO2EmissionsFromReuse();
     public abstract int getSatisfactionIncrease();
+    public abstract int getRenovationWaste();
 
 
     // Operating Costs
-    public abstract int getOperatingEnergyConsumption();
+    public abstract int getOperatingEmissions();
+    public abstract int getOperatingCosts();
 
 
     // Other Metrics
@@ -33,9 +28,10 @@ public abstract class  Scenario {
 
 
     // Demolition
-    public abstract int getNegativeEmissionsFromDemolitionReuse();
     public abstract int getDemolitionCosts();
     public abstract int getDemolitionEmissions();
+    public abstract int getDemolitionWaste();
+
 
 
     // Satisfaction
