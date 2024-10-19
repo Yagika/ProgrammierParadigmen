@@ -1,4 +1,4 @@
-﻿import src.main.java.simulation.Simulation;
+import src.main.java.simulation.Simulation;
 
 public class Test {
     public static void main(String[] args) {

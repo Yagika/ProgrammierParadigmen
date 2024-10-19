@@ -1,4 +1,4 @@
-﻿package src.main.java.statistics;
+package src.main.java.statistics;
 
 public class Statistics {
     public void calculate() {

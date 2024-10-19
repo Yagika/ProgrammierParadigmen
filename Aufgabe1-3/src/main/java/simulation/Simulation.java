@@ -1,4 +1,4 @@
-﻿package src.main.java.simulation;
+package src.main.java.simulation;
 
 public class Simulation {
     public void run() {

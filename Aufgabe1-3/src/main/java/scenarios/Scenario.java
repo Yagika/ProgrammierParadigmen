@@ -1,4 +1,4 @@
-﻿package src.main.java.scenarios;
+package src.main.java.scenarios;
 
 public class Scenario {
     public void execute() {
