@@ -6,10 +6,14 @@
 import src.main.java.statistics.Statistics;
 
 public class StatisticsTest {
+
+
     //@Test
     public void testCalculate() {
         Statistics statistics = new Statistics();
         statistics.calculate();
         //assertTrue(true); // Platzhalter für echte Assertions
     }
+
+
 }

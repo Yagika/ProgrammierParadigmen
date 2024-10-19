@@ -1,6 +1,7 @@
 package src.main.java.scenarios;
 
 import src.main.java.scenarios.Scenario;
+import src.main.java.statistics.Statistics;
 
 /**
  * Represents a minimal construction scenario.
@@ -9,6 +10,7 @@ import src.main.java.scenarios.Scenario;
  */
 public class MinimalScenario extends Scenario {
 
+    Statistics statistics = new Statistics();
     // Name of the scenario
     String name = "Minimal-Scenario";
 
@@ -18,7 +20,7 @@ public class MinimalScenario extends Scenario {
     //Returns the name of the scenario.
     @Override
     public String getName() {
-        return null;
+        return name;
     }
 
     /**
@@ -33,20 +35,20 @@ public class MinimalScenario extends Scenario {
     //Returns the construction costs associated with this scenario.
     @Override
     public int getConstructionCosts() {
-        return 0;
+        return statistics.calculateRandomNumberWithDeviation(100000, 650) * numberOfResidents;// ö: 125000 h: 150000
     }
 
 
     //Returns the construction emissions.
     @Override
     public int getConstructionEmissions() {
-        return 0;
+        return statistics.calculateRandomNumberWithDeviation(200, 15) * numberOfResidents; // ö: 120/10 h: 100/5
     }
 
     //Returns the renovation costs for this scenario.
     @Override
     public int getRenovationCosts() {
-        return 0;
+        return statistics.calculateRandomNumberWithDeviation(17500 , 1500) * numberOfResidents;//ö: 22500/2000 h:30000/3000
     }
 
     // Calculates the emissions for the finishing work.
@@ -88,7 +90,7 @@ public class MinimalScenario extends Scenario {
     //Returns the lifetime of the building
     @Override
     public int getLifetime() {
-        return 0;
+        return 50;
     }
 
 
@@ -121,5 +123,6 @@ public class MinimalScenario extends Scenario {
     public int getAverageSatisfactionDeclinePerYear() {
         return 0;
     }
+
 
 }
