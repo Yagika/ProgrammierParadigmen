@@ -1,5 +1,10 @@
 package src.main.java.scenarios;
 
+/**
+ * This class models an ecological scenario.
+ * It extends the abstract class Scenario, which acts as a foundation for different types of scenarios.
+ * The class offers specific implementations of methods that pertain to ecological construction and renovation.
+ */
 public class EcologicalScenario extends Scenario {
 
     //Name of the scenario
@@ -11,11 +16,16 @@ public class EcologicalScenario extends Scenario {
         return null;
     }
 
+    /**
+     * Initiates the scenario setup.
+     * This method will contain logic to initialize scenario-specific parameters.
+     */
     @Override
     public void initiate() {
 
     }
 
+    //Returns the construction costs associated with this scenario.
     @Override
     public int getConstructionCosts() {
         return 0;
@@ -28,6 +38,7 @@ public class EcologicalScenario extends Scenario {
         return 0;
     }
 
+    //Returns the renovation costs for this scenario.
     @Override
     public int getRenovationCosts() {
         return 0;
@@ -39,6 +50,7 @@ public class EcologicalScenario extends Scenario {
         return 0;
     }
 
+    //Returns the increase in resident satisfaction due to the scenario.
     @Override
     public int getSatisfactionIncrease() {
         return 0;
@@ -87,6 +99,7 @@ public class EcologicalScenario extends Scenario {
         return 0;
     }
 
+    // Returns the amount of waste produced during demolition.
     @Override
     public int getDemolitionWaste() {
         return 0;
@@ -103,6 +116,5 @@ public class EcologicalScenario extends Scenario {
     public int getAverageSatisfactionDeclinePerYear() {
         return 0;
     }
-
 
 }
