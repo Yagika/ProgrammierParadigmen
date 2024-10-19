@@ -14,9 +14,10 @@ public class Simulation {
 
         int lifetime = computeLifetime(scenario);
 
-        //TODO renocation time stamp
+        //TODO renovation time stamp
         int renovationTimeStamp = 25;
 
+        //TODO catastrophy timestamp from statistics
         int catastrophyTimeStamp = 70;
 
         int[] decadeSatisfaction = satisfactionPerDecade(startSatisfaction, satisfactionDeclinePerYear, renovationTimeStamp, lifetime, satisfactionIncrease);
@@ -28,14 +29,14 @@ public class Simulation {
     }
 
     private int[] satisfactionPerDecade(int startSatisfaction, int satisfactionDeclinePerYear, int renovationTime, int lifetime, int renovationSatisfactionIncrease) {
-        int[] yearlySatisfaction = new int[lifetime];
+        double[] yearlySatisfaction = new double[lifetime];
         yearlySatisfaction[0] = startSatisfaction;
         // Berechnung der jährlichen Zufriedenheit
         for (int i = 1; i < lifetime; i++) {
             if (i == renovationTime) {
                 yearlySatisfaction[i] = Math.max(yearlySatisfaction[i-1] + renovationSatisfactionIncrease, startSatisfaction - 1);
             } else {
-                yearlySatisfaction[i] = (int) (yearlySatisfaction[i-1] * (1 - satisfactionDeclinePerYear));
+                yearlySatisfaction[i] = (yearlySatisfaction[i-1] * (1 - satisfactionDeclinePerYear));
             }
         }
 
@@ -45,7 +46,7 @@ public class Simulation {
         for (int i = 0; i < decades; i++) {
             // Calculate the number of years in the decade
             int yearsInDecade = Math.min(10, lifetime - i * 10);
-            int[] satisfactionValuesDecade = new int[yearsInDecade];
+            double[] satisfactionValuesDecade = new double[yearsInDecade];
 
             // fill yearly satisfaction values for the decade
             for (int j = 0; j < yearsInDecade; j++) {
@@ -57,13 +58,13 @@ public class Simulation {
         return decadeSatisfaction;
     }
 
-    private int computeDecadeSatisfaction(int[] yearlySatisfaction) {
-        int length = yearlySatisfaction.length;
-        int sum = 0;
+    private int computeDecadeSatisfaction(double[] yearlySatisfaction) {
+        double length = yearlySatisfaction.length;
+        double sum = 0;
         for (int i = 0; i < length; i++) {
             sum += yearlySatisfaction[i];
         }
-        return sum/length;
+        return (int) ( sum/length);
     }
 
     public void runMultipleTimes(Scenario scenario, int times) {
