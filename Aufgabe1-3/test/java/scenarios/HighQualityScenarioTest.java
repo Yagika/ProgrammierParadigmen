@@ -9,7 +9,6 @@ public class HighQualityScenarioTest {
     //@Test
     public void testExecute() {
         HighQualityScenario scenario = new HighQualityScenario();
-        scenario.execute();
         //assertTrue(true); // Platzhalter für echte Assertions
     }
 }

@@ -9,7 +9,6 @@ public class MinimalScenarioTest {
     //@Test
     public void testExecute() {
         MinimalScenario scenario = new MinimalScenario();
-        scenario.execute();
         //assertTrue(true); // Platzhalter für echte Assertions
     }
 }
