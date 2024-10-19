@@ -5,9 +5,15 @@ import src.main.java.scenarios.Scenario;
 public class MinimalScenario extends Scenario {
 
     String name = "Minimal-Scenario";
+    int numberOfResidents = 50;
     @Override
     public String getName() {
         return null;
+    }
+
+    @Override
+    public void initiate() {
+
     }
 
     @Override
@@ -16,29 +22,10 @@ public class MinimalScenario extends Scenario {
     }
 
     @Override
-    int calculateShellConstructionCosts() {
-        return 0;
-    }
-
-    @Override
-    int calculateFinishingConstructionCosts() {
-        return 0;
-    }
-
-    @Override
     public int getConstructionEmissions() {
         return 0;
     }
 
-    @Override
-    int calculateShellConstructionEmissions() {
-        return 0;
-    }
-
-    @Override
-    int calculateFinishingConstructionEmissions() {
-        return 0;
-    }
 
     @Override
     public int getRenovationCosts() {
@@ -50,10 +37,6 @@ public class MinimalScenario extends Scenario {
         return 0;
     }
 
-    @Override
-    public int getNegativeCO2EmissionsFromReuse() {
-        return 0;
-    }
 
     @Override
     public int getSatisfactionIncrease() {
@@ -61,13 +44,23 @@ public class MinimalScenario extends Scenario {
     }
 
     @Override
-    public int getOperatingEnergyConsumption() {
+    public int getRenovationWaste() {
+        return 0;
+    }
+
+    @Override
+    public int getOperatingEmissions() {
+        return 0;
+    }
+
+    @Override
+    public int getOperatingCosts() {
         return 0;
     }
 
     @Override
     public int getNumberOfResidents() {
-        return 0;
+        return numberOfResidents;
     }
 
     @Override
@@ -75,10 +68,6 @@ public class MinimalScenario extends Scenario {
         return 0;
     }
 
-    @Override
-    public int getNegativeEmissionsFromDemolitionReuse() {
-        return 0;
-    }
 
     @Override
     public int getDemolitionCosts() {
@@ -87,6 +76,11 @@ public class MinimalScenario extends Scenario {
 
     @Override
     public int getDemolitionEmissions() {
+        return 0;
+    }
+
+    @Override
+    public int getDemolitionWaste() {
         return 0;
     }
 

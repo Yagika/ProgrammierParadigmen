@@ -11,34 +11,22 @@ public class HighQualityScenario extends Scenario {
     }
 
     @Override
+    public void initiate() {
+
+    }
+
+    @Override
     public int getConstructionCosts() {
         return 0;
     }
 
-    @Override
-    int calculateShellConstructionCosts() {
-        return 0;
-    }
-
-    @Override
-    int calculateFinishingConstructionCosts() {
-        return 0;
-    }
 
     @Override
     public int getConstructionEmissions() {
         return 0;
     }
 
-    @Override
-    int calculateShellConstructionEmissions() {
-        return 0;
-    }
 
-    @Override
-    int calculateFinishingConstructionEmissions() {
-        return 0;
-    }
 
     @Override
     public int getRenovationCosts() {
@@ -51,19 +39,25 @@ public class HighQualityScenario extends Scenario {
     }
 
     @Override
-    public int getNegativeCO2EmissionsFromReuse() {
-        return 0;
-    }
-
-    @Override
     public int getSatisfactionIncrease() {
         return 0;
     }
 
     @Override
-    public int getOperatingEnergyConsumption() {
+    public int getRenovationWaste() {
         return 0;
     }
+
+    @Override
+    public int getOperatingEmissions() {
+        return 0;
+    }
+
+    @Override
+    public int getOperatingCosts() {
+        return 0;
+    }
+
 
     @Override
     public int getNumberOfResidents() {
@@ -75,10 +69,6 @@ public class HighQualityScenario extends Scenario {
         return 0;
     }
 
-    @Override
-    public int getNegativeEmissionsFromDemolitionReuse() {
-        return 0;
-    }
 
     @Override
     public int getDemolitionCosts() {
@@ -87,6 +77,11 @@ public class HighQualityScenario extends Scenario {
 
     @Override
     public int getDemolitionEmissions() {
+        return 0;
+    }
+
+    @Override
+    public int getDemolitionWaste() {
         return 0;
     }
 
