@@ -1,35 +1,38 @@
 package src.main.java.scenarios;
 
 import src.main.java.scenarios.Scenario;
+import src.main.java.statistics.Statistics;
 
 public class MinimalScenario extends Scenario {
 
+    Statistics statistics = new Statistics();
     String name = "Minimal-Scenario";
     int numberOfResidents = 50;
     @Override
     public String getName() {
-        return null;
+        return name;
     }
 
     @Override
     public void initiate() {
 
+
     }
 
     @Override
     public int getConstructionCosts() {
-        return 0;
+        return statistics.calculateRandomNumberWithDeviation(100000, 650) * numberOfResidents;// ö: 125000 h: 150000
     }
 
     @Override
     public int getConstructionEmissions() {
-        return 0;
+        return statistics.calculateRandomNumberWithDeviation(200, 15) * numberOfResidents; // ö: 120/10 h: 100/5
     }
 
 
     @Override
     public int getRenovationCosts() {
-        return 0;
+        return statistics.calculateRandomNumberWithDeviation(17500 , 1500) * numberOfResidents;//ö: 22500/2000 h:30000/3000
     }
 
     @Override
@@ -65,7 +68,7 @@ public class MinimalScenario extends Scenario {
 
     @Override
     public int getLifetime() {
-        return 0;
+        return 50;
     }
 
 
