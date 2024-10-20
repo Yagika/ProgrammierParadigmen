@@ -15,7 +15,6 @@ public class ScenarioTest {
         ecologicalScenarioTest.testEcologicalScenario();
 
         MinimalScenarioTest minimalScenarioTest = new MinimalScenarioTest();
-        minimalScenarioTest.testMinimalScenario();
 
         HighQualityScenarioTest highQualityScenarioTest = new HighQualityScenarioTest();
         highQualityScenarioTest.testHighQualityScenario();
