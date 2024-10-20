@@ -16,7 +16,7 @@ public class HighQualityScenario extends Scenario {
     //Returns the name of the scenario.
     @Override
     public String getName() {
-        return null;
+        return name;
     }
 
     // Number of residents associated with this scenario

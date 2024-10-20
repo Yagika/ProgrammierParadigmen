@@ -17,7 +17,7 @@ public class EcologicalScenario extends Scenario {
     //Returns the name of the scenario.
     @Override
     public String getName() {
-        return null;
+        return name;
     }
 
     /**
