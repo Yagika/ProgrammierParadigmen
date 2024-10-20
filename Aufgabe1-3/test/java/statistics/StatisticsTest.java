@@ -1,4 +1,4 @@
-﻿package test.java.statistics;
+package test.java.statistics;
 
 //import org.junit.jupiter.api.Test;
 //import static org.junit.jupiter.api.Assertions.*;

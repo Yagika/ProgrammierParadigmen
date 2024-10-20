@@ -1,4 +1,4 @@
-﻿package test.java.scenarios;
+package test.java.scenarios;
 
 //import org.junit.jupiter.api.Test;
 import src.main.java.scenarios.EcologicalScenario;
