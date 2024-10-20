@@ -1,202 +1,176 @@
 package test.java.scenarios;
 
 import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
 import src.main.java.scenarios.EcologicalScenario;
+import src.main.java.scenarios.MinimalScenario;
 
-import src.main.java.scenarios.Scenario;
-
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 /**
  * This class is designed to test the functionality of the EcologicalScenario class.
  */
 public class EcologicalScenarioTest {
-    @Test
-    public void testEcologicalScenario() {
-        EcologicalScenario scenario = new EcologicalScenario();
-    }
-    /**
-     * Main method where all tests are executed. It tests various functionalities of the EcologicalScenario class.
-     */
-    public static void main(String[] args) {
-        EcologicalScenario scenario = new EcologicalScenario();
+
+    EcologicalScenario scenario = new EcologicalScenario();
+
+    @BeforeEach()
+    public void setUp() {
         scenario.initiate();
-
-        testGetName(scenario);
-        testGetConstructionCosts(scenario);
-        testGetConstructionEmissions(scenario);
-        testGetRenovationCosts(scenario);
-        testGetRenovationEmissions(scenario);
-        testGetSatisfactionIncrease(scenario);
-        testGetRenovationWaste(scenario);
-        testGetOperatingEmissions(scenario);
-        testGetOperatingCosts(scenario);
-        testGetNumberOfResidents(scenario);
-        testGetLifetime(scenario);
-        testGetDemolitionCosts(scenario);
-        testGetDemolitionEmissions(scenario);
-        testGetDemolitionWaste(scenario);
-        testGetInitialResidentSatisfaction(scenario);
-        testGetAverageSatisfactionDeclinePerYear(scenario);
     }
 
-    //It compares the returned name with the expected name and prints the result.
-    public static void testGetName(EcologicalScenario scenario) {
-        String eName = "Ecological-Scenario";
-        if (scenario.getName().equals(eName)) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetName failed. Expected: " + eName + ", current: " + scenario.getName());
-        }
+    @Test
+    public void testGetName() {
+        assertEquals("The scenario name should be 'Ecological Scenario'.", "Ecological-Scenario", scenario.getName());
     }
 
-    //Checks if the returned construction costs match the expected value.
-    public static void testGetConstructionCosts(EcologicalScenario scenario) {
-        int eCosts = 0;
-        if (scenario.getConstructionCosts() == eCosts) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetConstructionCosts failed. Expected: " + eCosts + ", current: " + scenario.getConstructionCosts());
-        }
+    @Test
+    public void testGetNumberOfResidents() {
+
+        int residents = scenario.getNumberOfResidents();
+        assertTrue("The number of residents should be between 40 and 60. " + residents, residents >= 40 && residents <= 60);
     }
 
-    //Checks if the returned construction emissions match the expected value.
-    public static void testGetConstructionEmissions(EcologicalScenario scenario) {
-        int eEmissions = 0;
-        if (scenario.getConstructionEmissions() == eEmissions) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetConstructionEmissions failed. Expected: " + eEmissions + ", current: " + scenario.getConstructionEmissions());
+    @Test
+    public void testGetConstructionCosts() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getConstructionCosts();
         }
+        int costs = (int) (sum / 1500) / 50;
+        assertTrue("The construction costs per inhabitant were to be between 124.350 and 125.650. " + costs, costs >= 124350 && costs <= 125650);
     }
 
-    //Checks if the returned renovation costs match the expected value.
-    public static void testGetRenovationCosts(EcologicalScenario scenario) {
-        int eRenovationCosts = 0;
-        if (scenario.getRenovationCosts() == eRenovationCosts) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetRenovationCosts failed. Expected: " + eRenovationCosts + ", current: " + scenario.getRenovationCosts());
+    @Test
+    public void testGetConstructionEmissions() {
+
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getConstructionEmissions();
         }
+        int emissions = (int) (sum / 1500) / 50;
+        assertTrue("The construction emissions per inhabitant should be between 20 and 220. " + emissions, emissions >= 20 && emissions <= 220);
     }
 
-    // Checks if the returned renovation emissions match the expected value.
-    public static void testGetRenovationEmissions(EcologicalScenario scenario) {
-        int eRenovationEmissions = 0;
-        if (scenario.getRenovationEmissions() == eRenovationEmissions) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetRenovationEmissions failed. Expected: " + eRenovationEmissions + ", current: " + scenario.getRenovationEmissions());
+    @Test
+    public void testGetRenovationCosts() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getRenovationCosts();
         }
+        int renovationCosts = (int) (sum / 1500) / 50;
+        assertTrue("The renovation costs per inhabitant should be between 20.500 and 24.500. " + renovationCosts, renovationCosts >= 20500 && renovationCosts <= 24500);
     }
 
-    // Checks if the returned satisfaction increase matches the expected value.
-    public static void testGetSatisfactionIncrease(EcologicalScenario scenario) {
-        int eSatisfactionIncrease = 0;
-        if (scenario.getSatisfactionIncrease() == eSatisfactionIncrease) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetSatisfactionIncrease failed. Expected: " + eSatisfactionIncrease + ", current: " + scenario.getSatisfactionIncrease());
+    @Test
+    public void testGetRenovationEmissions() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getRenovationEmissions();
         }
+        int renovationEmissions = (int) (sum / 1500) / 50;
+        assertTrue("Renovation emissions per inhabitant should be between 1.800 and 2.200. " + renovationEmissions, renovationEmissions >= 1800 && renovationEmissions <= 2200);
     }
 
-    // Checks if the returned renovation waste matches the expected value.
-    public static void testGetRenovationWaste(EcologicalScenario scenario) {
-        int eRenovationWaste = 0;
-        if (scenario.getRenovationWaste() == eRenovationWaste) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetSatisfactionIncrease failed. Expected: " + eRenovationWaste + ", current: " + scenario.getRenovationWaste());
+    @Test
+    public void testGetSatisfactionIncrease() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getSatisfactionIncrease();
         }
+        int satisfactionIncrease = (int) (sum / 1500);
+        assertTrue("The increase in satisfaction should be between 16 and 24. " + satisfactionIncrease, satisfactionIncrease >= 16 && satisfactionIncrease <= 24);
     }
 
-    // Checks if the returned operating emissions match the expected value.
-    public static void testGetOperatingEmissions(EcologicalScenario scenario) {
-        int eOperatingEmissions = 0;
-        if (scenario.getOperatingEmissions() == eOperatingEmissions) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetOperatingEmissions failed. Expected: " + eOperatingEmissions + ",current: " + scenario.getOperatingEmissions());
+
+    @Test
+    public void testGetRenovationWaste() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getRenovationWaste();
         }
+        int renovationWaste = (int) (sum / 1500) / 50;
+        assertTrue("The renovation waste per resident should be between 65 and 95. " + renovationWaste, renovationWaste >= 65 && renovationWaste <= 95);
     }
 
-    //Checks if the returned operating costs match the expected value.
-    public static void testGetOperatingCosts(EcologicalScenario scenario) {
-        int eOperatingCosts = 0;
-        if (scenario.getOperatingCosts() == eOperatingCosts) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetOperatingCosts failed. Expected: " + eOperatingCosts + ", current: " + scenario.getOperatingCosts());
+    @Test
+    public void testGetOperatingEmissions() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getOperatingEmissions();
         }
+        int operatingEmissions = (int) (sum / 1500) / 50;
+        assertTrue("Operating emissions per inhabitant should be between 550 and 650. " + operatingEmissions, operatingEmissions >= 550 && operatingEmissions <= 650);
     }
 
-    //Checks if the returned number of residents matches the expected value.
-    public static void testGetNumberOfResidents(EcologicalScenario scenario) {
-        int eNumberOfResidents = 0;
-        if (scenario.getNumberOfResidents() == eNumberOfResidents) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetNumberOfResidents failed. Expected: " + eNumberOfResidents + ", current: " + scenario.getNumberOfResidents());
+    @Test
+    public void testGetOperatingCosts() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getOperatingCosts();
         }
+        int operatingCosts = (int) (sum / 1500) / 50;
+        assertTrue("The operating costs per inhabitant should be between 1.350 and 1.650. " + operatingCosts, operatingCosts >= 1350 && operatingCosts <= 1650);
     }
 
-    //Checks if the returned lifetime matches the expected value.
-    public static void testGetLifetime(EcologicalScenario scenario) {
-        int eLifetime = 75;
-        if (scenario.getLifetime() == eLifetime) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetLifetime failed. Expected: " + eLifetime + ", current: " + scenario.getLifetime());
+    @Test
+    public void testGetLifetime() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getLifetime();
         }
+        int lifetime = (int) sum / 1500;
+        assertTrue("The lifespan of the building should be between 45 and 55 years. " + lifetime, lifetime >= 45 && lifetime <= 55);
     }
 
-    //Checks if the returned demolition costs match the expected value.
-    public static void testGetDemolitionCosts(EcologicalScenario scenario) {
-        int eDemolitionCosts = 0;
-        if (scenario.getDemolitionCosts() == eDemolitionCosts) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetDemolitionCosts failed. Expected: " + eDemolitionCosts + ", current: " + scenario.getDemolitionCosts());
+    @Test
+    public void testGetDemolitionCosts() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getDemolitionCosts();
         }
+        int demolitionCosts = (int) (sum / 1500) / 50;
+        assertTrue("The demolition costs per resident should be between 10.800 and 13.200. " + demolitionCosts, demolitionCosts >= 10.800 && demolitionCosts <= 13200);
     }
 
-    //Checks if the returned demolition emissions match the expected value.
-    public static void testGetDemolitionEmissions(EcologicalScenario scenario) {
-        int eDemolitionEmissions = 0;
-        if (scenario.getDemolitionEmissions() == eDemolitionEmissions) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetDemolitionEmissions failed. Expected: " + eDemolitionEmissions + ", current: " + scenario.getDemolitionEmissions());
+    @Test
+    public void testGetDemolitionEmissions() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getDemolitionEmissions();
         }
+        int demolitionEmissions = (int) (sum / 1500) / 50;
+        assertTrue("Demolition emissions per resident should be between 1.050 and 1.350. " + demolitionEmissions, demolitionEmissions >= 1050 && demolitionEmissions <= 1350);
     }
 
-    //Checks if the returned demolition waste matches the expected value.
-    public static void testGetDemolitionWaste(EcologicalScenario scenario) {
-        int eDemolitionWaste = 0;
-        if (scenario.getDemolitionWaste() == eDemolitionWaste) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetDemolitionWaste failed. Expected: " + eDemolitionWaste + ", current: " + scenario.getDemolitionWaste());
+    @Test
+    public void testGetDemolitionWaste() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getDemolitionWaste();
         }
+        int demolitionWaste = (int) (sum / 1500) / 50;
+        assertTrue("The demolition waste per resident should be between 2.250 and 2.750. " + demolitionWaste, demolitionWaste >= 2250 && demolitionWaste <= 2750);
     }
 
-    // Checks if the returned initial resident satisfaction matches the expected value.
-    public static void testGetInitialResidentSatisfaction(EcologicalScenario scenario) {
-        int eInitialSatisfaction = 0;
-        if (scenario.getInitialResidentSatisfaction() == eInitialSatisfaction) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetInitialResidentSatisfaction failed. Expected: " + eInitialSatisfaction + ", current: " + scenario.getInitialResidentSatisfaction());
+    @Test
+    public void testGetInitialResidentSatisfaction() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getInitialResidentSatisfaction();
         }
+        int initialSatisfaction = (int) (sum / 1500);
+        assertTrue("The initial resident satisfaction should be between 70 and 80." + initialSatisfaction, initialSatisfaction >= 70 && initialSatisfaction <= 80);
     }
 
-    // Checks if the returned average resident satisfaction per year matches the expected value.
-    public static void testGetAverageSatisfactionDeclinePerYear(EcologicalScenario scenario) {
-        int eDeclinePerYear = 0;
-        if (scenario.getAverageSatisfactionDeclinePerYear() == eDeclinePerYear) {
-            System.out.println("Successful test");
-        } else {
-            System.out.println("testGetAverageSatisfactionDeclinePerYear failed. Expected: " + eDeclinePerYear + ", current: " + scenario.getAverageSatisfactionDeclinePerYear());
+    @Test
+    public void testGetAverageSatisfactionDeclinePerYear() {
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getAverageSatisfactionDeclinePerYear();
         }
+        int satisfactionDecline = (int) (sum / 1500);
+        assertTrue("The average decrease in satisfaction per year should be between 1 and 3. " + satisfactionDecline, satisfactionDecline >= 1 && satisfactionDecline <= 3);
     }
 }

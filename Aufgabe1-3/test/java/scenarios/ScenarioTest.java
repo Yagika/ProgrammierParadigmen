@@ -12,7 +12,6 @@ public class ScenarioTest {
     @Test
     public void testExecuteForEachScenario() {
         EcologicalScenarioTest ecologicalScenarioTest = new EcologicalScenarioTest();
-        ecologicalScenarioTest.testEcologicalScenario();
 
         MinimalScenarioTest minimalScenarioTest = new MinimalScenarioTest();
 
