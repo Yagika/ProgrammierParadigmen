@@ -5,7 +5,7 @@ import src.main.java.statistics.Statistics;
 
 public class Simulation {
     public void run(Scenario scenario) {
-        System.out.println("Simulating a " + scenario.getName());
+        System.out.println("\nSimulating a " + scenario.getName());
         scenario.initiate();
         Statistics statistics = new Statistics();
 
@@ -33,7 +33,7 @@ public class Simulation {
         int satisfactionIncrease = scenario.getSatisfactionIncrease();
         int[] decadeSatisfaction = satisfactionPerDecade(startSatisfaction, satisfactionDeclinePerYear, renovationTimeStamps, lifetime, satisfactionIncrease);
 
-        printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction,catastropheTimeStamp);
+        printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction,catastropheTimeStamp, lifetime);
     }
 
     private int computeLifetime(Scenario scenario, int catastropheTimeStamp) {
@@ -73,7 +73,7 @@ public class Simulation {
         //Match construction cost to each decade
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
             if(renovationTimeStamps[i] < lifetime) {
-                int decade = (renovationTimeStamps[i]+9) / 10;
+                int decade = (renovationTimeStamps[i]) / 10;
                 totalCostPerDecade[decade] += scenario.getRenovationCosts();
             }
         }
@@ -105,19 +105,25 @@ public class Simulation {
     }
 
 
-    private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade, int  catastropheTimeStamp) {
+    private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade, int  catastropheTimeStamp, int lifetime) {
         System.out.println("Cost per resident per year: " + costPerResidentPerYear);
+        if (catastropheTimeStamp == lifetime) {
+            System.out.println("Catastrophe after " + catastropheTimeStamp + " years");
+        }
+        System.out.println("Lifetime of the building: " + lifetime + " years");
+
+        System.out.println("");
         System.out.println("Catastrophe after " + catastropheTimeStamp + " years");
         for (int i = 0; i < costPerResidentPerYearPerDecade.length; i++) {
-            System.out.println("Cost per resident per year in decade "+ i+1 + ": " + costPerResidentPerYearPerDecade[i]);
+            System.out.println("Cost per resident per year in decade "+ (i+1) + ": " + costPerResidentPerYearPerDecade[i]);
 
         }
-        System.out.println("CO2 emissions per year per resident: " + emissionsPerResidentPerYear + " in t");
+        System.out.println("CO2 emissions per year per resident: " + String.format("%.3f", emissionsPerResidentPerYear / 1000.0)+ " in t");
 
         System.out.println("Waste per year per resident: " + wastePerResidentPerYear);
 
         for (int i = 0; i < satisfactionPerResidentPerDecade.length; i++) {
-            System.out.println("Satisfaction of residents in decade "+ i+1 +": " + satisfactionPerResidentPerDecade[i]);
+            System.out.println("Satisfaction of residents in decade "+ (i+1) +": " + satisfactionPerResidentPerDecade[i]);
         }
         int sustainabilityScore = sustainabilityScore(costPerResidentPerYear, emissionsPerResidentPerYear, wastePerResidentPerYear, satisfactionPerResidentPerDecade);
         System.out.println("Over all sustainability score: " + sustainabilityScore);

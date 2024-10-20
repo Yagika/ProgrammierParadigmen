@@ -21,7 +21,8 @@ public class Statistics {
     }
 
     public int returnCatastropheTimestamp(){
-        return calculateRandom(250);
+        //catastrophe in the first 50 or 100 years: likelihood 50/300 bzw. 100/300
+        return calculateRandom(300);
     }
 
     private int[] computeRenovationTimeStamps(int cycle, int standardDev, int lifetime) {
