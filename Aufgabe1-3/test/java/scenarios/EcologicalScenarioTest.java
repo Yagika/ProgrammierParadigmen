@@ -1,12 +1,22 @@
-﻿package test.java.scenarios;
+package test.java.scenarios;
 
 import src.main.java.scenarios.EcologicalScenario;
+
+//import org.junit.Assert;
+//import org.junit.Test;
+import src.main.java.scenarios.Scenario;
 
 /**
  * This class is designed to test the functionality of the EcologicalScenario class.
  */
 public class EcologicalScenarioTest {
-
+    //@Test
+   /* public void testEcologicalScenario(EcologicalScenario scenario) {
+        scenario.initiate();
+        //assertTrue(scenario.getNumberOfResidents() >= 40 && scenario.getNumberOfResidents() <= 60);
+        int constructionCosts = scenario.getConstructionCosts();
+        //assertTrue(constructionCosts >= 124350 && constructionCosts <= 125650);
+*/
     /**
      * Main method where all tests are executed. It tests various functionalities of the EcologicalScenario class.
      */
