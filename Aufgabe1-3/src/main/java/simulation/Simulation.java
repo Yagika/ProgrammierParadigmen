@@ -177,24 +177,24 @@ public class Simulation {
     }
 
     private int sustainabilityScore(int costPerResidentPerYear, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade) {
-        // Gewichtungsfaktoren
-        double w1 = 0.3;  // Gewichtung für Kosten
-        double w2 = 0.4;  // Gewichtung für CO2-Emissionen
-        double w3 = 0.2;  // Gewichtung für Abfall
-        double w4 = 0.1;  // Gewichtung für Zufriedenheit
+        // weighting of the factors
+        double w1 = 0.3;  // weighting the costs
+        double w2 = 0.4;  // weighting the emissions
+        double w3 = 0.2;  // weighting the waste
+        double w4 = 0.1;  // weighting the satisfaction
 
-        // Maximalwerte für Normierung
-        double maxCost = 20000;        // Angenommener maximaler Wert für Kosten pro Bewohner pro Jahr
-        double maxEmissions = 2000;    // Maximalwert für CO2-Emissionen (in kg)
-        double maxWaste = 500;         // Maximaler Abfall pro Jahr pro Bewohner (in kg)
-        double maxSatisfaction = 100;  // Maximale Zufriedenheit
+        // Max values
+        double maxCost = 20000;
+        double maxEmissions = 2000;
+        double maxWaste = 500;
+        double maxSatisfaction = 100;
 
-        // Normierung der Faktoren
+        // Normalize the factors
         double normalizedCost = Math.min(costPerResidentPerYear / maxCost, 1.0);
         double normalizedEmissions = Math.min(emissionsPerResidentPerYear / maxEmissions, 1.0);
         double normalizedWaste = Math.min(wastePerResidentPerYear / maxWaste, 1.0);
 
-        // Durchschnittliche Zufriedenheit berechnen (über Jahrzehnte)
+        // Compute average satisfaction
         int averageSatisfaction = 0;
         for (int satisfaction : satisfactionPerResidentPerDecade) {
             averageSatisfaction += satisfaction;
@@ -202,16 +202,13 @@ public class Simulation {
         averageSatisfaction /= satisfactionPerResidentPerDecade.length;
         double normalizedSatisfaction = Math.min(averageSatisfaction / maxSatisfaction, 1.0);
 
-        // Berechnung des Nachhaltigkeits-Scores (umgekehrt für die negativen Faktoren)
+        // Calculate score
         double score = w1 * (1.0 - normalizedCost)
                 + w2 * (1.0 - normalizedEmissions)
                 + w3 * (1.0 - normalizedWaste)
                 + w4 * normalizedSatisfaction;
 
-        // Skalierung des Scores in den Bereich 1 bis 100
         score = score * 99 + 1;  // Wertebereich [1, 100]
-
-        // Der Score ist typischerweise eine Ganzzahl, daher runden wir ihn
         return (int) Math.round(score);
     }
 }
