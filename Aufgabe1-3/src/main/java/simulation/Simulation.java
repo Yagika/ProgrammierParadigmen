@@ -112,8 +112,6 @@ public class Simulation {
         }
         System.out.println("Lifetime of the building: " + lifetime + " years");
 
-        System.out.println("");
-        System.out.println("Catastrophe after " + catastropheTimeStamp + " years");
         for (int i = 0; i < costPerResidentPerYearPerDecade.length; i++) {
             System.out.println("Cost per resident per year in decade "+ (i+1) + ": " + costPerResidentPerYearPerDecade[i]);
 
