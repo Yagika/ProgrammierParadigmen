@@ -1,18 +1,17 @@
 package src.main.java.simulation;
 
 import src.main.java.scenarios.Scenario;
+import src.main.java.statistics.Statistics;
 
 public class Simulation {
     public void run(Scenario scenario) {
         System.out.println("Simulation a " + scenario.getName());
-        //TODO: was macht initiate? initiate erstellt eine random Zahl für einwohner
         scenario.initiate();
+        Statistics statistics = new Statistics();
 
-        //TODO catastrophy timestamp from statistics
-        int catastropheTimeStamp = 70;
+        int catastropheTimeStamp = statistics.returnCatastropheTimestamp();
 
-        //TODO renovation time stamp
-        int[] renovationTimeStamps = new int[]{20, 40};
+        int[] renovationTimeStamps = statistics.returnRenovationTimeStamps(scenario);
 
         int lifetime = computeLifetime(scenario, catastropheTimeStamp);
 
@@ -34,12 +33,11 @@ public class Simulation {
         int satisfactionIncrease = scenario.getSatisfactionIncrease();
         int[] decadeSatisfaction = satisfactionPerDecade(startSatisfaction, satisfactionDeclinePerYear, renovationTimeStamps, lifetime, satisfactionIncrease);
 
-        printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction);
+        printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction,catastropheTimeStamp);
     }
 
     private int computeLifetime(Scenario scenario, int catastropheTimeStamp) {
-        //TODO: Katastrophe einbauen
-        return scenario.getLifetime();
+        return Math.min(scenario.getLifetime(), catastropheTimeStamp);
     }
 
     private int totalWastePerYearPerResident(Scenario scenario, int lifetime, int[] renovationTimeStamps) {
@@ -107,16 +105,19 @@ public class Simulation {
     }
 
 
-    private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade) {
+    private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade, int  catastropheTimeStamp) {
         System.out.println("Cost per resident per year: " + costPerResidentPerYear);
+        System.out.println("Catastrophe after " + catastropheTimeStamp + " years");
         for (int i = 0; i < costPerResidentPerYearPerDecade.length; i++) {
-            System.out.println("Cost per resident per year in decade "+ i + ": " + costPerResidentPerYearPerDecade[i]);
+            System.out.println("Cost per resident per year in decade "+ i+1 + ": " + costPerResidentPerYearPerDecade[i]);
 
         }
         System.out.println("CO2 emissions per year per resident: " + emissionsPerResidentPerYear + " in t");
+
         System.out.println("Waste per year per resident: " + wastePerResidentPerYear);
+
         for (int i = 0; i < satisfactionPerResidentPerDecade.length; i++) {
-            System.out.println("Satisfaction of residents in decade "+i+": " + satisfactionPerResidentPerDecade[i]);
+            System.out.println("Satisfaction of residents in decade "+ i+1 +": " + satisfactionPerResidentPerDecade[i]);
         }
         int sustainabilityScore = sustainabilityScore(costPerResidentPerYear, emissionsPerResidentPerYear, wastePerResidentPerYear, satisfactionPerResidentPerDecade);
         System.out.println("Over all sustainability score: " + sustainabilityScore);
@@ -136,11 +137,10 @@ public class Simulation {
         yearlySatisfaction[0] = startSatisfaction;
         // Berechnung der jährlichen Zufriedenheit
         for (int i = 1; i < lifetime; i++) {
-            //TODO: change data structure to avoid linear search
             if (contains(renovationTimeStamps ,i)) {
                 yearlySatisfaction[i] = Math.max(yearlySatisfaction[i-1] + renovationSatisfactionIncrease, startSatisfaction - 1);
             } else {
-                yearlySatisfaction[i] = (yearlySatisfaction[i-1] * (1 - satisfactionDeclinePerYear));
+                yearlySatisfaction[i] = (yearlySatisfaction[i-1] * ((double) (100 - satisfactionDeclinePerYear) /100));
             }
         }
 
