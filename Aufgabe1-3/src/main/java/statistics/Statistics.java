@@ -9,28 +9,50 @@ import java.util.*;
 
 public class Statistics {
 
+    /**
+     * Random object used for generating random numbers
+     */
     private Random random = new Random();
 
-
-    public int calculateRandomNumberWithDeviation(int mean, double stdDev){
+    /**
+     * Calculates a random number based on a mean and standard deviation.
+     *
+     * @param mean    the average value
+     * @param stdDev  the deviation from the average
+     * @return a rounded random number
+     */
+    public int calculateRandomNumberWithDeviation(int mean, double stdDev) {
         double randomValue = random.nextGaussian();
         double result = mean + (randomValue * stdDev);
         return (int) Math.round(result);
     }
 
-    public int returnCatastropheTimestamp(){
+    /**
+     * Returns a random timestamp for a catastrophe event (within 300 years).
+     *
+     * @return a random value between 0 and 300
+     */
+    public int returnCatastropheTimestamp() {
         //catastrophe in the first 50 or 100 years: likelihood 50/300 bzw. 100/300
         return random.nextInt(300 + 1);
     }
 
+    /**
+     * Calculates renovation timestamps over the lifetime of a building.
+     *
+     * @param cycle       renovation cycle (in years)
+     * @param standardDev deviation from the cycle
+     * @param lifetime    building's lifetime
+     * @return an array of renovation timestamps
+     */
     private int[] computeRenovationTimeStamps(int cycle, int standardDev, int lifetime) {
         //every 20 years, a renovation is due
         List<Integer> renovationTimeStampsList = new ArrayList<>();
         renovationTimeStampsList.add(calculateRandomNumberWithDeviation(cycle, standardDev));
 
-        while(renovationTimeStampsList.getLast() < lifetime+20) {
+        while (renovationTimeStampsList.getLast() < lifetime + 20) {
             //calculate next renovation cycle
-            int renovationCycle =  calculateRandomNumberWithDeviation(cycle, standardDev);
+            int renovationCycle = calculateRandomNumberWithDeviation(cycle, standardDev);
             renovationTimeStampsList.add(renovationTimeStampsList.getLast() + renovationCycle);
         }
         //convert list to array
@@ -41,16 +63,20 @@ public class Statistics {
         return renovationTimeStamps;
     }
 
-    public int[] returnRenovationTimeStamps(Scenario scenario){
-        if(scenario instanceof HighQualityScenario) {
-            return computeRenovationTimeStamps(25, 8, 100);
-        } else if(scenario instanceof MinimalScenario){
-            return computeRenovationTimeStamps(20, 5, 50);
-        } else if(scenario instanceof EcologicalScenario){
-            return computeRenovationTimeStamps(20, 5, 50);
+    /**
+     * Returns renovation timestamps based on the scenario.
+     *
+     * @param scenario the scenario
+     * @return renovation timestamps
+     */
+    public int[] returnRenovationTimeStamps(Scenario scenario) {
+        if (scenario instanceof HighQualityScenario) {
+            return computeRenovationTimeStamps(25, 8, 100); // High-quality scenario: 25-year cycle, lifetime 100 years
+        } else if (scenario instanceof MinimalScenario) {
+            return computeRenovationTimeStamps(20, 5, 50); // Minimal scenario: 20-year cycle, lifetime 50 years
+        } else if (scenario instanceof EcologicalScenario) {
+            return computeRenovationTimeStamps(20, 5, 50); // Ecological scenario: 20-year cycle, lifetime 50 years
         }
         return null;
     }
-
-
 }
