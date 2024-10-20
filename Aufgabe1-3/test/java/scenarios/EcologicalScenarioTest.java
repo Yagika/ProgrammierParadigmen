@@ -22,7 +22,7 @@ public class EcologicalScenarioTest {
 
     @Test
     public void testGetName() {
-        assertEquals("The scenario name should be 'Ecological Scenario'.", "Ecological-Scenario", scenario.getName());
+        assertEquals("The scenario name should be 'Ecological-Scenario'.", "Ecological-Scenario", scenario.getName());
     }
 
     @Test
