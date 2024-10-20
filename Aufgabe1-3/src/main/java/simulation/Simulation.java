@@ -5,7 +5,8 @@ import src.main.java.statistics.Statistics;
 
 public class Simulation {
     public void run(Scenario scenario) {
-        System.out.println("\nSimulating a " + scenario.getName());
+        System.out.println("\n----------------------------");
+        System.out.println("Simulating a " + scenario.getName());
         scenario.initiate();
         Statistics statistics = new Statistics();
 
@@ -33,7 +34,7 @@ public class Simulation {
         int satisfactionIncrease = scenario.getSatisfactionIncrease();
         int[] decadeSatisfaction = satisfactionPerDecade(startSatisfaction, satisfactionDeclinePerYear, renovationTimeStamps, lifetime, satisfactionIncrease);
 
-        printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction,catastropheTimeStamp, lifetime);
+        printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction, catastropheTimeStamp, lifetime);
     }
 
     private int computeLifetime(Scenario scenario, int catastropheTimeStamp) {
@@ -48,7 +49,7 @@ public class Simulation {
     private int totalWaste(Scenario scenario, int lifetime, int[] renovationTimeStamps) {
         int waste = 0;
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if(renovationTimeStamps[i] < lifetime) {
+            if (renovationTimeStamps[i] < lifetime) {
                 waste += scenario.getRenovationWaste();
             }
         }
@@ -60,7 +61,7 @@ public class Simulation {
     private int totalCostPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime) {
         int cost = 0;
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if(renovationTimeStamps[i] < lifetime) {
+            if (renovationTimeStamps[i] < lifetime) {
                 cost += scenario.getRenovationCosts();
             }
         }
@@ -72,22 +73,22 @@ public class Simulation {
         int[] totalCostPerDecade = new int[decades];
         //Match construction cost to each decade
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if(renovationTimeStamps[i] < lifetime) {
+            if (renovationTimeStamps[i] < lifetime) {
                 int decade = (renovationTimeStamps[i]) / 10;
                 totalCostPerDecade[decade] += scenario.getRenovationCosts();
             }
         }
         //Construction cost in first and demolition cost in last decade
         totalCostPerDecade[0] += scenario.getConstructionCosts();
-        totalCostPerDecade[decades-1] += scenario.getDemolitionCosts();
+        totalCostPerDecade[decades - 1] += scenario.getDemolitionCosts();
         //Compute cost per year per decade
         int[] costPerDecadePerYear = new int[decades];
         for (int j = 0; j < decades; j++) {
             //Operating costs per year
-            if(lifetime-j*10 >= 10) {
-                costPerDecadePerYear[j] = (totalCostPerDecade[j]/10 + scenario.getOperatingCosts())/scenario.getNumberOfResidents();
+            if (lifetime - j * 10 >= 10) {
+                costPerDecadePerYear[j] = (totalCostPerDecade[j] / 10 + scenario.getOperatingCosts()) / scenario.getNumberOfResidents();
             } else {
-                costPerDecadePerYear[j] = (totalCostPerDecade[j]/(lifetime%10) + scenario.getOperatingCosts())/scenario.getNumberOfResidents();
+                costPerDecadePerYear[j] = (totalCostPerDecade[j] / (lifetime % 10) + scenario.getOperatingCosts()) / scenario.getNumberOfResidents();
             }
         }
         return costPerDecadePerYear;
@@ -96,7 +97,7 @@ public class Simulation {
     private int totalEmissionsPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime) {
         int emissions = 0;
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if(renovationTimeStamps[i] < lifetime) {
+            if (renovationTimeStamps[i] < lifetime) {
                 emissions += scenario.getRenovationEmissions();
             }
         }
@@ -105,7 +106,7 @@ public class Simulation {
     }
 
 
-    private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade, int  catastropheTimeStamp, int lifetime) {
+    private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade, int catastropheTimeStamp, int lifetime) {
         System.out.println("Cost per resident per year: " + costPerResidentPerYear);
         if (catastropheTimeStamp == lifetime) {
             System.out.println("Catastrophe after " + catastropheTimeStamp + " years");
@@ -113,15 +114,15 @@ public class Simulation {
         System.out.println("Lifetime of the building: " + lifetime + " years");
 
         for (int i = 0; i < costPerResidentPerYearPerDecade.length; i++) {
-            System.out.println("Cost per resident per year in decade "+ (i+1) + ": " + costPerResidentPerYearPerDecade[i]);
+            System.out.println("Cost per resident per year in decade " + (i + 1) + ": " + costPerResidentPerYearPerDecade[i]);
 
         }
-        System.out.println("CO2 emissions per year per resident: " + String.format("%.3f", emissionsPerResidentPerYear / 1000.0)+ " in t");
+        System.out.println("CO2 emissions per year per resident: " + String.format("%.3f", emissionsPerResidentPerYear / 1000.0) + " in t");
 
         System.out.println("Waste per year per resident: " + wastePerResidentPerYear);
 
         for (int i = 0; i < satisfactionPerResidentPerDecade.length; i++) {
-            System.out.println("Satisfaction of residents in decade "+ (i+1) +": " + satisfactionPerResidentPerDecade[i]);
+            System.out.println("Satisfaction of residents in decade " + (i + 1) + ": " + satisfactionPerResidentPerDecade[i]);
         }
         int sustainabilityScore = sustainabilityScore(costPerResidentPerYear, emissionsPerResidentPerYear, wastePerResidentPerYear, satisfactionPerResidentPerDecade);
         System.out.println("Over all sustainability score: " + sustainabilityScore);
@@ -141,10 +142,10 @@ public class Simulation {
         yearlySatisfaction[0] = startSatisfaction;
         // Berechnung der jährlichen Zufriedenheit
         for (int i = 1; i < lifetime; i++) {
-            if (contains(renovationTimeStamps ,i)) {
-                yearlySatisfaction[i] = Math.max(yearlySatisfaction[i-1] + renovationSatisfactionIncrease, startSatisfaction - 1);
+            if (contains(renovationTimeStamps, i)) {
+                yearlySatisfaction[i] = Math.max(yearlySatisfaction[i - 1] + renovationSatisfactionIncrease, startSatisfaction - 1);
             } else {
-                yearlySatisfaction[i] = (yearlySatisfaction[i-1] * ((double) (100 - satisfactionDeclinePerYear) /100));
+                yearlySatisfaction[i] = (yearlySatisfaction[i - 1] * ((double) (100 - satisfactionDeclinePerYear) / 100));
             }
         }
 
@@ -172,18 +173,45 @@ public class Simulation {
         for (int i = 0; i < length; i++) {
             sum += yearlySatisfaction[i];
         }
-        return (int) ( sum/length);
+        return (int) (sum / length);
     }
 
     private int sustainabilityScore(int costPerResidentPerYear, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade) {
-        //TODO: cost per resident per year in decade part of the overall score??
-        //TODO: implement the formula!!
-        return costPerResidentPerYear + emissionsPerResidentPerYear + wastePerResidentPerYear + satisfactionPerResidentPerDecade[0];
-    }
+        // Gewichtungsfaktoren
+        double w1 = 0.3;  // Gewichtung für Kosten
+        double w2 = 0.4;  // Gewichtung für CO2-Emissionen
+        double w3 = 0.2;  // Gewichtung für Abfall
+        double w4 = 0.1;  // Gewichtung für Zufriedenheit
 
-    public void runMultipleTimes(Scenario scenario, int times) {
-        for (int i = 0; i < times; i++) {
-            run(scenario);
+        // Maximalwerte für Normierung
+        double maxCost = 20000;        // Angenommener maximaler Wert für Kosten pro Bewohner pro Jahr
+        double maxEmissions = 2000;    // Maximalwert für CO2-Emissionen (in kg)
+        double maxWaste = 500;         // Maximaler Abfall pro Jahr pro Bewohner (in kg)
+        double maxSatisfaction = 100;  // Maximale Zufriedenheit
+
+        // Normierung der Faktoren
+        double normalizedCost = Math.min(costPerResidentPerYear / maxCost, 1.0);
+        double normalizedEmissions = Math.min(emissionsPerResidentPerYear / maxEmissions, 1.0);
+        double normalizedWaste = Math.min(wastePerResidentPerYear / maxWaste, 1.0);
+
+        // Durchschnittliche Zufriedenheit berechnen (über Jahrzehnte)
+        int averageSatisfaction = 0;
+        for (int satisfaction : satisfactionPerResidentPerDecade) {
+            averageSatisfaction += satisfaction;
         }
+        averageSatisfaction /= satisfactionPerResidentPerDecade.length;
+        double normalizedSatisfaction = Math.min(averageSatisfaction / maxSatisfaction, 1.0);
+
+        // Berechnung des Nachhaltigkeits-Scores (umgekehrt für die negativen Faktoren)
+        double score = w1 * (1.0 - normalizedCost)
+                + w2 * (1.0 - normalizedEmissions)
+                + w3 * (1.0 - normalizedWaste)
+                + w4 * normalizedSatisfaction;
+
+        // Skalierung des Scores in den Bereich 1 bis 100
+        score = score * 99 + 1;  // Wertebereich [1, 100]
+
+        // Der Score ist typischerweise eine Ganzzahl, daher runden wir ihn
+        return (int) Math.round(score);
     }
 }
