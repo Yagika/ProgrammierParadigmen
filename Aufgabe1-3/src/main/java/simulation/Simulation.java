@@ -5,7 +5,7 @@ import src.main.java.statistics.Statistics;
 
 public class Simulation {
     public void run(Scenario scenario) {
-        System.out.println("Simulation a " + scenario.getName());
+        System.out.println("Simulating a " + scenario.getName());
         scenario.initiate();
         Statistics statistics = new Statistics();
 
