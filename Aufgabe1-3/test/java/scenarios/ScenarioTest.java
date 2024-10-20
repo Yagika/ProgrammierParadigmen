@@ -1,4 +1,4 @@
-﻿package test.java.scenarios;
+package test.java.scenarios;
 
 
 

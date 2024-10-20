@@ -1,4 +1,4 @@
-﻿package test.java.scenarios;
+package test.java.scenarios;
 
 import org.junit.Test;
 import static org.junit.Assert.assertTrue;
