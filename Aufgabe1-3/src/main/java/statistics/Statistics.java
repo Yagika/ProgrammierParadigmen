@@ -10,9 +10,7 @@ import java.util.*;
 public class Statistics {
 
     private Random random = new Random();
-    public void calculate() {
-        System.out.println("Statistiken werden berechnet...");
-    }
+
 
     public int calculateRandomNumberWithDeviation(int mean, double stdDev){
         double randomValue = random.nextGaussian();
@@ -22,7 +20,7 @@ public class Statistics {
 
     public int returnCatastropheTimestamp(){
         //catastrophe in the first 50 or 100 years: likelihood 50/300 bzw. 100/300
-        return calculateRandom(300);
+        return random.nextInt(300 + 1);
     }
 
     private int[] computeRenovationTimeStamps(int cycle, int standardDev, int lifetime) {
@@ -30,10 +28,10 @@ public class Statistics {
         List<Integer> renovationTimeStampsList = new ArrayList<>();
         renovationTimeStampsList.add(calculateRandomNumberWithDeviation(cycle, standardDev));
 
-        while(renovationTimeStampsList.get((renovationTimeStampsList.size())-1) < lifetime+20) {
+        while(renovationTimeStampsList.getLast() < lifetime+20) {
             //calculate next renovation cycle
             int renovationCycle =  calculateRandomNumberWithDeviation(cycle, standardDev);
-            renovationTimeStampsList.add(renovationTimeStampsList.get((renovationTimeStampsList.size())-1) + renovationCycle);
+            renovationTimeStampsList.add(renovationTimeStampsList.getLast() + renovationCycle);
         }
         //convert list to array
         int[] renovationTimeStamps = new int[renovationTimeStampsList.size()];
@@ -54,44 +52,5 @@ public class Statistics {
         return null;
     }
 
-    public int[] returnMinimalScenarioRenovationTimeStamps(){
-        //every 20 years, a renovation is due
-        List<Integer> renovationTimeStampsList = new ArrayList<>();
-        renovationTimeStampsList.add(calculateRandomNumberWithDeviation(20, 5));
 
-        while(renovationTimeStampsList.get((renovationTimeStampsList.size())-1) < 70) {
-            //calculate next renovation cycle
-            int renovationCycle =  calculateRandomNumberWithDeviation(20, 5);
-            renovationTimeStampsList.add(renovationTimeStampsList.get((renovationTimeStampsList.size())-1) + renovationCycle);
-        }
-        //convert list to array
-        int[] renovationTimeStamps = new int[renovationTimeStampsList.size()];
-        for (int i = 0; i < renovationTimeStampsList.size(); i++) {
-            renovationTimeStamps[i] = renovationTimeStampsList.get(i);
-        }
-        return renovationTimeStamps;
-    }
-
-    public int[] returnHighQualityScenarioRenovationTimeStamps(){
-        //every 25 years, a renovation is due
-        List<Integer> renovationTimeStampsList = new ArrayList<>();
-        renovationTimeStampsList.add(calculateRandomNumberWithDeviation(25, 8));
-
-        while(renovationTimeStampsList.get((renovationTimeStampsList.size())-1) < 120) {
-            //calculate next renovation cycle
-            int renovationCycle =  calculateRandomNumberWithDeviation(25, 8);
-            renovationTimeStampsList.add(renovationTimeStampsList.get((renovationTimeStampsList.size())-1) + renovationCycle);
-        }
-        //convert list to array
-        int[] renovationTimeStamps = new int[renovationTimeStampsList.size()];
-        for (int i = 0; i < renovationTimeStampsList.size(); i++) {
-            renovationTimeStamps[i] = renovationTimeStampsList.get(i);
-        }
-        return renovationTimeStamps;
-    }
-
-
-    private int calculateRandom(int max){
-        return random.nextInt(max + 1);
-    }
 }
