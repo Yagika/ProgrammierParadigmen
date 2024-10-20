@@ -40,7 +40,7 @@ public class Statistics {
     /**
      * Calculates renovation timestamps over the lifetime of a building.
      *
-     * @param cycle       renovation cycle (in years)
+     * @param cycle       renovation cycle
      * @param standardDev deviation from the cycle
      * @param lifetime    building's lifetime
      * @return an array of renovation timestamps

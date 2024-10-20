@@ -3,7 +3,19 @@ package src.main.java.simulation;
 import src.main.java.scenarios.Scenario;
 import src.main.java.statistics.Statistics;
 
+/**
+ * Simulation is the main class that performs all calculations for a building scenario.
+ * This class simulates the lifecycle of a building scenario by calculating and evaluating costs,
+ * emissions, waste, and resident satisfaction.
+ */
 public class Simulation {
+
+    /**
+     * Runs the simulation for the given scenario.
+     * Calculates and displays relevant metrics.
+     *
+     * @param scenario The scenario to be simulated.
+     */
     public void run(Scenario scenario) {
         System.out.println("\n----------------------------");
         System.out.println("Simulating a " + scenario.getName());
@@ -37,15 +49,38 @@ public class Simulation {
         printResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, totalWaste, decadeSatisfaction, catastropheTimeStamp, lifetime);
     }
 
+    /**
+     * Computes the lifetime of the building based on the scenario and catastrophe timestamp.
+     *
+     * @param scenario             The scenario being simulated.
+     * @param catastropheTimeStamp The year a potential catastrophe occurs.
+     * @return The actual lifetime of the building.
+     */
     private int computeLifetime(Scenario scenario, int catastropheTimeStamp) {
         return Math.min(scenario.getLifetime(), catastropheTimeStamp);
     }
 
+    /**
+     * Computes total waste per resident per year based on renovations and lifetime.
+     *
+     * @param scenario             The scenario being simulated.
+     * @param lifetime             The lifetime of the building.
+     * @param renovationTimeStamps The timestamps of renovations.
+     * @return Total waste per resident per year.
+     */
     private int totalWastePerYearPerResident(Scenario scenario, int lifetime, int[] renovationTimeStamps) {
         int waste = totalWaste(scenario, lifetime, renovationTimeStamps);
         return waste / (scenario.getNumberOfResidents() * lifetime);
     }
 
+    /**
+     * Calculates the total waste produced during the building's lifetime.
+     *
+     * @param scenario             The scenario being simulated.
+     * @param lifetime             The lifetime of the building.
+     * @param renovationTimeStamps The timestamps of renovations.
+     * @return The total waste produced.
+     */
     private int totalWaste(Scenario scenario, int lifetime, int[] renovationTimeStamps) {
         int waste = 0;
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
@@ -58,6 +93,14 @@ public class Simulation {
 
     }
 
+    /**
+     * Calculates the total cost per resident per year during the building's lifetime.
+     *
+     * @param scenario             The scenario being simulated.
+     * @param renovationTimeStamps The timestamps of renovations.
+     * @param lifetime             The lifetime of the building.
+     * @return The cost per resident per year.
+     */
     private int totalCostPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime) {
         int cost = 0;
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
@@ -69,6 +112,15 @@ public class Simulation {
         return cost / (scenario.getNumberOfResidents() * lifetime);
     }
 
+    /**
+     * Calculates the cost per resident per year for each decade of the building's lifetime.
+     *
+     * @param scenario             The scenario being simulated.
+     * @param renovationTimeStamps The timestamps of renovations.
+     * @param lifetime             The lifetime of the building.
+     * @param decades              The number of decades the building lasts.
+     * @return The cost per resident per year for each decade.
+     */
     private int[] yearlyCostPerResidentPerDecade(Scenario scenario, int[] renovationTimeStamps, int lifetime, int decades) {
         int[] totalCostPerDecade = new int[decades];
         //Match construction cost to each decade
@@ -94,6 +146,14 @@ public class Simulation {
         return costPerDecadePerYear;
     }
 
+    /**
+     * Calculates total emissions per resident per year during the building's lifetime.
+     *
+     * @param scenario             The scenario being simulated.
+     * @param renovationTimeStamps The timestamps of renovations.
+     * @param lifetime             The lifetime of the building.
+     * @return The emissions per resident per year.
+     */
     private int totalEmissionsPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime) {
         int emissions = 0;
         for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
@@ -105,7 +165,17 @@ public class Simulation {
         return emissions / (scenario.getNumberOfResidents() * lifetime);
     }
 
-
+    /**
+     * Prints the results of the simulation including costs, emissions, waste, and satisfaction metrics.
+     *
+     * @param costPerResidentPerYear           The cost per resident per year.
+     * @param costPerResidentPerYearPerDecade  The cost per resident per year for each decade.
+     * @param emissionsPerResidentPerYear      The emissions per resident per year.
+     * @param wastePerResidentPerYear          The waste per resident per year.
+     * @param satisfactionPerResidentPerDecade The satisfaction level per decade.
+     * @param catastropheTimeStamp             The year of a potential catastrophe.
+     * @param lifetime                         The lifetime of the building.
+     */
     private void printResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade, int catastropheTimeStamp, int lifetime) {
         System.out.println("Cost per resident per year: " + costPerResidentPerYear);
         if (catastropheTimeStamp == lifetime) {
@@ -128,6 +198,13 @@ public class Simulation {
         System.out.println("Over all sustainability score: " + sustainabilityScore);
     }
 
+    /**
+     * Checks if a given value is present in an array.
+     *
+     * @param array the array to search
+     * @param value the value to find
+     * @return true if the value is found, otherwise false
+     */
     private boolean contains(int[] array, int value) {
         for (int i : array) {
             if (i == value) {
@@ -137,6 +214,18 @@ public class Simulation {
         return false;
     }
 
+    /**
+     * Calculates resident satisfaction for each decade based on initial satisfaction,
+     * annual satisfaction decline, renovation timestamps, lifetime, and satisfaction
+     * increase from renovations.
+     *
+     * @param startSatisfaction              initial satisfaction of residents
+     * @param satisfactionDeclinePerYear     percentage of decline in satisfaction each year
+     * @param renovationTimeStamps           array of years when renovations occur
+     * @param lifetime                       total lifespan of the building
+     * @param renovationSatisfactionIncrease increase in satisfaction after a renovation
+     * @return an array of average satisfaction values for each decade
+     */
     private int[] satisfactionPerDecade(int startSatisfaction, int satisfactionDeclinePerYear, int[] renovationTimeStamps, int lifetime, int renovationSatisfactionIncrease) {
         double[] yearlySatisfaction = new double[lifetime];
         yearlySatisfaction[0] = startSatisfaction;
@@ -167,6 +256,12 @@ public class Simulation {
         return decadeSatisfaction;
     }
 
+    /**
+     * Computes the average satisfaction from an array of yearly satisfaction values.
+     *
+     * @param yearlySatisfaction array of satisfaction values for the year
+     * @return the average satisfaction as an integer
+     */
     private int computeDecadeSatisfaction(double[] yearlySatisfaction) {
         double length = yearlySatisfaction.length;
         double sum = 0;
@@ -176,6 +271,15 @@ public class Simulation {
         return (int) (sum / length);
     }
 
+    /**
+     * Calculates the sustainability score based on costs, emissions, waste, and resident satisfaction.
+     *
+     * @param costPerResidentPerYear           annual cost per resident
+     * @param emissionsPerResidentPerYear      annual emissions per resident
+     * @param wastePerResidentPerYear          annual waste per resident
+     * @param satisfactionPerResidentPerDecade array of average satisfaction per decade
+     * @return a sustainability score ranging from 1 to 100
+     */
     private int sustainabilityScore(int costPerResidentPerYear, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] satisfactionPerResidentPerDecade) {
         // weighting of the factors
         double w1 = 0.3;  // weighting the costs
@@ -208,7 +312,7 @@ public class Simulation {
                 + w3 * (1.0 - normalizedWaste)
                 + w4 * normalizedSatisfaction;
 
-        score = score * 99 + 1;  // Wertebereich [1, 100]
+        score = score * 99 + 1;  // Scale score [1, 100]
         return (int) Math.round(score);
     }
 }

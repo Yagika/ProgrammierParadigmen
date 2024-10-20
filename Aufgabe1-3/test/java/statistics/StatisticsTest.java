@@ -7,11 +7,12 @@ import src.main.java.scenarios.HighQualityScenario;
 import src.main.java.scenarios.MinimalScenario;
 import src.main.java.statistics.Statistics;
 
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.Assert.assertTrue;
 
+/**
+ * This class is designed to test the functionality of the Statistic class.
+ */
 public class StatisticsTest {
 
     Statistics statistics = new Statistics();

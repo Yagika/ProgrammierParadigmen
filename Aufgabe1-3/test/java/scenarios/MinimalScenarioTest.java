@@ -9,7 +9,7 @@ import static org.junit.Assert.assertTrue;
 
 
 /**
- * Test class for the MinimalScenario class.
+ * This class is designed to test the functionality of the MinimalScenario class.
  */
 public class MinimalScenarioTest {
 

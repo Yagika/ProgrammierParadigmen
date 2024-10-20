@@ -3,12 +3,14 @@ package test.java.scenarios;
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
 import src.main.java.scenarios.HighQualityScenario;
-import src.main.java.scenarios.MinimalScenario;
+
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-
+/**
+ * This class is designed to test the functionality of the HighQualityScenario class.
+ */
 public class HighQualityScenarioTest {
     HighQualityScenario scenario = new HighQualityScenario();
 

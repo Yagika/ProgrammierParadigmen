@@ -5,10 +5,15 @@ package test.java.simulation;
 
 import org.junit.Test;
 import src.main.java.scenarios.HighQualityScenario;
+import src.main.java.scenarios.MinimalScenario;
+import src.main.java.scenarios.EcologicalScenario;
 import src.main.java.simulation.Simulation;
 
 import static org.junit.Assert.assertTrue;
 
+/**
+ * This class is designed to test the functionality of the Simulation class.
+ */
 public class SimulationTest {
     @Test
     public void testRun() {
