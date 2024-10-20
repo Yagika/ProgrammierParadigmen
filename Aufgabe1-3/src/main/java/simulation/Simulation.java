@@ -5,7 +5,7 @@ import src.main.java.scenarios.Scenario;
 public class Simulation {
     public void run(Scenario scenario) {
         System.out.println("Simulation a " + scenario.getName());
-        //TODO: was macht initiate?
+        //TODO: was macht initiate? initiate erstellt eine random Zahl für einwohner
         scenario.initiate();
 
         //TODO catastrophy timestamp from statistics
