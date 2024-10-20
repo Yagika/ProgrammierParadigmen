@@ -27,92 +27,150 @@ public class MinimalScenarioTest {
 
     @Test
     public void testGetNumberOfResidents() {
+
         int residents = scenario.getNumberOfResidents();
         assertTrue("Die Anzahl der Bewohner sollte zwischen 40 und 60 liegen. "+ residents, residents >= 40 && residents <= 60);
     }
 
     @Test
     public void testGetConstructionCosts() {
-        int costs = scenario.getConstructionCosts();
-        assertTrue("Die Baukosten sollten zwischen 4.500.000 und 5.500.000 liegen. "+costs, costs >= 4500000 && costs <= 5500000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getConstructionCosts();
+        }
+        int costs = (int) (sum /1500)/ 50;
+        assertTrue("Die Baukosten pro Bewohner sollte zwischen 99.350 und 100.650 liegen. "+costs, costs >= 99350 && costs <= 100650);
     }
 
     @Test
     public void testGetConstructionEmissions() {
-        int emissions = scenario.getConstructionEmissions();
-        assertTrue("Die Bauemissionen sollten zwischen 8.000 und 12.000 liegen. "+ emissions, emissions >= 8000 && emissions <= 12000);
+
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getConstructionEmissions();
+        }
+        int emissions = (int) (sum /1500)/ 50;
+        assertTrue("Die Bauemissionen pro Bewohner sollten zwischen 185 und 215 liegen. "+ emissions, emissions >= 185 && emissions <= 215);
     }
 
     @Test
     public void testGetRenovationCosts() {
-        int renovationCosts = scenario.getRenovationCosts();
-        assertTrue("Die Renovierungskosten sollten zwischen 825.000 und 975.000 liegen. " + renovationCosts, renovationCosts >= 825000 && renovationCosts <= 975000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getRenovationCosts();
+        }
+        int renovationCosts = (int) (sum /1500)/ 50;
+        assertTrue("Die Renovierungskosten pro Einwohner sollten zwischen 16.000 und 19.000 liegen. " + renovationCosts, renovationCosts >= 16000 && renovationCosts <= 19000);
     }
 
     @Test
     public void testGetRenovationEmissions() {
-        int renovationEmissions = scenario.getRenovationEmissions();
-        assertTrue("Die Renovierungsemissionen sollten zwischen 100.000 und 140.000 liegen. " + renovationEmissions, renovationEmissions >= 100000 && renovationEmissions <= 140000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getRenovationEmissions();
+        }
+        int renovationEmissions = (int) (sum /1500)/ 50;
+        assertTrue("Die Renovierungsemissionen pro Einwohner sollten zwischen 2.750 und 3.250 liegen. " + renovationEmissions, renovationEmissions >= 2750 && renovationEmissions <= 3250);
     }
 
     @Test
     public void testGetSatisfactionIncrease() {
-        int satisfactionIncrease = scenario.getSatisfactionIncrease();
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getSatisfactionIncrease();
+        }
+        int satisfactionIncrease = (int) (sum /1500);
         assertTrue("Die Zufriedenheitssteigerung sollte zwischen 12 und 18 liegen. " + satisfactionIncrease, satisfactionIncrease >= 12 && satisfactionIncrease <= 18);
     }
 
 
     @Test
     public void testGetRenovationWaste() {
-        int renovationWaste = scenario.getRenovationWaste();
-        assertTrue( "Der Renovierungsabfall sollte zwischen 1.300.000 und 1.700.000 liegen. " + renovationWaste, renovationWaste >= 1300000 && renovationWaste <= 1700000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getRenovationWaste();
+        }
+        int renovationWaste = (int) (sum /1500)/ 50;
+        assertTrue( "Der Renovierungsabfall pro Bewohner  sollte zwischen 130 und 170 liegen. " + renovationWaste, renovationWaste >= 130 && renovationWaste <= 170);
     }
 
     @Test
     public void testGetOperatingEmissions() {
-        int operatingEmissions = scenario.getOperatingEmissions();
-        assertTrue( "Die Betriebsemissionen sollten zwischen 60.000 und 80.000 liegen. "+ operatingEmissions,operatingEmissions >= 60000 && operatingEmissions <= 80000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getOperatingEmissions();
+        }
+        int operatingEmissions = (int) (sum /1500)/ 50;
+        assertTrue( "Die Betriebsemissionen pro Bewohner sollten zwischen 1.100 und 1.300 liegen. "+ operatingEmissions,operatingEmissions >= 1100 && operatingEmissions <= 1300);
     }
 
     @Test
     public void testGetOperatingCosts() {
-        int operatingCosts = scenario.getOperatingCosts();
-        assertTrue("Die Betriebskosten sollten zwischen 100.000 und 130.000 liegen. "+ operatingCosts, operatingCosts >= 100000 && operatingCosts <= 130000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getOperatingCosts();
+        }
+        int operatingCosts = (int) (sum /1500)/ 50;
+        assertTrue("Die Betriebskosten pro Bewohner  sollten zwischen 2.300 und 2.700 liegen. "+ operatingCosts, operatingCosts >= 2300 && operatingCosts <= 2700);
     }
 
     @Test
     public void testGetLifetime() {
-        int lifetime = scenario.getLifetime();
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getLifetime();
+        }
+        int lifetime = (int) sum/1500;
         assertTrue( "Die Lebensdauer des Gebäudes sollte zwischen 45 und 55 Jahren liegen. "+ lifetime, lifetime >= 45 && lifetime <= 55);
     }
 
     @Test
     public void testGetDemolitionCosts() {
-        int demolitionCosts = scenario.getDemolitionCosts();
-        assertTrue( "Die Abrisskosten sollten zwischen 900.000 und 1.100.000 liegen. "+ demolitionCosts, demolitionCosts >= 900000 && demolitionCosts <= 1100000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getDemolitionCosts();
+        }
+        int demolitionCosts = (int) (sum /1500)/ 50;
+        assertTrue( "Die Abrisskosten pro Bewohner sollten zwischen 9.000 und 11.000 liegen. "+ demolitionCosts, demolitionCosts >= 9000 && demolitionCosts <= 11000);
     }
 
     @Test
     public void testGetDemolitionEmissions() {
-        int demolitionEmissions = scenario.getDemolitionEmissions();
-        assertTrue( "Die Abrissemissionen sollten zwischen 180.000 und 220.000 liegen. " +demolitionEmissions, demolitionEmissions >= 180000 && demolitionEmissions <= 220000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getDemolitionEmissions();
+        }
+        int demolitionEmissions = (int) (sum /1500)/ 50;
+        assertTrue( "Die Abrissemissionen pro Bewohner sollten zwischen 1.800 und 2.200 liegen. " +demolitionEmissions, demolitionEmissions >= 1800 && demolitionEmissions <= 2200);
     }
 
     @Test
     public void testGetDemolitionWaste() {
-        int demolitionWaste = scenario.getDemolitionWaste();
-        assertTrue( "Der Abrissabfall sollte zwischen 3.700.000 und 4.300.000 liegen. " +demolitionWaste, demolitionWaste >= 3700000 && demolitionWaste <= 4300000);
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getDemolitionWaste();
+        }
+        int demolitionWaste = (int) (sum /1500)/ 50;
+        assertTrue( "Der Abrissabfall pro Bewohner sollte zwischen 3.700 und 4.300 liegen. " +demolitionWaste, demolitionWaste >= 3700 && demolitionWaste <= 4300);
     }
 
     @Test
     public void testGetInitialResidentSatisfaction() {
-        int initialSatisfaction = scenario.getInitialResidentSatisfaction();
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getInitialResidentSatisfaction();
+        }
+        int initialSatisfaction = (int) (sum /1500);
         assertTrue( "Die anfängliche Bewohnerzufriedenheit sollte zwischen 60 und 70 liegen. "+ initialSatisfaction, initialSatisfaction >= 60 && initialSatisfaction <= 70);
     }
 
     @Test
     public void testGetAverageSatisfactionDeclinePerYear() {
-        int satisfactionDecline = scenario.getAverageSatisfactionDeclinePerYear();
+        double sum = 0;
+        for (int i = 0; i < 1500; i++) {
+            sum = sum + scenario.getAverageSatisfactionDeclinePerYear();
+        }
+        int satisfactionDecline = (int) (sum /1500);
         assertTrue( "Der durchschnittliche Zufriedenheitsrückgang pro Jahr sollte zwischen 2 und 4 liegen. "+satisfactionDecline, satisfactionDecline >= 2 && satisfactionDecline <= 4);
     }
 }
