@@ -3,6 +3,7 @@ import src.main.java.scenarios.MinimalScenario;
 import src.main.java.scenarios.EcologicalScenario;
 import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
+import src.main.java.statistics.Statistics;
 
 
 /**
@@ -28,7 +29,8 @@ public class Test {
     public static void main(String[] args) {
         //Startet die Simulationen.
         int simulationen = 15;
-        Simulation simulation = new Simulation();
+        Statistics statistics = new Statistics();
+        Simulation simulation = new Simulation(statistics);
         Scenario MinimalScenario = new MinimalScenario();
             //Simulating Minimal Scenario
         simulation.runSimulation(MinimalScenario, simulationen);

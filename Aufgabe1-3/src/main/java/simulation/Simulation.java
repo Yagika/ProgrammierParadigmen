@@ -11,6 +11,11 @@ import java.util.Arrays;
  * emissions, waste, and resident satisfaction.
  */
 public class Simulation {
+    private Statistics statistics;
+
+    public Simulation(Statistics statistics) {
+        this.statistics = statistics;
+    }
 
     public void runSimulation(Scenario scenario, int simulationRuns){
         scenario.initiate();
@@ -53,7 +58,6 @@ public class Simulation {
     public ScenarioResults runScenario(Scenario scenario) {
         System.out.println("\n----------------------------");
         System.out.println("Simulating a " + scenario.getName());
-        Statistics statistics = new Statistics();
 
         //Compute catastrophe timestamp
         int catastropheTimeStamp = statistics.returnCatastropheTimestamp();
