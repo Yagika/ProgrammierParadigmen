@@ -28,6 +28,9 @@ public class SimulationTest {
         MockitoAnnotations.openMocks(this); // Initialize mocks
     }
 
+    /**
+     * Tests whether the simulation runs correctly with basic scenario parameters.
+     */
     @Test
     public void testRunSimulationBasic() {
         // Arrange
@@ -62,7 +65,9 @@ public class SimulationTest {
         // You can add further verification for outputs printed by checking System.out prints
     }
 
-
+    /**
+     * Tests whether the lifetime computation is correct.
+     */
     @Test
     public void testComputeLifetime() {
         // Arrange
@@ -76,7 +81,9 @@ public class SimulationTest {
         assertEquals(30, lifetime); // Lifetime should be limited by catastrophe
     }
 
-
+    /**
+     * Tests if cost per resident per year is calculated correctly.
+     */
     @Test
     public void testTotalCostPerResidentPerYear() {
         // Arrange
@@ -98,6 +105,9 @@ public class SimulationTest {
         assertEquals(expectedCostPerResidentPerYear, costPerResidentPerYear);
     }
 
+    /**
+     * Tests if emissions per resident per year is calculated correctly.
+     */
     @Test
     public void testTotalEmissionsPerResidentPerYear() {
         // Arrange
@@ -118,6 +128,9 @@ public class SimulationTest {
         assertEquals(expectedEmissionsPerResidentPerYear, emissionsPerResidentPerYear);
     }
 
+    /**
+     * Tests if waste per resident per year is calculated correctly.
+     */
     @Test
     public void testTotalWastePerYearPerResident() {
         // Arrange
