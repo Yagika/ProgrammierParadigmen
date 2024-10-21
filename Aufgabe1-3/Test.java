@@ -7,6 +7,7 @@ import src.main.java.simulation.Simulation;
 
 /**
  * Arbeitsteilung
+ * Je Arbeitspaket ist der Hauptverantwortliche genannt. Die anderen Gruppenmitglieder haben den Hauptverantwortlichen unterstützt.
  *  Grundstruktur: Moritz, Yana und Larissa
  *  Scenarios:
  *      HighQuality: Larissa

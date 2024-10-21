@@ -13,8 +13,9 @@ import java.util.Arrays;
 public class Simulation {
 
     public void runSimulation(Scenario scenario, int simulationRuns){
+        scenario.initiate();
         ScenarioResults[] results = new ScenarioResults[simulationRuns];
-        for (int i = 0; i <simulationRuns; i++) {
+        for (int i = 0; i < simulationRuns; i++) {
             results[i] = runScenario(scenario);
         }
         ScenarioResults average = computeAverageScenario(results);
@@ -52,11 +53,12 @@ public class Simulation {
     public ScenarioResults runScenario(Scenario scenario) {
         System.out.println("\n----------------------------");
         System.out.println("Simulating a " + scenario.getName());
-        scenario.initiate();
         Statistics statistics = new Statistics();
 
+        //Compute catastrophe timestamp
         int catastropheTimeStamp = statistics.returnCatastropheTimestamp();
 
+        //Compute renovation timestamps
         int[] renovationTimeStamps = statistics.returnRenovationTimeStamps(scenario);
 
         int lifetime = computeLifetime(scenario, catastropheTimeStamp);
@@ -70,7 +72,7 @@ public class Simulation {
         int wastePerResidentPerYear = totalWastePerYearPerResident(scenario, lifetime, renovationTimeStamps);
 
         //Compute cost per resident per year each decade
-        int decades = (lifetime + 9) / 10;  // Calculate the number of decades
+        int decades = (lifetime + 9) / 10;  // Calculate the number of decades (round up)
         int[] costPerResidentPerYearPerDecade = yearlyCostPerResidentPerDecade(scenario, renovationTimeStamps, lifetime, decades);
 
         //Compute Satisfaction
