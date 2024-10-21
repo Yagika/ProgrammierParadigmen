@@ -253,6 +253,8 @@ public class Simulation {
      *               catastrophe timestamp and lifetime.
      */
     private void printScenario(ScenarioResults result) {
+        System.out.println("----------------------------\n----------------------------");
+        System.out.println("Average scenario results:");
         System.out.println("Cost per resident per year: " + result.getCostPerResidentPerYear());
         if(result.getCatastropheTimeStamp() == result.getLifetime() && result.isFatalCatastrophe()) {
             System.out.println("Fatal catastrophe after " + result.getCatastropheTimeStamp() + " years");
@@ -285,6 +287,7 @@ public class Simulation {
         }
         int sustainabilityScore = sustainabilityScore(result.getCostPerResidentPerYear(),result.getEmissionsPerResidentPerYear(),result.getWastePerResidentPerYear(), satisfactionPerResidentPerDecade);
         System.out.println("Over all sustainability score: " + sustainabilityScore);
+        System.out.println("----------------------------\n----------------------------");
     }
 
     /**
