@@ -17,6 +17,11 @@ public class StatisticsTest {
 
     Statistics statistics = new Statistics();
 
+    /**
+     * Tests the calculation of a random number with a specified mean and deviation.
+     * It runs the calculation 1500 times and asserts that the average of the generated
+     * random numbers falls within the expected range of 50 to 150.
+     */
     @Test
     public void testCalculateRandomNumberWithDeviation() {
         int sum = 0;
@@ -27,6 +32,11 @@ public class StatisticsTest {
         assertTrue("The mean of the random numbers should be between 50 and 150.",mean <= 150 && mean >= 50 );
     }
 
+    /**
+     * Tests the generation of a random catastrophe timestamp.
+     * It asserts that each generated timestamp falls within the range of 0 to 300
+     * over 1500 iterations.
+     */
     @Test
     public void testReturnCatastropheTimestamp(){
         for (int i = 0; i < 1500; i++) {
@@ -35,6 +45,11 @@ public class StatisticsTest {
         }
     }
 
+    /**
+     * Tests the computation of renovation time stamps for a HighQualityScenario.
+     * It calculates the intervals between renovation timestamps over 1500 iterations
+     * and asserts that the mean interval falls within the range of 17 to 33.
+     */
     @Test
     public void testComputeRenovationTimeStampsOfHighQualityScenario(){
         int entries = 0;
@@ -56,6 +71,11 @@ public class StatisticsTest {
         assertTrue("The mean of the renovation intervals from HighQualityScenario should be between 17 and 33.",mean >= 17 && mean <= 33 );
     }
 
+    /**
+     * Tests the computation of renovation time stamps for a MinimalScenario.
+     * It calculates the intervals between renovation timestamps over 1500 iterations
+     * and asserts that the mean interval falls within the range of 15 to 25.
+     */
     @Test
     public void testComputeRenovationTimeStampsOfMinimalScenario(){
         int entries = 0;
@@ -77,6 +97,11 @@ public class StatisticsTest {
         assertTrue("The mean of the renovation intervals from HighQualityScenario should be between 15 and 35.",mean >= 15 && mean <= 25 );
     }
 
+    /**
+     * Tests the computation of renovation time stamps for an EcologicalScenario.
+     * It calculates the intervals between renovation timestamps over 1500 iterations
+     * and asserts that the mean interval falls within the range of 15 to 25.
+     */
     @Test
     public void testComputeRenovationTimeStampsOfEcologicalScenario(){
         int entries = 0;

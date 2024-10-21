@@ -4,7 +4,7 @@ import src.main.java.scenarios.Scenario;
 import src.main.java.statistics.Statistics;
 
 /**
- * Represents a minimal construction scenario.
+ * Represents a minimal construction scenario. (Module)
  * This class extends the abstract class Scenario and provides basic attributes
  * and methods relevant to a minimal construction context.
  */
@@ -24,6 +24,79 @@ public class MinimalScenario extends Scenario {
      */
     int numberOfResidents = 50;
 
+
+    /**
+     * The construction costs of the scenario in Euros.
+     */
+    private int constructionCosts;
+
+    /**
+     * The CO2 emissions produced during construction in kg CO2.
+     */
+    private int constructionEmissions;
+
+    /**
+     * The renovation costs of the scenario in Euros.
+     */
+    private int renovationCosts;
+
+    /**
+     * The CO2 emissions produced during renovation in kg CO2.
+     */
+    private int renovationEmissions;
+
+    /**
+     * The amount of waste produced during renovation in kg.
+     */
+    private int renovationWaste;
+
+    /**
+     * The CO2 emissions produced during ongoing operations in kg CO2 per year.
+     */
+    private int operatingEmissions;
+
+    /**
+     * The ongoing operating costs of the scenario in Euros per year.
+     */
+    private int operatingCosts;
+
+    /**
+     * The lifetime of the building in years.
+     */
+    private int lifetime;
+
+    /**
+     * The demolition costs of the building in Euros.
+     */
+    private int demolitionCosts;
+
+    /**
+     * The CO2 emissions produced during demolition in kg CO2.
+     */
+    private int demolitionEmissions;
+
+    /**
+     * The amount of waste produced during demolition in kg.
+     */
+    private int demolitionWaste;
+
+    /**
+     * The initial satisfaction level of the residents on a scale of 1 to 10.
+     */
+    private int initialResidentSatisfaction;
+
+    /**
+     * The average decline in resident satisfaction per year.
+     */
+    private int averageSatisfactionDeclinePerYear;
+
+    /**
+     * The increase in resident satisfaction due to renovation on a scale of 1 to 10.
+     */
+    private int satisfactionIncrease;
+
+
+
     /**
      * Returns the name of the scenario.
      *
@@ -35,90 +108,135 @@ public class MinimalScenario extends Scenario {
     }
 
     /**
-     * Initializes the scenario by setting up the number of residents.
+     * Initializes the scenario, setting up all information.
+     *
      */
     @Override
     public void initiate() {
-        numberOfResidents = statistics.calculateRandomNumberWithDeviation(50, 10);
+        numberOfResidents = computeNumberOfResidents();
+        constructionCosts = computeConstructionCosts();
+        constructionEmissions = computeConstructionEmissions();
+        renovationCosts = computeRenovationCosts();
+        renovationEmissions = computeRenovationEmissions();
+        renovationWaste = computeRenovationWaste();
+        operatingEmissions = computeOperatingEmissions();
+        operatingCosts = computeOperatingCosts();
+        lifetime = computeLifetime();
+        demolitionCosts = computeDemolitionCosts();
+        demolitionWaste = computeDemolitionWaste();
+        demolitionEmissions = computeDemolitionEmissions();
+        initialResidentSatisfaction = computeInitialResidentSatisfaction();
+        averageSatisfactionDeclinePerYear = computeAverageSatisfactionDeclinePerYear();
+        satisfactionIncrease = computeSatisfactionIncrease();
     }
 
     /**
-     * Returns the construction costs for this scenario.
+     * Returns the construction costs.
+     *
+     * <p>The costs are based on the number of residents, with a random variation
+     * added. A random value is generated using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module), centered around a base cost of
+     * 100,000 with a deviation of 650.</p>
      *
      * @return total construction costs based on the number of residents
      */
+
     @Override
-    public int getConstructionCosts() {
+    public int computeConstructionCosts() {
         return statistics.calculateRandomNumberWithDeviation(100000, 650) * numberOfResidents;
     }
 
     /**
-     * Returns the construction emissions for this scenario.
+     * Returns the construction emissions.
+     *
+     * <p>The emissions are based on the number of residents, with a random variation
+     * applied. A random value is generated using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module), with a base value of 200 and a deviation of 15.</p>
      *
      * @return total construction emissions based on the number of residents
      */
     @Override
-    public int getConstructionEmissions() {
+    public int computeConstructionEmissions() {
         return statistics.calculateRandomNumberWithDeviation(200, 15) * numberOfResidents;
     }
 
     /**
-     * Returns the renovation costs for this scenario.
+     * Returns the renovation costs.
+     *
+     * <p>The renovation costs are calculated based on the number of residents.
+     * A random variation is applied using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module), around a base value of 17,500 with a deviation of 1,500.</p>
      *
      * @return total renovation costs based on the number of residents
      */
     @Override
-    public int getRenovationCosts() {
+    public int computeRenovationCosts() {
         return statistics.calculateRandomNumberWithDeviation(17500, 1500) * numberOfResidents;
     }
 
     /**
-     * Returns the renovation emissions for this scenario.
+     * Returns the renovation emissions.
      *
-     * @return total renovation emissions based on the number of residents
+     * <p>The renovation emissions are calculated similarly to costs, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module), with a base value of 3,000 and a deviation of 250.</p>
+     *
+     * @return total renovation emissions based on the number of units
      */
     @Override
-    public int getRenovationEmissions() {
+    public int computeRenovationEmissions() {
         return statistics.calculateRandomNumberWithDeviation(3000, 250) * numberOfResidents;
     }
 
     /**
-     * Returns the increase in resident satisfaction after renovations.
+     * Returns the satisfaction increase after renovations.
      *
-     * @return increase in satisfaction due to renovations
+     * <p>This method returns a random value around a base increase of 15 with a deviation of 3
+     * using the {@code calculateRandomNumberWithDeviation} method from the {@code statistics} class (module)
+     * to represent the change in satisfaction following a renovation.</p>
+     *
+     * @return increase in satisfaction after renovations
      */
     @Override
-    public int getSatisfactionIncrease() {
+    public int computeSatisfactionIncrease() {
         return statistics.calculateRandomNumberWithDeviation(15, 3);
     }
 
     /**
-     * Returns the waste produced during renovations.
+     * Returns the waste generated during renovation.
+     *
+     * <p>The waste is calculated based on the number of residents, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module) with a base value of 150 and a deviation of 20.</p>
      *
      * @return total renovation waste based on the number of residents
      */
     @Override
-    public int getRenovationWaste() {
+    public int computeRenovationWaste() {
         return statistics.calculateRandomNumberWithDeviation(150, 20) * numberOfResidents;
     }
 
     /**
-     * Returns the operating emissions for this scenario.
+     * Returns the operating emissions.
+     *
+     * <p>Calculates operating emissions using the {@code calculateRandomNumberWithDeviation} method from the {@code statistics}
+     * class (module) with a base value of 1,200 and a deviation of 100, adjusted for the number of residents.</p>
      *
      * @return total operating emissions based on the number of residents
      */
     @Override
-    public int getOperatingEmissions() {
+    public int computeOperatingEmissions() {
         return statistics.calculateRandomNumberWithDeviation(1200, 100) * numberOfResidents;
     }
 
     /**
-     * Returns the operating costs for this scenario.
+     * Returns the operating costs.
+     *
+     * <p>Calculates operating costs based on the {@code calculateRandomNumberWithDeviation} method from the {@code statistics}
+     * class (module) with a base value of 2,500 and a deviation of 200, multiplied by the number of residents.</p>
      *
      * @return total operating costs based on the number of residents
      */
     @Override
-    public int getOperatingCosts() {
+    public int computeOperatingCosts() {
         return statistics.calculateRandomNumberWithDeviation(2500, 200) * numberOfResidents;
     }
 
@@ -128,69 +246,238 @@ public class MinimalScenario extends Scenario {
      * @return the number of residents
      */
     @Override
-    public int getNumberOfResidents() {
+    public int computeNumberOfResidents() {
         return numberOfResidents;
     }
 
     /**
-     * Returns the expected lifetime of the building in this scenario.
+     * Returns the building's lifetime.
      *
-     * @return the building's lifetime in years
+     * <p>The building's lifetime is calculated using a random variation around a base of
+     * 50 years with a deviation of 5 years, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module).</p>
+     *
+     * @return the expected lifetime of the building in years
      */
     @Override
-    public int getLifetime() {
+    public int computeLifetime() {
         return statistics.calculateRandomNumberWithDeviation(50, 5);
     }
 
-
     /**
-     * Returns the demolition costs for this scenario.
+     * Returns the demolition costs.
+     *
+     * <p>The demolition costs are based on the number of residents, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module) with a base value of 10,000 and a deviation of 1,000.</p>
      *
      * @return total demolition costs based on the number of residents
      */
     @Override
-    public int getDemolitionCosts() {
+    public int computeDemolitionCosts() {
         return statistics.calculateRandomNumberWithDeviation(10000, 1000) * numberOfResidents;
     }
 
     /**
-     * Returns the demolition emissions for this scenario.
+     * Returns the demolition emissions.
+     *
+     * <p>The demolition emissions are based on the number of residents, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module) with a base value of 2,000 and a deviation of 200.</p>
      *
      * @return total demolition emissions based on the number of residents
      */
     @Override
-    public int getDemolitionEmissions() {
+    public int computeDemolitionEmissions() {
         return statistics.calculateRandomNumberWithDeviation(2000, 200) * numberOfResidents;
     }
 
     /**
-     * Returns the amount of waste produced during demolition.
+     * Returns the demolition waste generated.
+     *
+     * <p>The demolition waste is calculated based on the number of residents, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module) with a base value of 4,00 and a deviation of 300.</p>
      *
      * @return total demolition waste based on the number of residents
      */
     @Override
-    public int getDemolitionWaste() {
+    public int computeDemolitionWaste() {
         return statistics.calculateRandomNumberWithDeviation(4000, 300) * numberOfResidents;
     }
 
     /**
-     * Returns the initial satisfaction level of residents.
+     * Returns the initial resident satisfaction.
      *
-     * @return initial resident satisfaction level
+     * <p>Calculates the initial satisfaction level of residents, using the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module) with a base value of 65 and a deviation of 5.</p>
+     *
+     * @return initial satisfaction level of the residents
      */
     @Override
-    public int getInitialResidentSatisfaction() {
+    public int computeInitialResidentSatisfaction() {
         return statistics.calculateRandomNumberWithDeviation(65, 5);
     }
 
     /**
      * Returns the average satisfaction decline per year.
      *
-     * @return the annual decline in satisfaction
+     * <p>Calculates the average decline in resident satisfaction each year, based on the {@code calculateRandomNumberWithDeviation}
+     * method from the {@code statistics} class (module) with a base value of 3 and a deviation of 1.</p>
+     *
+     * @return average annual decline in resident satisfaction
+     */
+    @Override
+    public int computeAverageSatisfactionDeclinePerYear() {
+        return statistics.calculateRandomNumberWithDeviation(3, 1);
+    }
+
+
+    /**
+     * Returns the construction costs of the scenario.
+     *
+     * @return the construction costs in Euros.
+     */
+    @Override
+    public int getConstructionCosts() {
+        return constructionCosts;
+    }
+
+    /**
+     * Returns the CO2 emissions produced during construction.
+     *
+     * @return the construction emissions in kg CO2.
+     */
+    @Override
+    public int getConstructionEmissions() {
+        return constructionEmissions;
+    }
+
+    /**
+     * Returns the renovation costs of the scenario.
+     *
+     * @return the renovation costs in Euros.
+     */
+    @Override
+    public int getRenovationCosts() {
+        return renovationCosts;
+    }
+
+    /**
+     * Returns the CO2 emissions produced during renovation.
+     *
+     * @return the renovation emissions in kg CO2.
+     */
+    @Override
+    public int getRenovationEmissions() {
+        return renovationEmissions;
+    }
+
+    /**
+     * Returns the amount of waste produced during renovation.
+     *
+     * @return the renovation waste in kg.
+     */
+    @Override
+    public int getRenovationWaste() {
+        return renovationWaste;
+    }
+
+    /**
+     * Returns the CO2 emissions produced during ongoing operations.
+     *
+     * @return the operating emissions in kg CO2 per year.
+     */
+    @Override
+    public int getOperatingEmissions() {
+        return operatingEmissions;
+    }
+
+    /**
+     * Returns the ongoing operating costs of the scenario.
+     *
+     * @return the operating costs in Euros per year.
+     */
+    @Override
+    public int getOperatingCosts() {
+        return operatingCosts;
+    }
+
+    /**
+     * Returns the number of residents in the scenario.
+     *
+     * @return the number of residents.
+     */
+    @Override
+    public int getNumberOfResidents() {
+        return numberOfResidents;
+    }
+
+    /**
+     * Returns the lifetime of the building in years.
+     *
+     * @return the lifetime in years.
+     */
+    @Override
+    public int getLifetime() {
+        return lifetime;
+    }
+
+    /**
+     * Returns the demolition costs of the building.
+     *
+     * @return the demolition costs in Euros.
+     */
+    @Override
+    public int getDemolitionCosts() {
+        return demolitionCosts;
+    }
+
+    /**
+     * Returns the CO2 emissions produced during demolition.
+     *
+     * @return the demolition emissions in kg CO2.
+     */
+    @Override
+    public int getDemolitionEmissions() {
+        return demolitionEmissions;
+    }
+
+    /**
+     * Returns the amount of waste produced during demolition.
+     *
+     * @return the demolition waste in kg.
+     */
+    @Override
+    public int getDemolitionWaste() {
+        return demolitionWaste;
+    }
+
+    /**
+     * Returns the initial satisfaction level of the residents.
+     *
+     * @return the satisfaction level on a scale of 1 to 10.
+     */
+    @Override
+    public int getInitialResidentSatisfaction() {
+        return initialResidentSatisfaction;
+    }
+
+    /**
+     * Returns the average decline in resident satisfaction per year.
+     *
+     * @return the decline in satisfaction per year.
      */
     @Override
     public int getAverageSatisfactionDeclinePerYear() {
-        return statistics.calculateRandomNumberWithDeviation(3, 1);
+        return averageSatisfactionDeclinePerYear;
+    }
+
+    /**
+     * Returns the increase in satisfaction due to renovation.
+     *
+     * @return the increase in satisfaction on a scale of 1 to 10.
+     */
+    @Override
+    public int getSatisfactionIncrease() {
+        return satisfactionIncrease;
     }
 
 
