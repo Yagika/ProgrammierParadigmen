@@ -1,24 +1,138 @@
 package test.java.simulation;
 
-//import org.junit.jupiter.api.Test;
-//import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.Test;
-import src.main.java.scenarios.HighQualityScenario;
-import src.main.java.scenarios.MinimalScenario;
-import src.main.java.scenarios.EcologicalScenario;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
+import src.main.java.statistics.Statistics;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
 
-/**
- * This class is designed to test the functionality of the Simulation class.
- */
 public class SimulationTest {
+
+    @Mock
+    private Scenario scenario; // Mocking Scenario class
+
+    @Mock
+    private Statistics statistics; // Mocking Statistics class
+
+    @InjectMocks
+    private Simulation simulation; // Inject mocks into Simulation class
+
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this); // Initialize mocks
+    }
+
     @Test
-    public void testRun() {
-        Simulation simulation = new Simulation();
-        simulation.run(new HighQualityScenario());
-        assertTrue(true); // Platzhalter für echte Assertions
+    public void testRunSimulationBasic() {
+        // Arrange
+        when(scenario.getName()).thenReturn("Test Scenario");
+        when(scenario.getInitialResidentSatisfaction()).thenReturn(80);
+        when(scenario.getAverageSatisfactionDeclinePerYear()).thenReturn(5);
+        when(scenario.getSatisfactionIncrease()).thenReturn(10);
+        when(scenario.getLifetime()).thenReturn(40); // Lifetime of 40 years
+        when(scenario.getNumberOfResidents()).thenReturn(100);
+        when(scenario.getRenovationCosts()).thenReturn(5000);
+        when(scenario.getRenovationEmissions()).thenReturn(300);
+        when(scenario.getRenovationWaste()).thenReturn(200);
+        when(scenario.getOperatingCosts()).thenReturn(200);
+        when(scenario.getConstructionCosts()).thenReturn(10000);
+        when(scenario.getDemolitionCosts()).thenReturn(5000);
+        when(scenario.getOperatingEmissions()).thenReturn(100);
+        when(scenario.getConstructionEmissions()).thenReturn(500);
+        when(scenario.getDemolitionEmissions()).thenReturn(300);
+        when(scenario.getDemolitionWaste()).thenReturn(400);
+
+        // Mocking Statistics behavior
+        when(statistics.returnCatastropheTimestamp()).thenReturn(30); // Catastrophe at year 30
+        when(statistics.returnRenovationTimeStamps(any(Scenario.class))).thenReturn(new int[]{10, 20});
+
+        // Act
+        simulation.runScenario(scenario);
+
+        // Assert
+        verify(scenario).initiate(); // Ensure initiate was called
+        verify(statistics).returnCatastropheTimestamp(); // Ensure catastrophe timestamp was retrieved
+        verify(statistics).returnRenovationTimeStamps(scenario); // Ensure renovation timestamps were retrieved
+
+        // You can add further verification for outputs printed by checking System.out prints
+    }
+
+
+    @Test
+    public void testComputeLifetime() {
+        // Arrange
+        when(scenario.getLifetime()).thenReturn(40); // Lifetime of 40 years
+        int catastropheTimeStamp = 30;
+
+        // Act
+        int lifetime = simulation.computeLifetime(scenario, catastropheTimeStamp);
+
+        // Assert
+        assertEquals(30, lifetime); // Lifetime should be limited by catastrophe
+    }
+
+
+    @Test
+    public void testTotalCostPerResidentPerYear() {
+        // Arrange
+        when(scenario.getNumberOfResidents()).thenReturn(100);
+        when(scenario.getRenovationCosts()).thenReturn(5000);
+        when(scenario.getOperatingCosts()).thenReturn(200);
+        when(scenario.getConstructionCosts()).thenReturn(10000);
+        when(scenario.getDemolitionCosts()).thenReturn(5000);
+
+        int lifetime = 30;
+        int[] renovationTimeStamps = {10, 20};
+
+        // Act
+        int costPerResidentPerYear = simulation.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime);
+
+        // Assert
+        int expectedCostPerResidentPerYear = (2 * 5000 + 30 * 200 + 10000 + 5000) / (100 * 30);
+        assertEquals(expectedCostPerResidentPerYear, costPerResidentPerYear);
+    }
+
+    @Test
+    public void testTotalEmissionsPerResidentPerYear() {
+        // Arrange
+        when(scenario.getNumberOfResidents()).thenReturn(100);
+        when(scenario.getRenovationEmissions()).thenReturn(300);
+        when(scenario.getOperatingEmissions()).thenReturn(100);
+        when(scenario.getConstructionEmissions()).thenReturn(500);
+        when(scenario.getDemolitionEmissions()).thenReturn(300);
+
+        int lifetime = 30;
+        int[] renovationTimeStamps = {10, 20};
+
+        // Act
+        int emissionsPerResidentPerYear = simulation.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime);
+
+        // Assert
+        int expectedEmissionsPerResidentPerYear = (2 * 300 + 30 * 100 + 500 + 300) / (100 * 30);
+        assertEquals(expectedEmissionsPerResidentPerYear, emissionsPerResidentPerYear);
+    }
+
+    @Test
+    public void testTotalWastePerYearPerResident() {
+        // Arrange
+        when(scenario.getNumberOfResidents()).thenReturn(100);
+        when(scenario.getRenovationWaste()).thenReturn(200);
+        when(scenario.getDemolitionWaste()).thenReturn(400);
+
+        int lifetime = 30;
+        int[] renovationTimeStamps = {10, 20};
+
+        // Act
+        int totalWaste = simulation.totalWastePerYearPerResident(scenario, lifetime, renovationTimeStamps);
+
+        // Assert
+        int expectedWastePerResidentPerYear = (2 * 200 + 400) / (100 * 30);
+        assertEquals(expectedWastePerResidentPerYear, totalWaste);
     }
 }

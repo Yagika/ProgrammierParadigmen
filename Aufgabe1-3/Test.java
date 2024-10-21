@@ -26,19 +26,19 @@ import src.main.java.simulation.Simulation;
 public class Test {
     public static void main(String[] args) {
         //Startet die Simulationen.
-        for (int i = 0; i < 15; i++) {
-            Simulation simulation = new Simulation();
-            //Simulating a Minimal Scenario
-            Scenario MinimalScenario = new MinimalScenario();
-            simulation.run(MinimalScenario);
+        int simulationen = 15;
+        Simulation simulation = new Simulation();
+        Scenario MinimalScenario = new MinimalScenario();
+            //Simulating Minimal Scenario
+        simulation.runSimulation(MinimalScenario, simulationen);
 
-            //Simulating a Ecological Scenario
-            Scenario EcologicalScenario = new EcologicalScenario();
-            simulation.run(EcologicalScenario);
+            //Simulating Ecological Scenario
+        Scenario EcologicalScenario = new EcologicalScenario();
+        simulation.runSimulation(EcologicalScenario, simulationen);
 
-            //Simulating a High Quality Scenario
-            Scenario HighQualityScenario = new HighQualityScenario();
-            simulation.run(HighQualityScenario);
-        }
+            //Simulating High Quality Scenario
+        Scenario HighQualityScenario = new HighQualityScenario();
+        simulation.runSimulation(HighQualityScenario, simulationen);
+
     }
 }
