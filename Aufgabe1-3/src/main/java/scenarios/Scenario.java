@@ -14,7 +14,63 @@ public abstract class Scenario {
 
     /** Construction Costs and Emissions*/
 
-    // Returns the total construction costs associated with the scenario
+    // Returns computed total construction costs associated with the scenario
+    public abstract int computeConstructionCosts();
+
+    // Returns computed total emissions produced during construction
+    public abstract int computeConstructionEmissions();
+
+    /** Renovations*/
+
+    // Returns computed renovation costs for this scenario
+    public abstract int computeRenovationCosts();
+
+    // Returns computed emissions produced during renovations
+    public abstract int computeRenovationEmissions();
+
+    // Returns computed amount of waste produced during renovations
+    public abstract int computeRenovationWaste();
+
+    /** Operating Costs*/
+
+    // Returns computed emissions produced during the operation of the scenario
+    public abstract int computeOperatingEmissions();
+
+    // Returns computed operating energy consumption costs
+    public abstract int computeOperatingCosts();
+
+    /**Other Metrics*/
+
+    // Returns computed number of residents in the scenario
+    public abstract int computeNumberOfResidents();
+
+    // Returns computed expected lifetime of the scenario
+    public abstract int computeLifetime();
+
+    /** Demolition*/
+
+    // Returns computed costs associated with demolition
+    public abstract int computeDemolitionCosts();
+
+    // Returns computed emissions produced during demolition
+    public abstract int computeDemolitionEmissions();
+
+    // Returns computed amount of waste produced during demolition
+    public abstract int computeDemolitionWaste();
+
+    /** Satisfaction*/
+    // Returns computed initial resident satisfaction level
+    public abstract int computeInitialResidentSatisfaction();
+
+    // Returns computed average decline in satisfaction per year
+    public abstract int computeAverageSatisfactionDeclinePerYear();
+
+    // Returns computed increase in resident satisfaction due to renovations
+    public abstract int computeSatisfactionIncrease();
+
+
+    /**Getter for computed information*/
+    // Returns computed total construction costs associated with the scenario
     public abstract int getConstructionCosts();
 
     // Returns the total emissions produced during construction
@@ -67,5 +123,4 @@ public abstract class Scenario {
 
     // Returns the increase in resident satisfaction due to renovations
     public abstract int getSatisfactionIncrease();
-
 }

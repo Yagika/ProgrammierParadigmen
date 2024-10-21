@@ -40,10 +40,10 @@ public class MinimalScenarioTest {
      * and asserts that the average is between 40 and 60 inclusive.
      */
     @Test
-    public void testGetNumberOfResidents() {
+    public void testComputeNumberOfResidents() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getNumberOfResidents();
+            sum = sum + scenario.computeNumberOfResidents();
         }
         int residents = (int) (sum / 1500);
         assertTrue("The number of residents should be between 40 and 60. " + residents, residents >= 40 && residents <= 60);
@@ -55,10 +55,10 @@ public class MinimalScenarioTest {
      * and asserts that the average is between 99,350 and 100,650 inclusive.
      */
     @Test
-    public void testGetConstructionCosts() {
+    public void testComputeConstructionCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getConstructionCosts();
+            sum = sum + scenario.computeConstructionCosts();
         }
         int costs = (int) (sum / 1500) / 50;
         assertTrue("The construction costs per inhabitant were to be between 99,350 and 100,650. " + costs, costs >= 99350 && costs <= 100650);
@@ -70,11 +70,11 @@ public class MinimalScenarioTest {
      * it is between 185 and 215 inclusive.
      */
     @Test
-    public void testGetConstructionEmissions() {
+    public void testComputeConstructionEmissions() {
 
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getConstructionEmissions();
+            sum = sum + scenario.computeConstructionEmissions();
         }
         int emissions = (int) (sum / 1500) / 50;
         assertTrue("The construction emissions per inhabitant should be between 185 and 215. " + emissions, emissions >= 185 && emissions <= 215);
@@ -86,10 +86,10 @@ public class MinimalScenarioTest {
      * it is between 16,000 and 19,000 inclusive.
      */
     @Test
-    public void testGetRenovationCosts() {
+    public void testComputeRenovationCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getRenovationCosts();
+            sum = sum + scenario.computeRenovationCosts();
         }
         int renovationCosts = (int) (sum / 1500) / 50;
         assertTrue("The renovation costs per inhabitant should be between 16.000 and 19.000. " + renovationCosts, renovationCosts >= 16000 && renovationCosts <= 19000);
@@ -101,10 +101,10 @@ public class MinimalScenarioTest {
      * it is between 2,750 and 3,250 inclusive.
      */
     @Test
-    public void testGetRenovationEmissions() {
+    public void testComputeRenovationEmissions() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getRenovationEmissions();
+            sum = sum + scenario.computeRenovationEmissions();
         }
         int renovationEmissions = (int) (sum / 1500) / 50;
         assertTrue("Renovation emissions per inhabitant should be between 2,750 and 3,250. " + renovationEmissions, renovationEmissions >= 2750 && renovationEmissions <= 3250);
@@ -116,10 +116,10 @@ public class MinimalScenarioTest {
      * it is between 12 and 18 inclusive.
      */
     @Test
-    public void testGetSatisfactionIncrease() {
+    public void testComputeSatisfactionIncrease() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getSatisfactionIncrease();
+            sum = sum + scenario.computeSatisfactionIncrease();
         }
         int satisfactionIncrease = (int) (sum / 1500);
         assertTrue("The increase in satisfaction should be between 12 and 18. " + satisfactionIncrease, satisfactionIncrease >= 12 && satisfactionIncrease <= 18);
@@ -132,10 +132,10 @@ public class MinimalScenarioTest {
      * it is between 130 and 170 inclusive.
      */
     @Test
-    public void testGetRenovationWaste() {
+    public void testComputeRenovationWaste() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getRenovationWaste();
+            sum = sum + scenario.computeRenovationWaste();
         }
         int renovationWaste = (int) (sum / 1500) / 50;
         assertTrue("The renovation waste per resident should be between 130 and 170. " + renovationWaste, renovationWaste >= 130 && renovationWaste <= 170);
@@ -147,10 +147,10 @@ public class MinimalScenarioTest {
      * it is between 1,100 and 1,300 inclusive.
      */
     @Test
-    public void testGetOperatingEmissions() {
+    public void testComputeOperatingEmissions() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getOperatingEmissions();
+            sum = sum + scenario.computeOperatingEmissions();
         }
         int operatingEmissions = (int) (sum / 1500) / 50;
         assertTrue("Operating emissions per inhabitant should be between 1,100 and 1,300. " + operatingEmissions, operatingEmissions >= 1100 && operatingEmissions <= 1300);
@@ -162,10 +162,10 @@ public class MinimalScenarioTest {
      * it is between 2,300 and 2,700 inclusive.
      */
     @Test
-    public void testGetOperatingCosts() {
+    public void testComputeOperatingCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getOperatingCosts();
+            sum = sum + scenario.computeOperatingCosts();
         }
         int operatingCosts = (int) (sum / 1500) / 50;
         assertTrue("The operating costs per inhabitant should be between 2,300 and 2,700. " + operatingCosts, operatingCosts >= 2300 && operatingCosts <= 2700);
@@ -177,10 +177,10 @@ public class MinimalScenarioTest {
      * it is between 45 and 55 years inclusive.
      */
     @Test
-    public void testGetLifetime() {
+    public void testComputeLifetime() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getLifetime();
+            sum = sum + scenario.computeLifetime();
         }
         int lifetime = (int) sum / 1500;
         assertTrue("The lifespan of the building should be between 45 and 55 years. " + lifetime, lifetime >= 45 && lifetime <= 55);
@@ -192,10 +192,10 @@ public class MinimalScenarioTest {
      * it is between 9,000 and 11,000 inclusive.
      */
     @Test
-    public void testGetDemolitionCosts() {
+    public void testComputeDemolitionCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getDemolitionCosts();
+            sum = sum + scenario.computeDemolitionCosts();
         }
         int demolitionCosts = (int) (sum / 1500) / 50;
         assertTrue("The demolition costs per resident should be between 9,000 and 11,000. " + demolitionCosts, demolitionCosts >= 9000 && demolitionCosts <= 11000);
@@ -207,10 +207,10 @@ public class MinimalScenarioTest {
      * it is between 1,800 and 2,200 inclusive.
      */
     @Test
-    public void testGetDemolitionEmissions() {
+    public void testComputeDemolitionEmissions() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getDemolitionEmissions();
+            sum = sum + scenario.computeDemolitionEmissions();
         }
         int demolitionEmissions = (int) (sum / 1500) / 50;
         assertTrue("Demolition emissions per resident should be between 1.800 and 2.200. " + demolitionEmissions, demolitionEmissions >= 1800 && demolitionEmissions <= 2200);
@@ -222,10 +222,10 @@ public class MinimalScenarioTest {
      * and asserts that the average is between 3,700 and 4,300 inclusive.
      */
     @Test
-    public void testGetDemolitionWaste() {
+    public void testComputeDemolitionWaste() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getDemolitionWaste();
+            sum = sum + scenario.computeDemolitionWaste();
         }
         int demolitionWaste = (int) (sum / 1500) / 50;
         assertTrue("The demolition waste per resident should be between 3,700 and 4,300. " + demolitionWaste, demolitionWaste >= 3700 && demolitionWaste <= 4300);
@@ -237,10 +237,10 @@ public class MinimalScenarioTest {
      * and asserts that it is between 60 and 70 inclusive.
      */
     @Test
-    public void testGetInitialResidentSatisfaction() {
+    public void testComputeInitialResidentSatisfaction() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getInitialResidentSatisfaction();
+            sum = sum + scenario.computeInitialResidentSatisfaction();
         }
         int initialSatisfaction = (int) (sum / 1500);
         assertTrue("The initial resident satisfaction should be between 60 and 70." + initialSatisfaction, initialSatisfaction >= 60 && initialSatisfaction <= 70);
@@ -252,10 +252,10 @@ public class MinimalScenarioTest {
      * and asserts that it is between 2 and 4 inclusive.
      */
     @Test
-    public void testGetAverageSatisfactionDeclinePerYear() {
+    public void testComputeAverageSatisfactionDeclinePerYear() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.getAverageSatisfactionDeclinePerYear();
+            sum = sum + scenario.computeAverageSatisfactionDeclinePerYear();
         }
         int satisfactionDecline = (int) (sum / 1500);
         assertTrue("The average decrease in satisfaction per year should be between 2 and 4. " + satisfactionDecline, satisfactionDecline >= 2 && satisfactionDecline <= 4);
