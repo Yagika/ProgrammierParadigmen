@@ -1,6 +1,6 @@
 package src.main.java.scenarios;
 /**
- * Abstract class representing a construction scenario.
+ * Abstract class representing a construction scenario.(Module)
  * This class defines the essential methods that any specific scenario must implement,
  * covering aspects such as construction, renovation, operating costs, demolition, and resident satisfaction.
  */
@@ -27,9 +27,6 @@ public abstract class Scenario {
 
     // Returns the emissions produced during renovations
     public abstract int getRenovationEmissions();
-
-    // Returns the increase in resident satisfaction due to renovations
-    public abstract int getSatisfactionIncrease();
 
     // Returns the amount of waste produced during renovations
     public abstract int getRenovationWaste();
@@ -67,4 +64,8 @@ public abstract class Scenario {
 
     // Returns the average decline in satisfaction per year
     public abstract int getAverageSatisfactionDeclinePerYear();
+
+    // Returns the increase in resident satisfaction due to renovations
+    public abstract int getSatisfactionIncrease();
+
 }
