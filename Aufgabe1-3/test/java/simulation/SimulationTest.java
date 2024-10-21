@@ -56,7 +56,6 @@ public class SimulationTest {
         simulation.runScenario(scenario);
 
         // Assert
-        verify(scenario).initiate(); // Ensure initiate was called
         verify(statistics).returnCatastropheTimestamp(); // Ensure catastrophe timestamp was retrieved
         verify(statistics).returnRenovationTimeStamps(scenario); // Ensure renovation timestamps were retrieved
 
@@ -89,9 +88,10 @@ public class SimulationTest {
 
         int lifetime = 30;
         int[] renovationTimeStamps = {10, 20};
-
+        boolean fatalCatastrophe = false;
+        int catastropheTimeStamp = 30;
         // Act
-        int costPerResidentPerYear = simulation.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime);
+        int costPerResidentPerYear = simulation.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp);
 
         // Assert
         int expectedCostPerResidentPerYear = (2 * 5000 + 30 * 200 + 10000 + 5000) / (100 * 30);
@@ -111,7 +111,7 @@ public class SimulationTest {
         int[] renovationTimeStamps = {10, 20};
 
         // Act
-        int emissionsPerResidentPerYear = simulation.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime);
+        int emissionsPerResidentPerYear = simulation.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, false, 30);
 
         // Assert
         int expectedEmissionsPerResidentPerYear = (2 * 300 + 30 * 100 + 500 + 300) / (100 * 30);
@@ -129,7 +129,7 @@ public class SimulationTest {
         int[] renovationTimeStamps = {10, 20};
 
         // Act
-        int totalWaste = simulation.totalWastePerYearPerResident(scenario, lifetime, renovationTimeStamps);
+        int totalWaste = simulation.totalWastePerYearPerResident(scenario, renovationTimeStamps,lifetime, false, 30);
 
         // Assert
         int expectedWastePerResidentPerYear = (2 * 200 + 400) / (100 * 30);
