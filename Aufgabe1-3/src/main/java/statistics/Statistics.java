@@ -38,6 +38,15 @@ public class Statistics {
     }
 
     /**
+     * Returns whether a catastrophe is fatal.
+     *
+     * @return true if the catastrophe is fatal, false otherwise
+     */
+    public boolean isFatalCatastrophe() {
+        return random.nextBoolean();
+    }
+
+    /**
      * Calculates renovation timestamps over the lifetime of a building.
      *
      * @param cycle       renovation cycle

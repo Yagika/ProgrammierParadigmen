@@ -10,7 +10,8 @@ public class ScenarioResults {
     int lifetime;
     int sustainabilityScore;
     int[] renovationTimeStamps;
-    public ScenarioResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] decadeSatisfaction, int catastropheTimeStamp, int lifetime, int sustainabilityScore, int[] renovationTimeStamps) {
+    boolean fatalCatastrophe;
+    public ScenarioResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] decadeSatisfaction, int catastropheTimeStamp, int lifetime, int sustainabilityScore, int[] renovationTimeStamps, boolean fatalCatastrophe) {
         this.costPerResidentPerYear = costPerResidentPerYear;
         this.costPerResidentPerYearPerDecade = costPerResidentPerYearPerDecade;
         this.emissionsPerResidentPerYear = emissionsPerResidentPerYear;
@@ -20,6 +21,11 @@ public class ScenarioResults {
         this.lifetime = lifetime;
         this.sustainabilityScore = sustainabilityScore;
         this.renovationTimeStamps = renovationTimeStamps;
+        this.fatalCatastrophe = fatalCatastrophe;
+    }
+
+    public boolean isFatalCatastrophe() {
+        return fatalCatastrophe;
     }
 
     public int getSustainabilityScore() {
