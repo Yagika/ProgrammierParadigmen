@@ -12,11 +12,20 @@ import java.util.Arrays;
  */
 public class Simulation {
     private Statistics statistics;
-
+    /**
+     * Constructor for the Simulation class.
+     *
+     * @param statistics the statistics object that provides data for catastrophe, renovation events, and other metrics.
+     */
     public Simulation(Statistics statistics) {
         this.statistics = statistics;
     }
-
+    /**
+     * Runs the simulation for the provided scenario and computes the average results over multiple runs.
+     *
+     * @param scenario the building scenario to simulate.
+     * @param simulationRuns the number of simulation iterations to run.
+     */
     public void runSimulation(Scenario scenario, int simulationRuns){
         scenario.initiate();
         ScenarioResults[] results = new ScenarioResults[simulationRuns];
@@ -26,7 +35,12 @@ public class Simulation {
         ScenarioResults average = computeAverageScenario(results);
         printScenario(average);
     }
-
+    /**
+     * Computes the average result from multiple simulation runs.
+     *
+     * @param results array of scenario results from multiple simulations.
+     * @return the scenario result corresponding to the median sustainability score.
+     */
     private ScenarioResults computeAverageScenario(ScenarioResults[] results) {
         int[]  overallScores = new int[results.length];
         for (int i = 0; i < overallScores.length; i++) {
@@ -35,7 +49,12 @@ public class Simulation {
         int medianIndex = computeMedianIndex(overallScores);
         return results[medianIndex];
     }
-
+    /**
+     * Computes the index of the median sustainability score from an array of scores.
+     *
+     * @param overallScores array of sustainability scores.
+     * @return the index of the median score.
+     */
     private int computeMedianIndex(int[] overallScores) {
         int[] sortedScores = overallScores.clone();
         Arrays.sort(sortedScores);
@@ -50,10 +69,10 @@ public class Simulation {
     }
 
     /**
-     * Runs the simulation for the given scenario.
-     * Calculates and displays relevant metrics.
+     * Runs the simulation for the given scenario and computes various metrics such as costs, emissions, waste, and satisfaction.
      *
-     * @param scenario The scenario to be simulated.
+     * @param scenario the scenario to simulate.
+     * @return the scenario results including computed metrics and sustainability score.
      */
     public ScenarioResults runScenario(Scenario scenario) {
         System.out.println("\n----------------------------");
@@ -114,12 +133,14 @@ public class Simulation {
     }
 
     /**
-     * Computes total waste per resident per year based on renovations and lifetime.
+     * Computes total waste per resident per year based on renovations, lifetime, and possible catastrophes.
      *
-     * @param scenario             The scenario being simulated.
-     * @param lifetime             The lifetime of the building.
-     * @param renovationTimeStamps The timestamps of renovations.
-     * @return Total waste per resident per year.
+     * @param scenario the building scenario.
+     * @param renovationTimeStamps timestamps of renovations.
+     * @param lifetime the total lifetime of the building.
+     * @param fatalCatastrophe whether the catastrophe is fatal.
+     * @param catastropheTimeStamp the year a catastrophe occurs.
+     * @return the waste produced per resident per year.
      */
     public int totalWastePerYearPerResident(Scenario scenario, int[] renovationTimeStamps,int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int waste = totalWaste(scenario, lifetime, renovationTimeStamps, fatalCatastrophe, catastropheTimeStamp);
@@ -132,12 +153,14 @@ public class Simulation {
     }
 
     /**
-     * Calculates the total waste produced during the building's lifetime.
+     * Computes the total waste produced by the building during its lifetime.
      *
-     * @param scenario             The scenario being simulated.
-     * @param lifetime             The lifetime of the building.
-     * @param renovationTimeStamps The timestamps of renovations.
-     * @return The total waste produced.
+     * @param scenario the building scenario.
+     * @param lifetime the total lifetime of the building.
+     * @param renovationTimeStamps timestamps of renovations.
+     * @param fatalCatastrophe whether a catastrophe occurs and is fatal.
+     * @param catastropheTimeStamp the year of the catastrophe.
+     * @return the total waste produced by the building.
      */
     private int totalWaste(Scenario scenario, int lifetime, int[] renovationTimeStamps, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int waste = 0;

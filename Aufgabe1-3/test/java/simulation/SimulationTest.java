@@ -5,13 +5,16 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+
 import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
 import src.main.java.statistics.Statistics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
-
+/**
+ * This class is designed to test the functionality of the Simulation class.
+ */
 public class SimulationTest {
 
     @Mock

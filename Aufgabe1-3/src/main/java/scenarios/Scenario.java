@@ -1,4 +1,5 @@
 package src.main.java.scenarios;
+
 /**
  * Abstract class representing a construction scenario.(Module)
  * This class defines the essential methods that any specific scenario must implement,
@@ -6,121 +7,142 @@ package src.main.java.scenarios;
  */
 public abstract class Scenario {
 
-    // Returns the name of the scenario
+    /**
+     * Returns the name of the scenario
+     */
     public abstract String getName();
 
-    // Initializes the scenario setup
+    /**
+     * Initializes the scenario setup
+     */
     public abstract void initiate();
 
-    /** Construction Costs and Emissions*/
+    //Construction Costs and Emissions
 
-    // Returns computed total construction costs associated with the scenario
+    /**
+     * Returns computed total construction costs associated with the scenario
+     */
     public abstract int computeConstructionCosts();
 
-    // Returns computed total emissions produced during construction
+    /**
+     * Returns computed total emissions produced during construction
+     */
     public abstract int computeConstructionEmissions();
 
-    /** Renovations*/
+    //Renovations
 
-    // Returns computed renovation costs for this scenario
+    /**
+     * Returns computed renovation costs for this scenario
+     */
     public abstract int computeRenovationCosts();
 
-    // Returns computed emissions produced during renovations
+    /**
+     * Returns computed emissions produced during renovations
+     */
     public abstract int computeRenovationEmissions();
 
-    // Returns computed amount of waste produced during renovations
+    /**
+     * Returns computed amount of waste produced during renovations
+     */
     public abstract int computeRenovationWaste();
 
-    /** Operating Costs*/
+    //Operating Costs
 
-    // Returns computed emissions produced during the operation of the scenario
+    /**
+     * Returns computed emissions produced during the operation of the scenario
+     */
     public abstract int computeOperatingEmissions();
 
-    // Returns computed operating energy consumption costs
+    /*Returns computed operating energy consumption costs*/
     public abstract int computeOperatingCosts();
 
-    /**Other Metrics*/
+    //Other Metrics
 
-    // Returns computed number of residents in the scenario
+    /**Returns computed number of residents in the scenario*/
     public abstract int computeNumberOfResidents();
 
-    // Returns computed expected lifetime of the scenario
+    /**Returns computed expected lifetime of the scenario*/
     public abstract int computeLifetime();
 
-    /** Demolition*/
+    //Demolition
 
-    // Returns computed costs associated with demolition
+    /**Returns computed costs associated with demolition*/
     public abstract int computeDemolitionCosts();
 
-    // Returns computed emissions produced during demolition
+    /**Returns computed emissions produced during demolition*/
     public abstract int computeDemolitionEmissions();
 
-    // Returns computed amount of waste produced during demolition
+    /**Returns computed amount of waste produced during demolition*/
     public abstract int computeDemolitionWaste();
 
-    /** Satisfaction*/
-    // Returns computed initial resident satisfaction level
+    //Satisfaction
+
+    /**Returns computed initial resident satisfaction level*/
     public abstract int computeInitialResidentSatisfaction();
 
-    // Returns computed average decline in satisfaction per year
+    /**Returns computed average decline in satisfaction per year*/
     public abstract int computeAverageSatisfactionDeclinePerYear();
 
-    // Returns computed increase in resident satisfaction due to renovations
+    /**Returns computed increase in resident satisfaction due to renovations*/
     public abstract int computeSatisfactionIncrease();
 
 
-    /**Getter for computed information*/
-    // Returns computed total construction costs associated with the scenario
+    //Getter for computed information
+
+    /**Returns computed total construction costs associated with the scenario*/
     public abstract int getConstructionCosts();
 
-    // Returns the total emissions produced during construction
+    /**Returns the total emissions produced during construction*/
     public abstract int getConstructionEmissions();
 
-    /** Renovations*/
+    //Renovations
 
-    // Returns the renovation costs for this scenario
+    /**Returns the renovation costs for this scenario*/
     public abstract int getRenovationCosts();
 
-    // Returns the emissions produced during renovations
+    /**Returns the emissions produced during renovations*/
     public abstract int getRenovationEmissions();
 
-    // Returns the amount of waste produced during renovations
+    /**Returns the amount of waste produced during renovations*/
     public abstract int getRenovationWaste();
 
-    /** Operating Costs*/
+    //Operating Costs
 
-    // Returns the emissions produced during the operation of the scenario
+    /**Returns the emissions produced during the operation of the scenario*/
     public abstract int getOperatingEmissions();
 
-    // Returns the operating energy consumption costs
+    /**Returns the operating energy consumption costs*/
     public abstract int getOperatingCosts();
 
-    /**Other Metrics*/
+    //Other Metrics
 
-    // Returns the number of residents in the scenario
+    /**Returns the number of residents in the scenario*/
     public abstract int getNumberOfResidents();
 
-    // Returns the expected lifetime of the scenario
+    /**Returns the expected lifetime of the scenario*/
     public abstract int getLifetime();
 
-    /** Demolition*/
+    //Demolition
 
-    // Returns the costs associated with demolition
+    /**Returns the costs associated with demolition*/
     public abstract int getDemolitionCosts();
 
-    // Returns the emissions produced during demolition
+    /**Returns the emissions produced during demolition*/
     public abstract int getDemolitionEmissions();
 
-    // Returns the amount of waste produced during demolition
+    /**Returns the amount of waste produced during demolition*/
     public abstract int getDemolitionWaste();
 
-    /** Satisfaction*/
-    // Returns the initial resident satisfaction level
+    //Satisfaction
+
+    /**Returns the initial resident satisfaction level*/
     public abstract int getInitialResidentSatisfaction();
 
-    // Returns the average decline in satisfaction per year
+    /**Returns the average decline in satisfaction per year*/
     public abstract int getAverageSatisfactionDeclinePerYear();
 
-    // Returns the increase in resident satisfaction due to renovations
+    /**
+     * Returns the increase in resident satisfaction due to renovations
+     */
     public abstract int getSatisfactionIncrease();
 }
