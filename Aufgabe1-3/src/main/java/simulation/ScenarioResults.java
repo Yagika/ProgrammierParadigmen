@@ -7,16 +7,16 @@ package src.main.java.simulation;
  */
 public class ScenarioResults {
     // Private fields to ensure encapsulation
-    int costPerResidentPerYear;
-    int[] costPerResidentPerYearPerDecade;
-    int emissionsPerResidentPerYear;
-    int wastePerResidentPerYear;
-    int[] decadeSatisfaction;
-    int catastropheTimeStamp;
-    int lifetime;
-    int sustainabilityScore;
-    int[] renovationTimeStamps;
-    boolean fatalCatastrophe;
+    private int costPerResidentPerYear;
+    private int[] costPerResidentPerYearPerDecade;
+    private int emissionsPerResidentPerYear;
+    private int wastePerResidentPerYear;
+    private int[] decadeSatisfaction;
+    private int catastropheTimeStamp;
+    private int lifetime;
+    private int sustainabilityScore;
+    private int[] renovationTimeStamps;
+    private boolean fatalCatastrophe;
 
     /**
      * Constructor for the ScenarioResults class.

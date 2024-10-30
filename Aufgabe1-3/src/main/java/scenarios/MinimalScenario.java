@@ -12,17 +12,17 @@ public class MinimalScenario extends Scenario {
     /**
      * Name of the scenario
      */
-    String name = "Minimal-Scenario";
+    private String name = "Minimal-Scenario";
 
     /**
      * Statistics object used for generating random values with deviations
      */
-    Statistics statistics = new Statistics();
+    private Statistics statistics = new Statistics();
 
     /**
      * Number of residents in the scenario
      */
-    int numberOfResidents = 50;
+    private int numberOfResidents = 50;
 
 
     /**

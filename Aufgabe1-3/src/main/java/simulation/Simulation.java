@@ -12,6 +12,7 @@ import java.util.Arrays;
  */
 public class Simulation {
     private Statistics statistics;
+
     /**
      * Constructor for the Simulation class.
      *
@@ -20,13 +21,14 @@ public class Simulation {
     public Simulation(Statistics statistics) {
         this.statistics = statistics;
     }
+
     /**
      * Runs the simulation for the provided scenario and computes the average results over multiple runs.
      *
-     * @param scenario the building scenario to simulate.
+     * @param scenario       the building scenario to simulate.
      * @param simulationRuns the number of simulation iterations to run.
      */
-    public void runSimulation(Scenario scenario, int simulationRuns){
+    public void runSimulation(Scenario scenario, int simulationRuns) {
         scenario.initiate();
         ScenarioResults[] results = new ScenarioResults[simulationRuns];
         for (int i = 0; i < simulationRuns; i++) {
@@ -35,6 +37,7 @@ public class Simulation {
         ScenarioResults average = computeAverageScenario(results);
         printScenario(average);
     }
+
     /**
      * Computes the average result from multiple simulation runs.
      *
@@ -42,13 +45,14 @@ public class Simulation {
      * @return the scenario result corresponding to the median sustainability score.
      */
     private ScenarioResults computeAverageScenario(ScenarioResults[] results) {
-        int[]  overallScores = new int[results.length];
+        int[] overallScores = new int[results.length];
         for (int i = 0; i < overallScores.length; i++) {
             overallScores[i] = results[i].getSustainabilityScore();
         }
         int medianIndex = computeMedianIndex(overallScores);
         return results[medianIndex];
     }
+
     /**
      * Computes the index of the median sustainability score from an array of scores.
      *
@@ -65,7 +69,7 @@ public class Simulation {
                 return i;
             }
         }
-        return overallScores.length+1;
+        return overallScores.length + 1;
     }
 
     /**
@@ -107,14 +111,14 @@ public class Simulation {
 
         int sustainabilityScore = sustainabilityScore(costPerResidentPerYear, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction);
 
-        if(catastropheTimeStamp == lifetime && fatalCatastrophe) {
+        if (catastropheTimeStamp == lifetime && fatalCatastrophe) {
             System.out.println("Fatal catastrophe after " + catastropheTimeStamp + " years");
         } else if (catastropheTimeStamp < lifetime && !fatalCatastrophe) {
             System.out.println("Non-fatal catastrophe after " + catastropheTimeStamp + " years");
         } else {
             System.out.println("No catastrophe during the lifetime of the building");
         }
-        System.out.println("Sustainability score: "+ sustainabilityScore);
+        System.out.println("Sustainability score: " + sustainabilityScore);
 
         //TODO: return results
         return new ScenarioResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction, catastropheTimeStamp, lifetime, sustainabilityScore, renovationTimeStamps, fatalCatastrophe);
@@ -135,16 +139,16 @@ public class Simulation {
     /**
      * Computes total waste per resident per year based on renovations, lifetime, and possible catastrophes.
      *
-     * @param scenario the building scenario.
+     * @param scenario             the building scenario.
      * @param renovationTimeStamps timestamps of renovations.
-     * @param lifetime the total lifetime of the building.
-     * @param fatalCatastrophe whether the catastrophe is fatal.
+     * @param lifetime             the total lifetime of the building.
+     * @param fatalCatastrophe     whether the catastrophe is fatal.
      * @param catastropheTimeStamp the year a catastrophe occurs.
      * @return the waste produced per resident per year.
      */
-    public int totalWastePerYearPerResident(Scenario scenario, int[] renovationTimeStamps,int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp) {
+    public int totalWastePerYearPerResident(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int waste = totalWaste(scenario, lifetime, renovationTimeStamps, fatalCatastrophe, catastropheTimeStamp);
-        if(lifetime ==0) {
+        if (lifetime == 0) {
             int lebensdauer = 1;
             return waste / (scenario.getNumberOfResidents() * lebensdauer);
         } else {
@@ -155,10 +159,10 @@ public class Simulation {
     /**
      * Computes the total waste produced by the building during its lifetime.
      *
-     * @param scenario the building scenario.
-     * @param lifetime the total lifetime of the building.
+     * @param scenario             the building scenario.
+     * @param lifetime             the total lifetime of the building.
      * @param renovationTimeStamps timestamps of renovations.
-     * @param fatalCatastrophe whether a catastrophe occurs and is fatal.
+     * @param fatalCatastrophe     whether a catastrophe occurs and is fatal.
      * @param catastropheTimeStamp the year of the catastrophe.
      * @return the total waste produced by the building.
      */
@@ -169,8 +173,8 @@ public class Simulation {
                 waste += scenario.getRenovationWaste();
             }
         }
-        if(!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
-            waste += scenario.getRenovationWaste()*2;
+        if (!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
+            waste += scenario.getRenovationWaste() * 2;
         }
         waste += scenario.getDemolitionWaste();
         return waste;
@@ -194,11 +198,11 @@ public class Simulation {
                 cost += scenario.getRenovationCosts();
             }
         }
-        if(!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
-            cost += scenario.getRenovationCosts()*2;
+        if (!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
+            cost += scenario.getRenovationCosts() * 2;
         }
-        cost += (lifetime+1) * scenario.getOperatingCosts() + scenario.getConstructionCosts() + scenario.getDemolitionCosts();
-        if(lifetime ==0) {
+        cost += (lifetime + 1) * scenario.getOperatingCosts() + scenario.getConstructionCosts() + scenario.getDemolitionCosts();
+        if (lifetime == 0) {
             int lebensdauer = 1;
             return cost / (scenario.getNumberOfResidents() * lebensdauer);
         } else {
@@ -224,9 +228,9 @@ public class Simulation {
                 totalCostPerDecade[decade] += scenario.getRenovationCosts();
             }
         }
-        if(!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
+        if (!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
             int decade = (catastropheTimeStamp) / 10;
-            totalCostPerDecade[decade] += scenario.getRenovationCosts()*2;
+            totalCostPerDecade[decade] += scenario.getRenovationCosts() * 2;
         }
         //Construction cost in first and demolition cost in last decade
         totalCostPerDecade[0] += scenario.getConstructionCosts();
@@ -259,11 +263,11 @@ public class Simulation {
                 emissions += scenario.getRenovationEmissions();
             }
         }
-        if(!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
-            emissions += scenario.getRenovationEmissions()*2;
+        if (!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
+            emissions += scenario.getRenovationEmissions() * 2;
         }
-        emissions = (lifetime+1) * scenario.getOperatingEmissions() + scenario.getConstructionEmissions() + scenario.getDemolitionEmissions();
-        if(lifetime ==0) {
+        emissions = (lifetime + 1) * scenario.getOperatingEmissions() + scenario.getConstructionEmissions() + scenario.getDemolitionEmissions();
+        if (lifetime == 0) {
             int lebensdauer = 1;
             return emissions / (scenario.getNumberOfResidents() * lebensdauer);
         } else {
@@ -283,19 +287,19 @@ public class Simulation {
         System.out.println("----------------------------\n----------------------------");
         System.out.println("Average scenario results:");
         System.out.println("Cost per resident per year: " + result.getCostPerResidentPerYear());
-        if(result.getCatastropheTimeStamp() == result.getLifetime() && result.isFatalCatastrophe()) {
+        if (result.getCatastropheTimeStamp() == result.getLifetime() && result.isFatalCatastrophe()) {
             System.out.println("Fatal catastrophe after " + result.getCatastropheTimeStamp() + " years");
         } else if (result.getCatastropheTimeStamp() < result.getLifetime() && !result.isFatalCatastrophe()) {
             System.out.println("Non-fatal catastrophe after " + result.getCatastropheTimeStamp() + " years");
         } else {
             System.out.println("No catastrophe during the lifetime of the building");
         }
-        if (result.getCatastropheTimeStamp() == result.getLifetime() ) {
+        if (result.getCatastropheTimeStamp() == result.getLifetime()) {
             System.out.println("Catastrophe after " + result.getCatastropheTimeStamp() + " years");
         }
         for (int i = 0; i < result.getRenovationTimeStamps().length; i++) {
-            if(result.getRenovationTimeStamps()[i] < result.getLifetime()){
-            System.out.println("Renovation "+(i+1)+" in year: " + result.getRenovationTimeStamps()[i]);
+            if (result.getRenovationTimeStamps()[i] < result.getLifetime()) {
+                System.out.println("Renovation " + (i + 1) + " in year: " + result.getRenovationTimeStamps()[i]);
             }
         }
         System.out.println("Lifetime of the building: " + result.getLifetime() + " years");
@@ -312,7 +316,7 @@ public class Simulation {
         for (int i = 0; i < satisfactionPerResidentPerDecade.length; i++) {
             System.out.println("Satisfaction of residents in decade " + (i + 1) + ": " + satisfactionPerResidentPerDecade[i]);
         }
-        int sustainabilityScore = sustainabilityScore(result.getCostPerResidentPerYear(),result.getEmissionsPerResidentPerYear(),result.getWastePerResidentPerYear(), satisfactionPerResidentPerDecade);
+        int sustainabilityScore = sustainabilityScore(result.getCostPerResidentPerYear(), result.getEmissionsPerResidentPerYear(), result.getWastePerResidentPerYear(), satisfactionPerResidentPerDecade);
         System.out.println("Over all sustainability score: " + sustainabilityScore);
         System.out.println("----------------------------\n----------------------------");
     }

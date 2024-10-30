@@ -12,15 +12,15 @@ public class HighQualityScenario extends Scenario {
     /**
      * Name of the scenario
      */
-    String name = "High-Quality-Scenario";
+    private String name = "High-Quality-Scenario";
     /**
      * Statistics object for calculating random values with deviations
      */
-    Statistics statistics = new Statistics();
+    private Statistics statistics = new Statistics();
     /**
      * Number of residents in the scenario
      */
-    int numberOfResidents = 50;
+    private int numberOfResidents = 50;
 
     /**
      * The construction costs of the scenario in Euros.
@@ -106,7 +106,6 @@ public class HighQualityScenario extends Scenario {
 
     /**
      * Initializes the scenario, setting up all information.
-     *
      */
     @Override
     public void initiate() {
@@ -476,5 +475,6 @@ public class HighQualityScenario extends Scenario {
     public int getSatisfactionIncrease() {
         return satisfactionIncrease;
     }
+
 
 }

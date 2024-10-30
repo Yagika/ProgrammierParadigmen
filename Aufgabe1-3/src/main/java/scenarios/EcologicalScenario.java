@@ -12,15 +12,15 @@ public class EcologicalScenario extends Scenario {
     /**
      * Name of the scenario
      */
-    String name = "Ecological-Scenario";
+    private String name = "Ecological-Scenario";
     /**
      * Statistics object for calculating random values with deviations
      */
-    Statistics statistics = new Statistics();
+    private Statistics statistics = new Statistics();
     /**
      * Number of residents in the scenario
      */
-    int numberOfResidents = 50;
+    private int numberOfResidents = 50;
 
     /**
      * The construction costs of the scenario in Euros.

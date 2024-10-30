@@ -22,8 +22,8 @@ public class Statistics {
     /**
      * Calculates a random number based on a mean and standard deviation.
      *
-     * @param mean    the average value
-     * @param stdDev  the deviation from the average
+     * @param mean   the average value
+     * @param stdDev the deviation from the average
      * @return a rounded random number
      */
     public int calculateRandomNumberWithDeviation(int mean, double stdDev) {
