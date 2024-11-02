@@ -93,4 +93,8 @@ public class Statistics {
         }
         return null;
     }
+
+    public int returnRandom(int max){
+        return random.nextInt(max + 1);
+    }
 }
