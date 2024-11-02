@@ -6,11 +6,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * A store for unforeseen events that occur during simulations.
+ * This class generates and manages a collection of unforeseen events
+ * based on defined intervals for small, medium, and large events.
+ */
 public class UnforeseenEventsStore {
     private Map<Integer, UnforeseenEvent> unforeseenEvents;
    Statistics statistics = new Statistics();
 
 
+    /**
+     * Constructs an UnforeseenEventsStore with a specified number of simulation runs.
+     *
+     * The constructor initializes a map to hold unforeseen events and populates it
+     * based on randomly determined intervals for small, medium, and large events.
+     *
+     * @param simulationRuns the total number of simulation runs to determine unforeseen events.
+     */
     public UnforeseenEventsStore(int simulationRuns) {
         unforeseenEvents = new HashMap<>();
 
@@ -39,6 +52,12 @@ public class UnforeseenEventsStore {
     }
 
 
+    /**
+     * Returns a map of unforeseen events, where the key is an integer representing
+     * the simulation run index, and the value is the corresponding UnforeseenEvent.
+     *
+     * @return a Map containing the unforeseen events indexed by their run number.
+     */
     public Map<Integer, UnforeseenEvent> getUnforeseenEvents() {
         return unforeseenEvents;
     }
