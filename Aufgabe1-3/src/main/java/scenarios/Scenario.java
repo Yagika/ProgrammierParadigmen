@@ -1,5 +1,6 @@
 package src.main.java.scenarios;
 
+import java.util.Map;
 /**
  * Abstract class representing a construction scenario.(Module)
  * This class defines the essential methods that any specific scenario must implement,
@@ -8,112 +9,21 @@ package src.main.java.scenarios;
 public abstract class Scenario {
 
     /**
+     * Initializes the scenario setup
+     */
+    public abstract void initiate();
+
+    //Getter for computed information
+
+    /**
      * Returns the name of the scenario
      */
     public abstract String getName();
 
     /**
-     * Initializes the scenario setup
+     * Returns the parameters of the scenario.
      */
-    public abstract void initiate();
-
-    //Construction Costs and Emissions
-
-    /**
-     * Returns computed total construction costs associated with the scenario
-     */
-    public abstract int computeConstructionCosts();
-
-    /**
-     * Returns computed total emissions produced during construction
-     */
-    public abstract int computeConstructionEmissions();
-
-    //Renovations
-
-    /**
-     * Returns computed renovation costs for this scenario
-     */
-    public abstract int computeRenovationCosts();
-
-    /**
-     * Returns computed emissions produced during renovations
-     */
-    public abstract int computeRenovationEmissions();
-
-    /**
-     * Returns computed amount of waste produced during renovations
-     */
-    public abstract int computeRenovationWaste();
-
-    /**
-     * Calculates the number of years between each major renovation.
-     */
-    public abstract int computeRenovationCycle();
-
-    /**
-     * Calculates the standard deviation for the renovation cycle timing.
-     */
-    public abstract int computeRenovationStandardDeviation();
-
-    //Operating Costs
-
-    /**
-     * Returns computed emissions produced during the operation of the scenario
-     */
-    public abstract int computeOperatingEmissions();
-
-    /*Returns computed operating energy consumption costs*/
-    public abstract int computeOperatingCosts();
-
-    //Other Metrics
-
-    /**
-     * Returns computed number of residents in the scenario
-     */
-    public abstract int computeNumberOfResidents();
-
-    /**
-     * Returns computed expected lifetime of the scenario
-     */
-    public abstract int computeLifetime();
-
-    //Demolition
-
-    /**
-     * Returns computed costs associated with demolition
-     */
-    public abstract int computeDemolitionCosts();
-
-    /**
-     * Returns computed emissions produced during demolition
-     */
-    public abstract int computeDemolitionEmissions();
-
-    /**
-     * Returns computed amount of waste produced during demolition
-     */
-    public abstract int computeDemolitionWaste();
-
-    //Satisfaction
-
-    /**
-     * Returns computed initial resident satisfaction level
-     */
-    public abstract int computeInitialResidentSatisfaction();
-
-    /**
-     * Returns computed average decline in satisfaction per year
-     */
-    public abstract int computeAverageSatisfactionDeclinePerYear();
-
-    /**
-     * Returns computed increase in resident satisfaction due to renovations
-     */
-    public abstract int computeSatisfactionIncrease();
-
-
-    //Getter for computed information
+    public abstract Map<String, Integer> getParameters();
 
     /**
      * Returns computed total construction costs associated with the scenario

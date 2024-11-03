@@ -41,6 +41,9 @@ import src.main.java.statistics.Statistics;
  *  Tests:
  *      Architecture:
  *          ArchitecturalQualityTest: Larissa
+ *      Scenarios:
+ *          BuildScenarioTest: Yana
+ *          DynamicScenarioTest: Yana
  *      UnforeseenEvents:
  *          UnforeseenEventsStoreTest: Larissa
  *          UnforeseenEventsTest: Larissa

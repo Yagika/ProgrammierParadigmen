@@ -35,7 +35,6 @@ public class DynamicScenario extends Scenario {
     public DynamicScenario(String name, Map<String, Integer> parameters) {
         this.name = name;
         this.parameters = parameters;
-        this.numberOfResidents = parameters.getOrDefault("numberOfResidents", 50);
         initiate();
     }
 
@@ -44,24 +43,26 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public void initiate() {
-        numberOfResidents = computeNumberOfResidents();
-        constructionCosts = computeConstructionCosts();
-        constructionEmissions = computeConstructionEmissions();
-        renovationCosts = computeRenovationCosts();
-        renovationEmissions = computeRenovationEmissions();
-        renovationWaste = computeRenovationWaste();
-        operatingEmissions = computeOperatingEmissions();
-        operatingCosts = computeOperatingCosts();
-        lifetime = computeLifetime();
-        demolitionCosts = computeDemolitionCosts();
-        demolitionWaste = computeDemolitionWaste();
-        demolitionEmissions = computeDemolitionEmissions();
-        initialResidentSatisfaction = computeInitialResidentSatisfaction();
-        averageSatisfactionDeclinePerYear = computeAverageSatisfactionDeclinePerYear();
-        satisfactionIncrease = computeSatisfactionIncrease();
-        renovationCycle = computeRenovationCycle();
-        renovationStdDev = computeRenovationStandardDeviation();
+        numberOfResidents = parameters.getOrDefault("numberOfResidents", 50);
+        constructionCosts = parameters.get("constructionCosts") * numberOfResidents;
+        constructionEmissions = parameters.get("constructionEmissions") * numberOfResidents;
+        renovationCosts = parameters.get("renovationCosts") * numberOfResidents;
+        renovationEmissions = parameters.get("renovationEmissions") * numberOfResidents;
+        renovationWaste = parameters.get("renovationWaste") * numberOfResidents;
+        operatingEmissions = parameters.get("operatingEmissions") * numberOfResidents;
+        operatingCosts = parameters.get("operatingCosts") * numberOfResidents;
+        demolitionCosts = parameters.get("demolitionCosts") * numberOfResidents;
+        demolitionWaste = parameters.get("demolitionWaste") * numberOfResidents;
+        demolitionEmissions = parameters.get("demolitionEmissions") * numberOfResidents;
+        initialResidentSatisfaction = parameters.get("initialResidentSatisfaction");
+        averageSatisfactionDeclinePerYear = parameters.get("averageSatisfactionDeclinePerYear");
+        satisfactionIncrease = parameters.get("satisfactionIncrease");
+        renovationCycle = parameters.get("renovationCycle");
+        renovationStdDev = parameters.get("renovationStdDev");
+        lifetime = parameters.get("lifetime");
     }
+
+    // Getters for various scenario attributes
 
     /**
      * Returns the scenario name.
@@ -74,176 +75,14 @@ public class DynamicScenario extends Scenario {
     }
 
     /**
-     * Computes construction costs based on the number of residents.
+     * Returns the parameters of the scenario.
      *
-     * @return the construction costs
+     * @return a Map containing the parameter names as keys and their corresponding integer values.
      */
-    @Override
-    public int computeConstructionCosts() {
-        return parameters.get("constructionCosts") * numberOfResidents;
-    }
 
-    /**
-     * Computes construction emissions based on the number of residents.
-     *
-     * @return the construction emissions
-     */
-    @Override
-    public int computeConstructionEmissions() {
-        return parameters.get("constructionEmissions") * numberOfResidents;
+    public Map<String, Integer> getParameters() {
+        return parameters;
     }
-
-    /**
-     * Computes renovation costs based on the number of residents.
-     *
-     * @return the renovation costs
-     */
-    @Override
-    public int computeRenovationCosts() {
-        return parameters.get("renovationCosts") * numberOfResidents;
-    }
-
-    /**
-     * Computes renovation emissions based on the number of residents.
-     *
-     * @return the renovation emissions
-     */
-    @Override
-    public int computeRenovationEmissions() {
-        return parameters.get("renovationEmissions") * numberOfResidents;
-    }
-
-    /**
-     * Returns the increase in resident satisfaction after renovation.
-     *
-     * @return the satisfaction increase
-     */
-    @Override
-    public int computeSatisfactionIncrease() {
-        return parameters.get("satisfactionIncrease");
-    }
-
-    /**
-     * Computes renovation waste based on the number of residents.
-     *
-     * @return the renovation waste
-     */
-    @Override
-    public int computeRenovationWaste() {
-        return parameters.get("renovationWaste") * numberOfResidents;
-    }
-
-    /**
-     * Computes ongoing operating emissions based on the number of residents.
-     *
-     * @return the operating emissions
-     */
-    @Override
-    public int computeOperatingEmissions() {
-        return parameters.get("operatingEmissions") * numberOfResidents;
-    }
-
-    /**
-     * Computes ongoing operating costs based on the number of residents.
-     *
-     * @return the operating costs
-     */
-    @Override
-    public int computeOperatingCosts() {
-        return parameters.get("operatingCosts") * numberOfResidents;
-    }
-
-    /**
-     * Returns the number of residents in the scenario.
-     *
-     * @return the number of residents
-     */
-    @Override
-    public int computeNumberOfResidents() {
-        return numberOfResidents;
-    }
-
-    /**
-     * Computes the lifetime of the building.
-     *
-     * @return the building lifetime
-     */
-    @Override
-    public int computeLifetime() {
-        return parameters.get("lifetime");
-    }
-
-    /**
-     * Computes demolition costs based on the number of residents.
-     *
-     * @return the demolition costs
-     */
-    @Override
-    public int computeDemolitionCosts() {
-        return parameters.get("demolitionCosts") * numberOfResidents;
-    }
-
-    /**
-     * Computes CO2 emissions during demolition based on the number of residents.
-     *
-     * @return the demolition emissions
-     */
-    @Override
-    public int computeDemolitionEmissions() {
-        return parameters.get("demolitionEmissions") * numberOfResidents;
-    }
-
-    /**
-     * Computes waste produced during demolition based on the number of residents.
-     *
-     * @return the demolition waste
-     */
-    @Override
-    public int computeDemolitionWaste() {
-        return parameters.get("demolitionWaste") * numberOfResidents;
-    }
-
-    /**
-     * Returns the initial satisfaction level of residents.
-     *
-     * @return the initial satisfaction level
-     */
-    @Override
-    public int computeInitialResidentSatisfaction() {
-        return parameters.get("initialResidentSatisfaction");
-    }
-
-    /**
-     * Computes the average yearly decline in resident satisfaction.
-     *
-     * @return the satisfaction decline per year
-     */
-    @Override
-    public int computeAverageSatisfactionDeclinePerYear() {
-        return parameters.get("averageSatisfactionDeclinePerYear");
-    }
-
-    /**
-     * Returns the renovation cycle in years.
-     *
-     * @return the renovation cycle
-     */
-    @Override
-    public int computeRenovationCycle() {
-        return parameters.get("renovationCycle");
-    }
-
-    /**
-     * Returns the standard deviation of the renovation cycle.
-     *
-     * @return the renovation standard deviation
-     */
-    @Override
-    public int computeRenovationStandardDeviation() {
-        return parameters.get("renovationStdDev");
-    }
-
-    // Getters for various scenario attributes
 
     /**
      * Returns the construction costs of the scenario.
@@ -394,6 +233,7 @@ public class DynamicScenario extends Scenario {
     public int getSatisfactionIncrease() {
         return satisfactionIncrease;
     }
+
     /**
      * Returns the number of years between each major renovation of the building.
      *
@@ -403,6 +243,7 @@ public class DynamicScenario extends Scenario {
     public int getRenovationCycle() {
         return renovationCycle;
     }
+
     /**
      * Returns the variability in the timing of renovations, expressed as the standard deviation in years.
      *
