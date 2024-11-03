@@ -1,5 +1,7 @@
 package src.main.java.scenarios;
 
+import src.main.java.architecture.ArchitecturalQuality;
+
 import java.util.Map;
 
 /**
@@ -26,6 +28,8 @@ public class DynamicScenario extends Scenario {
     private int renovationStdDev;
     private Map<String, Integer> parameters;
 
+    private ArchitecturalQuality architecturalQuality;
+
     /**
      * Constructor that sets the scenario's name and parameters, and initializes the number of residents.
      *
@@ -36,6 +40,7 @@ public class DynamicScenario extends Scenario {
         this.name = name;
         this.parameters = parameters;
         this.numberOfResidents = parameters.getOrDefault("numberOfResidents", 50);
+        this.architecturalQuality = new ArchitecturalQuality();
         initiate();
     }
 
@@ -411,5 +416,16 @@ public class DynamicScenario extends Scenario {
     @Override
     public int getRenovationStandardDeviation() {
         return renovationStdDev;
+    }
+
+    /**
+     * Returns the architectural quality of the building
+     *
+     * @return the architectural quality.
+     */
+    @Override
+    public int getArchitecturalQuality(){
+        this.architecturalQuality.calculateArchitecturalQuality();
+        return this.architecturalQuality.getArchitecturalQuality();
     }
 }

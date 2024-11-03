@@ -17,6 +17,7 @@ public class ScenarioResults {
     private int sustainabilityScore;
     private int[] renovationTimeStamps;
     private boolean fatalCatastrophe;
+    private int architecturalQuality;
 
     /**
      * Constructor for the ScenarioResults class.
@@ -31,8 +32,9 @@ public class ScenarioResults {
      * @param sustainabilityScore             The sustainability score of the scenario.
      * @param renovationTimeStamps            Timestamps for renovations.
      * @param fatalCatastrophe                Whether a fatal catastrophe occurred.
+     * @param architecturalQuality            The architectural Quality of the scenerio.
      */
-    public ScenarioResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] decadeSatisfaction, int catastropheTimeStamp, int lifetime, int sustainabilityScore, int[] renovationTimeStamps, boolean fatalCatastrophe) {
+    public ScenarioResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] decadeSatisfaction, int catastropheTimeStamp, int lifetime, int sustainabilityScore, int[] renovationTimeStamps, boolean fatalCatastrophe, int architecturalQuality) {
         this.costPerResidentPerYear = costPerResidentPerYear;
         this.costPerResidentPerYearPerDecade = costPerResidentPerYearPerDecade;
         this.emissionsPerResidentPerYear = emissionsPerResidentPerYear;
@@ -43,6 +45,7 @@ public class ScenarioResults {
         this.sustainabilityScore = sustainabilityScore;
         this.renovationTimeStamps = renovationTimeStamps;
         this.fatalCatastrophe = fatalCatastrophe;
+        this.architecturalQuality = architecturalQuality;
     }
 
     /**
@@ -133,5 +136,15 @@ public class ScenarioResults {
      */
     public int getLifetime() {
         return lifetime;
+    }
+
+
+    /**
+     * Returns the architectural Quality of the scenario.
+     *
+     * @return The architectural Quality in years.
+     */
+    public int getArchitecturalQuality() {
+        return architecturalQuality;
     }
 }
