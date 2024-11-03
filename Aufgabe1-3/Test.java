@@ -28,13 +28,22 @@ import src.main.java.statistics.Statistics;
  * Je Arbeitspaket ist der Hauptverantwortliche genannt. Die anderen Gruppenmitglieder haben den Hauptverantwortlichen unterstützt.
  *  Konzept: Moritz, Yana und Larissa
  *  Erweiterung und Parametrisierung der Szenarien:
- *      BuildScenario: Yana
- *      DynamicScenario: Yana
+ *      Scenarios:
+ *          BuildScenario: Yana
+ *          DynamicScenario: Yana
+ *      Architecture:
+ *          ArchitecturalQuality: Larissa
+ *      UnforeseenEvents:
+ *          UnforeseenEventsStoreTest: Larissa
+ *          UnforeseenEventsTest: Larissa
  *  Einbindung einer Materialdatenbank:
  *      Material: Moritz
- *  Architektonische Besonderheiten: Larissa
- *  Katastrophensicherheit: Larissa
- *  Revitalisierung bestehender Bauten: Larissa
+ *  Tests:
+ *      Architecture:
+ *          ArchitecturalQualityTest: Larissa
+ *      UnforeseenEvents:
+ *          UnforeseenEventsStoreTest: Larissa
+ *          UnforeseenEventsTest: Larissa
  */
 
 /**
