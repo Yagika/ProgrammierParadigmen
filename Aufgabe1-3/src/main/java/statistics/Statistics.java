@@ -1,4 +1,5 @@
 package src.main.java.statistics;
+
 import src.main.java.scenarios.Scenario;
 
 import java.util.*;
@@ -86,7 +87,13 @@ public class Statistics {
         return computeRenovationTimeStamps(cycle, standardDev, lifetime);
     }
 
-    public int returnRandom(int max){
+    /**
+     * Returns a random integer between 0 (inclusive) and the specified maximum value (inclusive).
+     *
+     * @param max the upper bound (inclusive) for the random number generation.
+     * @return a randomly generated integer between 0 and max (inclusive).
+     */
+    public int returnRandom(int max) {
         return random.nextInt(max + 1);
     }
 }
