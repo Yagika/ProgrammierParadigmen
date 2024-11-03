@@ -454,12 +454,13 @@ public class Simulation {
         double maxEmissions = 2000;
         double maxWaste = 500;
         double maxSatisfaction = 100;
+        double maxArchitecturalQuality = 100;
 
         // Normalize the factors
         double normalizedCost = Math.min(costPerResidentPerYear / maxCost, 1.0);
         double normalizedEmissions = Math.min(emissionsPerResidentPerYear / maxEmissions, 1.0);
         double normalizedWaste = Math.min(wastePerResidentPerYear / maxWaste, 1.0);
-        double normalizedArchitecturalQuality = Math.min(architecturalQuality / maxWaste, 1.0);
+        double normalizedArchitecturalQuality = Math.min(architecturalQuality / maxArchitecturalQuality, 1.0);
 
         // Compute average satisfaction
         int averageSatisfaction = 0;

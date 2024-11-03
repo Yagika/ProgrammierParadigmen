@@ -1,7 +1,15 @@
+import org.junit.runner.JUnitCore;
+import org.junit.runner.Result;
+import org.junit.runner.notification.Failure;
 import src.main.java.scenarios.BuildScenario;
 import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
 import src.main.java.statistics.Statistics;
+import src.main.java.unforeseenEvents.UnforeseenEvent;
+import test.java.architecture.ArchitecturalQualityTest;
+import test.java.statistics.StatisticsTest;
+import test.java.unforeseenEvents.UnforeseenEventTest;
+import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
 
 
 /**
@@ -69,5 +77,25 @@ public class Test {
         Scenario HighQualityScenario = BuildScenario.createScenario("High-Quality-Scenario");
         simulation.runSimulation(HighQualityScenario, simulationen);
 
+
+        System.out.println("Tests werden ausgeführt...");
+
+        runTests(ArchitecturalQualityTest.class);
+        runTests(UnforeseenEventsStoreTest.class);
+        runTests(UnforeseenEventTest.class);
+        runTests(StatisticsTest.class);
+
+    }
+
+    private static void runTests(Class<?> testClass) {
+        Result result = JUnitCore.runClasses(testClass);
+
+        for (Failure failure : result.getFailures()) {
+            System.out.println(failure.toString());
+        }
+
+        System.out.println("Alle Tests erfolgreich für " + testClass.getSimpleName() + ": " + result.wasSuccessful());
     }
 }
+
+
