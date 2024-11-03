@@ -95,7 +95,12 @@ public class Test {
         runTests(StatisticsTest.class);
 
     }
-
+    /**
+     * Führt die JUnit-Tests für die angegebene Testklasse aus und gibt die Ergebnisse aus.
+     *
+     * @param testClass Die Testklasse, deren Tests ausgeführt werden sollen.
+     *                  Diese Klasse sollte Testmethoden enthalten, die mit JUnit-Anmerkungen wie @Test markiert sind.
+     */
     private static void runTests(Class<?> testClass) {
         Result result = JUnitCore.runClasses(testClass);
 
