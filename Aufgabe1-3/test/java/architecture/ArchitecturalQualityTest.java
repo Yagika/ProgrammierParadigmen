@@ -1,9 +1,10 @@
 package test.java.architecture;
 
 import org.junit.Test;
+
 import src.main.java.architecture.ArchitecturalQuality;
-import src.main.java.scenarios.MinimalScenario;
-import src.main.java.scenarios.Scenario;
+import src.main.java.scenarios.BuildScenario;
+import src.main.java.scenarios.DynamicScenario;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -15,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * and that it falls within the expected range of 0 to 100.
  */
 public class ArchitecturalQualityTest {
-    private Scenario scenario = new MinimalScenario();
+    private DynamicScenario scenario = (DynamicScenario) BuildScenario.createScenario("Minimal-Scenario");
     private ArchitecturalQuality architecturalQuality = new ArchitecturalQuality(scenario);
 
 
