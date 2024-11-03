@@ -1,14 +1,13 @@
 package test.java.statistics;
 
-
 import org.junit.Test;
-import src.main.java.scenarios.EcologicalScenario;
-import src.main.java.scenarios.HighQualityScenario;
-import src.main.java.scenarios.MinimalScenario;
-import src.main.java.statistics.Statistics;
-
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.Assert.assertTrue;
+
+import src.main.java.scenarios.BuildScenario;
+import src.main.java.statistics.Statistics;
 
 /**
  * This class is designed to test the functionality of the Statistic class.
@@ -28,7 +27,7 @@ public class StatisticsTest {
         for (int i = 0; i < 1500; i++) {
            sum = sum + statistics.calculateRandomNumberWithDeviation(100, 50);
         }
-        int mean = (int)sum/1500;
+        int mean = sum/1500;
         assertTrue("The mean of the random numbers should be between 50 and 150.",mean <= 150 && mean >= 50 );
     }
 
@@ -46,82 +45,44 @@ public class StatisticsTest {
     }
 
     /**
-     * Tests the computation of renovation time stamps for a HighQualityScenario.
+     * Tests the computation of renovation time stamps for three Scenarios.
      * It calculates the intervals between renovation timestamps over 1500 iterations
-     * and asserts that the mean interval falls within the range of 17 to 33.
+     * and asserts that the mean interval falls within the range of minMean to maxMean.
      */
-    @Test
-    public void testComputeRenovationTimeStampsOfHighQualityScenario(){
+    @ParameterizedTest
+    @ValueSource(strings = {"High-Quality-Scenario", "Minimal-Scenario", "Ecological-Scenario"})
+    public void testComputeRenovationTimeStamps(String scenarioName) {
         int entries = 0;
         int sum = 0;
+        int minMean = 0;
+        int maxMean = 0;
+
+        // Set the min and max mean values based on scenario
+        switch (scenarioName) {
+            case "High-Quality-Scenario":
+                minMean = 17;
+                maxMean = 33;
+                break;
+            case "Minimal-Scenario", "Ecological-Scenario":
+                minMean = 15;
+                maxMean = 25;
+                break;
+        }
+        // Run the test 1500 times to compute the renovation time stamps
         for (int i = 0; i < 1500; i++) {
-            int[] random = statistics.returnRenovationTimeStamps(new HighQualityScenario());
+            int[] random = statistics.returnRenovationTimeStamps(BuildScenario.createScenario(scenarioName));
             for (int j = 0; j < random.length; j++) {
-                if(j == 0){
-                    sum = sum + random[j];
-                    entries ++;
-                }else{
-                    sum = sum + (random[j] - random[j-1]);
-                    entries ++;
+                if (j == 0) {
+                    sum += random[j];
+                } else {
+                    sum += (random[j] - random[j - 1]);
                 }
+                entries++;
             }
         }
-
+        // Calculate the mean interval
         int mean = sum / (entries == 0 ? 1 : entries);
-        assertTrue("The mean of the renovation intervals from HighQualityScenario should be between 17 and 33.",mean >= 17 && mean <= 33 );
+        assertTrue("The mean of the renovation intervals from " + scenarioName + " should be between " + minMean + " and " + maxMean + ".", mean >= minMean && mean <= maxMean);
     }
-
-    /**
-     * Tests the computation of renovation time stamps for a MinimalScenario.
-     * It calculates the intervals between renovation timestamps over 1500 iterations
-     * and asserts that the mean interval falls within the range of 15 to 25.
-     */
-    @Test
-    public void testComputeRenovationTimeStampsOfMinimalScenario(){
-        int entries = 0;
-        int sum = 0;
-        for (int i = 0; i < 1500; i++) {
-            int[] random = statistics.returnRenovationTimeStamps(new MinimalScenario());
-            for (int j = 0; j < random.length; j++) {
-                if(j == 0){
-                    sum = sum + random[j];
-                    entries ++;
-                }else{
-                    sum = sum + (random[j] - random[j-1]);
-                    entries ++;
-                }
-            }
-        }
-
-        int mean = sum / (entries == 0 ? 1 : entries);
-        assertTrue("The mean of the renovation intervals from HighQualityScenario should be between 15 and 35.",mean >= 15 && mean <= 25 );
-    }
-
-    /**
-     * Tests the computation of renovation time stamps for an EcologicalScenario.
-     * It calculates the intervals between renovation timestamps over 1500 iterations
-     * and asserts that the mean interval falls within the range of 15 to 25.
-     */
-    @Test
-    public void testComputeRenovationTimeStampsOfEcologicalScenario(){
-        int entries = 0;
-        int sum = 0;
-        for (int i = 0; i < 1500; i++) {
-            int[] random = statistics.returnRenovationTimeStamps(new EcologicalScenario());
-            for (int j = 0; j < random.length; j++) {
-                if(j == 0){
-                    sum = sum + random[j];
-                    entries ++;
-                }else{
-                    sum = sum + (random[j] - random[j-1]);
-                    entries ++;
-                }
-            }
-        }
-
-        int mean = sum / (entries == 0 ? 1 : entries);
-        assertTrue("The mean of the renovation intervals from HighQualityScenario should be between 15 and 35.",mean >= 15 && mean <= 25 );
-    }
-
-
 }
+

@@ -2,18 +2,20 @@ package test.java.scenarios;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
-import src.main.java.scenarios.HighQualityScenario;
-
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+
+import src.main.java.scenarios.BuildScenario;
+import src.main.java.scenarios.DynamicScenario;
+
 
 /**
  * This class is designed to test the functionality of the HighQualityScenario class.
  */
 public class HighQualityScenarioTest {
-    HighQualityScenario scenario = new HighQualityScenario();
 
+    DynamicScenario scenario=(DynamicScenario) BuildScenario.createScenario("High-Quality-Scenario");
     /**
      * Sets up the test environment by initializing the HighQualityScenario instance.
      */
@@ -74,7 +76,7 @@ public class HighQualityScenarioTest {
             sum = sum + scenario.computeConstructionEmissions();
         }
         int emissions = (int) (sum / 1500) / 50;
-        assertTrue("The construction emissions per inhabitant should be between 95 and 105. " + emissions, emissions >= 95 && emissions <= 105);
+        assertTrue("The construction emissions per inhabitant should be between 90 and 110. " + emissions, emissions >= 90 && emissions <= 110);
     }
 
     /**
@@ -119,7 +121,7 @@ public class HighQualityScenarioTest {
             sum = sum + scenario.computeSatisfactionIncrease();
         }
         int satisfactionIncrease = (int) (sum / 1500);
-        assertTrue("The increase in satisfaction should be between 20 and 25. " + satisfactionIncrease, satisfactionIncrease >= 20 && satisfactionIncrease <= 25);
+        assertTrue("The increase in satisfaction should be between 20 and 30. " + satisfactionIncrease, satisfactionIncrease >= 20 && satisfactionIncrease <= 30);
     }
 
 

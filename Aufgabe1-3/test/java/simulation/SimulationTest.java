@@ -12,6 +12,7 @@ import src.main.java.statistics.Statistics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
+
 /**
  * This class is designed to test the functionality of the Simulation class.
  */
@@ -26,6 +27,9 @@ public class SimulationTest {
     @InjectMocks
     private Simulation simulation; // Inject mocks into Simulation class
 
+    /**
+     * Initializes mock objects before each test
+     */
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this); // Initialize mocks
@@ -145,7 +149,7 @@ public class SimulationTest {
         int[] renovationTimeStamps = {10, 20};
 
         // Act
-        int totalWaste = simulation.totalWastePerYearPerResident(scenario, renovationTimeStamps,lifetime, false, 30);
+        int totalWaste = simulation.totalWastePerYearPerResident(scenario, renovationTimeStamps, lifetime, false, 30);
 
         // Assert
         int expectedWastePerResidentPerYear = (2 * 200 + 400) / (100 * 30);

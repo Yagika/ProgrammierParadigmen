@@ -1,8 +1,4 @@
 package src.main.java.statistics;
-
-import src.main.java.scenarios.EcologicalScenario;
-import src.main.java.scenarios.HighQualityScenario;
-import src.main.java.scenarios.MinimalScenario;
 import src.main.java.scenarios.Scenario;
 
 import java.util.*;
@@ -27,9 +23,8 @@ public class Statistics {
      * @return a rounded random number
      */
     public int calculateRandomNumberWithDeviation(int mean, double stdDev) {
-        double randomValue = random.nextGaussian();
-        double result = mean + (randomValue * stdDev);
-        return (int) Math.round(result);
+        double randomValue = random.nextGaussian() * stdDev + mean;
+        return (int) Math.max(mean - stdDev, Math.min(mean + stdDev, Math.round(randomValue)));
     }
 
     /**
@@ -84,13 +79,10 @@ public class Statistics {
      * @return renovation timestamps
      */
     public int[] returnRenovationTimeStamps(Scenario scenario) {
-        if (scenario instanceof HighQualityScenario) {
-            return computeRenovationTimeStamps(25, 8, 100); // High-quality scenario: 25-year cycle, lifetime 100 years
-        } else if (scenario instanceof MinimalScenario) {
-            return computeRenovationTimeStamps(20, 5, 50); // Minimal scenario: 20-year cycle, lifetime 50 years
-        } else if (scenario instanceof EcologicalScenario) {
-            return computeRenovationTimeStamps(20, 5, 50); // Ecological scenario: 20-year cycle, lifetime 50 years
-        }
-        return null;
+        int cycle = scenario.getRenovationCycle();
+        int standardDev = scenario.getRenovationStandardDeviation();
+        int lifetime = scenario.getLifetime();
+
+        return computeRenovationTimeStamps(cycle, standardDev, lifetime);
     }
 }

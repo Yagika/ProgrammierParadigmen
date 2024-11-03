@@ -2,19 +2,22 @@ package test.java.scenarios;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
-import src.main.java.scenarios.MinimalScenario;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import src.main.java.scenarios.BuildScenario;
+import src.main.java.scenarios.DynamicScenario;
+
+
 
 /**
- * This class is designed to test the functionality of the {@link MinimalScenario} class.
+ * This class is designed to test the functionality of the MinimalScenario class.
  * It includes various test cases to verify the correctness of scenario properties.
  */
 public class MinimalScenarioTest {
 
-    MinimalScenario scenario = new MinimalScenario();
+    DynamicScenario scenario = (DynamicScenario) BuildScenario.createScenario("Minimal-Scenario");
 
     /**
      * Initializes the scenario before each test.

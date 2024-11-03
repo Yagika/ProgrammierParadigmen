@@ -168,8 +168,8 @@ public class Simulation {
      */
     private int totalWaste(Scenario scenario, int lifetime, int[] renovationTimeStamps, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int waste = 0;
-        for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if (renovationTimeStamps[i] < lifetime) {
+        for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
+            if (renovationTimeStamp < lifetime) {
                 waste += scenario.getRenovationWaste();
             }
         }
@@ -187,14 +187,14 @@ public class Simulation {
      * @param scenario             The scenario being simulated.
      * @param renovationTimeStamps The timestamps of renovations.
      * @param lifetime             The lifetime of the building.
-     * @param fatalCatastrophe
-     * @param catastropheTimeStamp
+     * @param fatalCatastrophe     Indicates whether a fatal catastrophe has occurred
+     * @param catastropheTimeStamp The timestamp of when the catastrophe occurred
      * @return The cost per resident per year.
      */
     public int totalCostPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int cost = 0;
-        for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if (renovationTimeStamps[i] < lifetime) {
+        for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
+            if (renovationTimeStamp < lifetime) {
                 cost += scenario.getRenovationCosts();
             }
         }
@@ -222,9 +222,9 @@ public class Simulation {
     private int[] yearlyCostPerResidentPerDecade(Scenario scenario, int[] renovationTimeStamps, int lifetime, int decades, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int[] totalCostPerDecade = new int[decades];
         //Match construction cost to each decade
-        for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if (renovationTimeStamps[i] < lifetime) {
-                int decade = (renovationTimeStamps[i]) / 10;
+        for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
+            if (renovationTimeStamp < lifetime) {
+                int decade = renovationTimeStamp / 10;
                 totalCostPerDecade[decade] += scenario.getRenovationCosts();
             }
         }
@@ -258,8 +258,8 @@ public class Simulation {
      */
     public int totalEmissionsPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp) {
         int emissions = 0;
-        for (int i = 0; i < renovationTimeStamps.length; i++) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
-            if (renovationTimeStamps[i] < lifetime) {
+        for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
+            if (renovationTimeStamp < lifetime) {
                 emissions += scenario.getRenovationEmissions();
             }
         }
@@ -388,8 +388,8 @@ public class Simulation {
     private int computeDecadeSatisfaction(double[] yearlySatisfaction) {
         double length = yearlySatisfaction.length;
         double sum = 0;
-        for (int i = 0; i < length; i++) {
-            sum += yearlySatisfaction[i];
+        for (double v : yearlySatisfaction) {
+            sum += v;
         }
         return (int) (sum / length);
     }

@@ -2,24 +2,27 @@ package test.java.scenarios;
 
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
-import src.main.java.scenarios.EcologicalScenario;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+
+import src.main.java.scenarios.BuildScenario;
+import src.main.java.scenarios.DynamicScenario;
+
 
 /**
  * This class is designed to test the functionality of the EcologicalScenario class.
  */
 public class EcologicalScenarioTest {
 
-    EcologicalScenario scenario = new EcologicalScenario();
+    DynamicScenario ecologicalScenario=(DynamicScenario) BuildScenario.createScenario("Ecological-Scenario");
 
     /**
      * Sets up the test environment by initializing the HighQualityScenario instance.
      */
     @BeforeEach()
     public void setUp() {
-        scenario.initiate();
+        ecologicalScenario.initiate();
     }
 
     /**
@@ -28,7 +31,7 @@ public class EcologicalScenarioTest {
      */
     @Test
     public void testGetName() {
-        assertEquals("The scenario name should be 'Ecological-Scenario'.", "Ecological-Scenario", scenario.getName());
+        assertEquals("The scenario name should be 'Ecological-Scenario'.", "Ecological-Scenario", ecologicalScenario.getName());
     }
 
     /**
@@ -41,7 +44,7 @@ public class EcologicalScenarioTest {
 
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeNumberOfResidents();
+            sum = sum + ecologicalScenario.computeNumberOfResidents();
         }
         int residents = (int) (sum / 1500);
         assertTrue("The number of residents should be between 40 and 60. " + residents, residents >= 40 && residents <= 60);
@@ -56,7 +59,7 @@ public class EcologicalScenarioTest {
     public void testComputeConstructionCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeConstructionCosts();
+            sum = sum + ecologicalScenario.computeConstructionCosts();
         }
         int costs = (int) (sum / 1500) / 50;
         assertTrue("The construction costs per inhabitant were to be between 124.350 and 125.650. " + costs, costs >= 124350 && costs <= 125650);
@@ -72,7 +75,7 @@ public class EcologicalScenarioTest {
 
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeConstructionEmissions();
+            sum = sum + ecologicalScenario.computeConstructionEmissions();
         }
         int emissions = (int) (sum / 1500) / 50;
         assertTrue("The construction emissions per inhabitant should be between 110 and 130. " + emissions, emissions >= 110 && emissions <= 130);
@@ -87,7 +90,7 @@ public class EcologicalScenarioTest {
     public void testComputeRenovationCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeRenovationCosts();
+            sum = sum + ecologicalScenario.computeRenovationCosts();
         }
         int renovationCosts = (int) (sum / 1500) / 50;
         assertTrue("The renovation costs per inhabitant should be between 20.500 and 24.500. " + renovationCosts, renovationCosts >= 20500 && renovationCosts <= 24500);
@@ -102,7 +105,7 @@ public class EcologicalScenarioTest {
     public void testComputeRenovationEmissions() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeRenovationEmissions();
+            sum = sum + ecologicalScenario.computeRenovationEmissions();
         }
         int renovationEmissions = (int) (sum / 1500) / 50;
         assertTrue("Renovation emissions per inhabitant should be between 1.800 and 2.200. " + renovationEmissions, renovationEmissions >= 1800 && renovationEmissions <= 2200);
@@ -117,7 +120,7 @@ public class EcologicalScenarioTest {
     public void testComputeSatisfactionIncrease() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeSatisfactionIncrease();
+            sum = sum + ecologicalScenario.computeSatisfactionIncrease();
         }
         int satisfactionIncrease = (int) (sum / 1500);
         assertTrue("The increase in satisfaction should be between 16 and 24. " + satisfactionIncrease, satisfactionIncrease >= 16 && satisfactionIncrease <= 24);
@@ -133,7 +136,7 @@ public class EcologicalScenarioTest {
     public void testComputeRenovationWaste() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeRenovationWaste();
+            sum = sum + ecologicalScenario.computeRenovationWaste();
         }
         int renovationWaste = (int) (sum / 1500) / 50;
         assertTrue("The renovation waste per resident should be between 65 and 95. " + renovationWaste, renovationWaste >= 65 && renovationWaste <= 95);
@@ -148,7 +151,7 @@ public class EcologicalScenarioTest {
     public void testComputeOperatingEmissions() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeOperatingEmissions();
+            sum = sum + ecologicalScenario.computeOperatingEmissions();
         }
         int operatingEmissions = (int) (sum / 1500) / 50;
         assertTrue("Operating emissions per inhabitant should be between 550 and 650. " + operatingEmissions, operatingEmissions >= 550 && operatingEmissions <= 650);
@@ -163,7 +166,7 @@ public class EcologicalScenarioTest {
     public void testComputeOperatingCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeOperatingCosts();
+            sum = sum + ecologicalScenario.computeOperatingCosts();
         }
         int operatingCosts = (int) (sum / 1500) / 50;
         assertTrue("The operating costs per inhabitant should be between 1.350 and 1.650. " + operatingCosts, operatingCosts >= 1350 && operatingCosts <= 1650);
@@ -178,7 +181,7 @@ public class EcologicalScenarioTest {
     public void testComputeLifetime() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeLifetime();
+            sum = sum + ecologicalScenario.computeLifetime();
         }
         int lifetime = (int) sum / 1500;
         assertTrue("The lifespan of the building should be between 45 and 55 years. " + lifetime, lifetime >= 45 && lifetime <= 55);
@@ -193,7 +196,7 @@ public class EcologicalScenarioTest {
     public void testComputeDemolitionCosts() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeDemolitionCosts();
+            sum = sum + ecologicalScenario.computeDemolitionCosts();
         }
         int demolitionCosts = (int) (sum / 1500) / 50;
         assertTrue("The demolition costs per resident should be between 10.800 and 13.200. " + demolitionCosts, demolitionCosts >= 10.800 && demolitionCosts <= 13200);
@@ -208,7 +211,7 @@ public class EcologicalScenarioTest {
     public void testComputeDemolitionEmissions() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeDemolitionEmissions();
+            sum = sum + ecologicalScenario.computeDemolitionEmissions();
         }
         int demolitionEmissions = (int) (sum / 1500) / 50;
         assertTrue("Demolition emissions per resident should be between 1.050 and 1.350. " + demolitionEmissions, demolitionEmissions >= 1050 && demolitionEmissions <= 1350);
@@ -223,7 +226,7 @@ public class EcologicalScenarioTest {
     public void testComputeDemolitionWaste() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeDemolitionWaste();
+            sum = sum + ecologicalScenario.computeDemolitionWaste();
         }
         int demolitionWaste = (int) (sum / 1500) / 50;
         assertTrue("The demolition waste per resident should be between 2.250 and 2.750. " + demolitionWaste, demolitionWaste >= 2250 && demolitionWaste <= 2750);
@@ -238,7 +241,7 @@ public class EcologicalScenarioTest {
     public void testComputeInitialResidentSatisfaction() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeInitialResidentSatisfaction();
+            sum = sum + ecologicalScenario.computeInitialResidentSatisfaction();
         }
         int initialSatisfaction = (int) (sum / 1500);
         assertTrue("The initial resident satisfaction should be between 70 and 80." + initialSatisfaction, initialSatisfaction >= 70 && initialSatisfaction <= 80);
@@ -253,7 +256,7 @@ public class EcologicalScenarioTest {
     public void testComputeAverageSatisfactionDeclinePerYear() {
         double sum = 0;
         for (int i = 0; i < 1500; i++) {
-            sum = sum + scenario.computeAverageSatisfactionDeclinePerYear();
+            sum = sum + ecologicalScenario.computeAverageSatisfactionDeclinePerYear();
         }
         int satisfactionDecline = (int) (sum / 1500);
         assertTrue("The average decrease in satisfaction per year should be between 1 and 3. " + satisfactionDecline, satisfactionDecline >= 1 && satisfactionDecline <= 3);

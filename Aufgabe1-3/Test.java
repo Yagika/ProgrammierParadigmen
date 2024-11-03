@@ -1,12 +1,11 @@
-import src.main.java.scenarios.HighQualityScenario;
-import src.main.java.scenarios.MinimalScenario;
-import src.main.java.scenarios.EcologicalScenario;
+import src.main.java.scenarios.BuildScenario;
 import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
 import src.main.java.statistics.Statistics;
 
 
 /**
+ * ### Aufgabe1 ###
  * Arbeitsteilung
  * Je Arbeitspaket ist der Hauptverantwortliche genannt. Die anderen Gruppenmitglieder haben den Hauptverantwortlichen unterstützt.
  *  Grundstruktur: Moritz, Yana und Larissa
@@ -23,24 +22,42 @@ import src.main.java.statistics.Statistics;
  *  Statistics: Moritz und Larissa
  *  statisticsTest: Larissa
  *  Kommentare: Yana
+ *
+ * ### Aufgabe2 ###
+ * Arbeitsteilung
+ * Je Arbeitspaket ist der Hauptverantwortliche genannt. Die anderen Gruppenmitglieder haben den Hauptverantwortlichen unterstützt.
+ *  Konzept: Moritz, Yana und Larissa
+ *  Erweiterung und Parametrisierung der Szenarien:
+ *      BuildScenario: Yana
+ *      DynamicScenario: Yana
+ *  Einbindung einer Materialdatenbank:
+ *      Material: Moritz
+ *  Architektonische Besonderheiten: Larissa
+ *  Katastrophensicherheit: Larissa
+ *  Revitalisierung bestehender Bauten: Larissa
  */
 
+/**
+ * The Test class runs simulations for different building scenarios:
+ * Minimal, Ecological, and High Quality, initializing the necessary
+ * components and executing each scenario a specified number of times.
+ */
 public class Test {
     public static void main(String[] args) {
         //Startet die Simulationen.
         int simulationen = 15;
         Statistics statistics = new Statistics();
         Simulation simulation = new Simulation(statistics);
-        Scenario MinimalScenario = new MinimalScenario();
             //Simulating Minimal Scenario
+        Scenario MinimalScenario = BuildScenario.createScenario("Minimal-Scenario");
         simulation.runSimulation(MinimalScenario, simulationen);
 
             //Simulating Ecological Scenario
-        Scenario EcologicalScenario = new EcologicalScenario();
+        Scenario EcologicalScenario = BuildScenario.createScenario("Ecological-Scenario");
         simulation.runSimulation(EcologicalScenario, simulationen);
 
             //Simulating High Quality Scenario
-        Scenario HighQualityScenario = new HighQualityScenario();
+        Scenario HighQualityScenario = BuildScenario.createScenario("High-Quality-Scenario");
         simulation.runSimulation(HighQualityScenario, simulationen);
 
     }
