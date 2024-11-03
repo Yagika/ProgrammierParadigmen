@@ -1,7 +1,7 @@
 package test.java.scenarios;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +21,7 @@ public class DynamicScenarioTest {
      * Sets up the test environment before each test method is executed.
      * Initializes the parameters map with predefined values and creates a DynamicScenario instance.
      */
-    @BeforeEach
+    @Before
     public void setUp() {
         parameters = new HashMap<>();
         parameters.put("constructionCosts", 2000);

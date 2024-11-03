@@ -1,7 +1,7 @@
 package test.java.simulation;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -30,7 +30,7 @@ public class SimulationTest {
     /**
      * Initializes mock objects before each test
      */
-    @BeforeEach
+    @Before
     public void setUp() {
         MockitoAnnotations.openMocks(this); // Initialize mocks
     }

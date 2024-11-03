@@ -5,8 +5,10 @@ import src.main.java.scenarios.BuildScenario;
 import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
 import src.main.java.statistics.Statistics;
-import src.main.java.unforeseenEvents.UnforeseenEvent;
 import test.java.architecture.ArchitecturalQualityTest;
+import test.java.scenarios.BuildScenarioTest;
+import test.java.scenarios.DynamicScenarioTest;
+import test.java.simulation.SimulationTest;
 import test.java.statistics.StatisticsTest;
 import test.java.unforeseenEvents.UnforeseenEventTest;
 import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
@@ -84,6 +86,10 @@ public class Test {
         System.out.println("Tests werden ausgeführt...");
 
         runTests(ArchitecturalQualityTest.class);
+        runTests(BuildScenarioTest.class);
+        runTests(DynamicScenarioTest.class);
+        runTests(StatisticsTest.class);
+        runTests(SimulationTest.class);
         runTests(UnforeseenEventsStoreTest.class);
         runTests(UnforeseenEventTest.class);
         runTests(StatisticsTest.class);

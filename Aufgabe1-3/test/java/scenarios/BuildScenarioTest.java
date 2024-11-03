@@ -1,8 +1,7 @@
 package test.java.scenarios;
 
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,7 +22,7 @@ public class BuildScenarioTest {
      * Sets up the test environment by initializing the scenario instances
      * before each test method is executed.
      */
-    @BeforeEach
+    @Before
     public void setUp() {
         ecologicalScenario = (DynamicScenario) BuildScenario.createScenario("Ecological-Scenario");
         highQualityScenario = (DynamicScenario) BuildScenario.createScenario("High-Quality-Scenario");

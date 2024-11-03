@@ -3,8 +3,6 @@ package test.java.architecture;
 import org.junit.Test;
 
 import src.main.java.architecture.ArchitecturalQuality;
-import src.main.java.scenarios.BuildScenario;
-import src.main.java.scenarios.DynamicScenario;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
