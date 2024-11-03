@@ -85,4 +85,8 @@ public class Statistics {
 
         return computeRenovationTimeStamps(cycle, standardDev, lifetime);
     }
+
+    public int returnRandom(int max){
+        return random.nextInt(max + 1);
+    }
 }
