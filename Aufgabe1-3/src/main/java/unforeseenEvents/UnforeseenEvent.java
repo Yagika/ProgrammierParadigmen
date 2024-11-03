@@ -8,6 +8,7 @@ import src.main.java.statistics.Statistics;
  * which influences the increase in these metrics.
  */
 public class UnforeseenEvent {
+    Statistics statistics = new Statistics();
     private int emissionIncrease;
     private int costIncrease;
     private int wasteIncrease;
@@ -26,7 +27,7 @@ public class UnforeseenEvent {
      *                      Higher values indicate more significant impacts on metrics.
      */
     public UnforeseenEvent(int eventStrength) {
-        Statistics statistics = new Statistics();
+
 
         int baseWaste = 200;
         int baseCost = 1000;
@@ -82,4 +83,12 @@ public class UnforeseenEvent {
     }
 
 
+    /**
+     * Returns the time of the unforeseen event.
+     *
+     * @return an integer representing the decade of the event.
+     */
+    public int getTimeOfUnforeseenEvent(int decades){
+        return statistics.returnRandom(decades-1);
+    }
 }

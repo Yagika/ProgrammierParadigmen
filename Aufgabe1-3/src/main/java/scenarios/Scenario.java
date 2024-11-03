@@ -119,4 +119,9 @@ public abstract class Scenario {
      * Returns the increase in resident satisfaction due to renovations
      */
     public abstract int getSatisfactionIncrease();
+
+    /**
+     * Returns the architectural quality of the building
+     */
+    public abstract int getArchitecturalQuality();
 }

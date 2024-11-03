@@ -16,8 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * and that it falls within the expected range of 0 to 100.
  */
 public class ArchitecturalQualityTest {
-    private DynamicScenario scenario = (DynamicScenario) BuildScenario.createScenario("Minimal-Scenario");
-    private ArchitecturalQuality architecturalQuality = new ArchitecturalQuality(scenario);
+    private ArchitecturalQuality architecturalQuality = new ArchitecturalQuality();
 
 
     /**
@@ -29,7 +28,7 @@ public class ArchitecturalQualityTest {
     @Test
     public void testArchitecturalQualityScore() {
         for (int i = 0; i < 1500; i++) {
-            architecturalQuality.calculateArchitecturalQuality(this.scenario);
+            architecturalQuality.calculateArchitecturalQuality();
             int qualityScore = architecturalQuality.getArchitecturalQuality();
             assertTrue(qualityScore >= 0 && qualityScore <= 100,
                     "The architectural quality score should be between 0 and 100, but was " + qualityScore);

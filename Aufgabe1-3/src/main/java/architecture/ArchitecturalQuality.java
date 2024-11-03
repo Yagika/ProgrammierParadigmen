@@ -20,10 +20,12 @@ public class ArchitecturalQuality {
      * Constructs an instance of {@link ArchitecturalQuality} with random values
      * for design, historical, and community significance.
      */
-    public ArchitecturalQuality(Scenario scenario) {
+    public ArchitecturalQuality() {
         this.designValue = statistics.returnRandom(100);
         this.historicalValue = statistics.returnRandom(100);
         this.communityValue = statistics.returnRandom(100);
+
+        this.calculateArchitecturalQuality();
     }
 
     /**
@@ -31,9 +33,8 @@ public class ArchitecturalQuality {
      * contributions of design, historical, and community values. The score is
      * influenced by the provided scenario type.
      *
-     * @param scenario The scenario type that influences the architectural quality.
      */
-    public void calculateArchitecturalQuality(Scenario scenario){
+    public void calculateArchitecturalQuality(){
         double designWeight = 0.4;
         double historicalWeight = 0.4;
         double communityWeight = 0.2;
@@ -42,6 +43,7 @@ public class ArchitecturalQuality {
         double baseScore = (designValue * designWeight) +
                 (historicalValue * historicalWeight) +
                 (communityValue * communityWeight);
+
 
         int luckComponent = statistics.returnRandom(21) - 10;
         int finalScore = (int)(baseScore + luckComponent);
