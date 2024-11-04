@@ -1,0 +1,43 @@
+package src.main.java.material.repository;
+
+import src.main.java.material.model.MaterialClass;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Maps the name of a material class to the corresponding enum value.
+ * STYLE: PROZEDURAL
+ */
+public class MaterialClassMapper {
+    private static final Map<String, MaterialClass> nameToClassMap = new HashMap<>();
+
+    static {
+        nameToClassMap.put("Beton", MaterialClass.BETON);
+        nameToClassMap.put("Stahl", MaterialClass.STAHL);
+        nameToClassMap.put("Doppelglas", MaterialClass.DOPPELGLAS);
+        nameToClassMap.put("Dreifachglas", MaterialClass.DREIFACHGLAS);
+        nameToClassMap.put("Holz", MaterialClass.HOLZ);
+        nameToClassMap.put("Ziegel", MaterialClass.ZIEGEL);
+        nameToClassMap.put("Dämmung", MaterialClass.DAEMMUNG);
+        nameToClassMap.put("Fenster", MaterialClass.FENSTER);
+        nameToClassMap.put("Gipskartonplatten", MaterialClass.GIPSKARTONPLATTEN);
+        nameToClassMap.put("Fliesen", MaterialClass.FLIESEN);
+        nameToClassMap.put("Dachziegel", MaterialClass.DACHZIEGEL);
+        nameToClassMap.put("Sanitäranlagen", MaterialClass.SANITAERANLAGEN);
+        nameToClassMap.put("Verkabelung", MaterialClass.VERKABELUNG);
+        nameToClassMap.put("Wasserleitung", MaterialClass.WASSERLEITUNG);
+        nameToClassMap.put("Putz", MaterialClass.PUTZ);
+        nameToClassMap.put("Laminatboden", MaterialClass.LAMINATBODEN);
+        nameToClassMap.put("Holzboden", MaterialClass.HOLZBODEN);
+        nameToClassMap.put("Außenputz", MaterialClass.AUSSENPUTZ);
+        nameToClassMap.put("Farbe", MaterialClass.FARBE);
+        nameToClassMap.put("Dichtungen", MaterialClass.DICHTUNGEN);
+
+        // Weitere Zuordnungen hier
+    }
+
+    public static MaterialClass mapNameToClass(String name) {
+        return nameToClassMap.get(name);
+    }
+}

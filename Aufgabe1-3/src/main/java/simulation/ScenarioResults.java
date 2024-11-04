@@ -4,6 +4,7 @@ package src.main.java.simulation;
  * This class represents the results of a scenario in the simulation.
  * It stores various metrics such as costs, emissions, waste, and satisfaction
  * over multiple decades, as well as information about catastrophic events.
+ * STYLE: OBJECT-ORIENTED
  */
 public class ScenarioResults {
     // Private fields to ensure encapsulation
