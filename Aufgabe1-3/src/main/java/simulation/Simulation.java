@@ -33,6 +33,8 @@ public class Simulation {
      */
     public void runSimulation(Scenario scenario, int simulationRuns) {
         scenario.initiate();
+        System.out.println("----------------------------");
+        System.out.println("Simulating " + scenario.getName());
         ScenarioResults[] results = new ScenarioResults[simulationRuns];
         UnforeseenEventsStore unforeseenEventsStore = new UnforeseenEventsStore(simulationRuns);
         Map<Integer, UnforeseenEvent> unforeseenEvents = unforeseenEventsStore.getUnforeseenEvents();
@@ -86,7 +88,7 @@ public class Simulation {
      */
     public ScenarioResults runScenario(Scenario scenario, UnforeseenEvent unforeseenEvent) {
         System.out.println("\n----------------------------");
-        System.out.println("Simulating a " + scenario.getName());
+        //System.out.println("Simulating a " + scenario.getName());
 
 
         int unforeseenEmissionIncrease = 0;
@@ -143,8 +145,6 @@ public class Simulation {
             System.out.println("Fatal catastrophe after " + catastropheTimeStamp + " years");
         } else if (catastropheTimeStamp < lifetime && !fatalCatastrophe) {
             System.out.println("Non-fatal catastrophe after " + catastropheTimeStamp + " years");
-        } else {
-            System.out.println("No catastrophe during the lifetime of the building");
         }
         System.out.println("Sustainability score: " + sustainabilityScore);
 

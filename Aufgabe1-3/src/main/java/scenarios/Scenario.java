@@ -1,5 +1,7 @@
 package src.main.java.scenarios;
 
+import src.main.java.material.model.Material;
+
 import java.util.Map;
 /**
  * Abstract class representing a construction scenario.(Module)
@@ -124,4 +126,9 @@ public abstract class Scenario {
      * Returns the architectural quality of the building
      */
     public abstract int getArchitecturalQuality();
+
+    /**
+     * Returns the materials used in the scenario
+     */
+    public abstract Map<Material, Double> getMaterials();
 }

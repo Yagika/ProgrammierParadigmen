@@ -1,6 +1,7 @@
 package src.main.java.scenarios;
 
 import src.main.java.architecture.ArchitecturalQuality;
+import src.main.java.material.model.Material;
 
 import java.util.Map;
 
@@ -29,6 +30,7 @@ public class DynamicScenario extends Scenario {
     private Map<String, Integer> parameters;
 
     private ArchitecturalQuality architecturalQuality;
+    private Map<Material, Double> buildPlan;
 
     /**
      * Constructor that sets the scenario's name and parameters, and initializes the number of residents.
@@ -36,10 +38,11 @@ public class DynamicScenario extends Scenario {
      * @param name       the name of the scenario
      * @param parameters the scenario parameters
      */
-    public DynamicScenario(String name, Map<String, Integer> parameters) {
+    public DynamicScenario(String name, Map<String, Integer> parameters, Map<Material, Double> buildPlan) {
         this.name = name;
         this.parameters = parameters;
         this.architecturalQuality = new ArchitecturalQuality();
+        this.buildPlan = buildPlan;
         initiate();
     }
 
@@ -268,5 +271,15 @@ public class DynamicScenario extends Scenario {
     public int getArchitecturalQuality(){
         this.architecturalQuality.calculateArchitecturalQuality();
         return this.architecturalQuality.getArchitecturalQuality();
+    }
+
+    /**
+     * Returns the build plan of the building
+     *
+     * @return the build plan.
+     */
+    @Override
+    public Map<Material, Double> getMaterials() {
+        return buildPlan;
     }
 }

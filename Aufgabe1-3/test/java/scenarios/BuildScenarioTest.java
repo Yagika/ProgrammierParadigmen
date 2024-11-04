@@ -24,9 +24,10 @@ public class BuildScenarioTest {
      */
     @Before
     public void setUp() {
-        ecologicalScenario = (DynamicScenario) BuildScenario.createScenario("Ecological-Scenario");
-        highQualityScenario = (DynamicScenario) BuildScenario.createScenario("High-Quality-Scenario");
-        minimalScenario = (DynamicScenario) BuildScenario.createScenario("Minimal-Scenario");
+        BuildScenario scenarioBuilder = new BuildScenario();
+        ecologicalScenario = (DynamicScenario) scenarioBuilder.createScenario("Ecological-Scenario");
+        highQualityScenario = (DynamicScenario) scenarioBuilder.createScenario("High-Quality-Scenario");
+        minimalScenario = (DynamicScenario) scenarioBuilder.createScenario("Minimal-Scenario");
     }
 
     /**
@@ -110,8 +111,9 @@ public class BuildScenarioTest {
      */
     @Test
     public void testUnknownScenarioThrowsException() {
+        BuildScenario scenarioBuilder = new BuildScenario();
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            BuildScenario.createScenario("Unknown-Scenario");
+            scenarioBuilder.createScenario("Unknown-Scenario");
         });
         assertEquals("Unknown scenario type: Unknown-Scenario", exception.getMessage());
     }

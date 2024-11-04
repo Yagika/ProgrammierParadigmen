@@ -20,11 +20,11 @@ public class MaterialClassMapper {
         nameToClassMap.put("Holz", MaterialClass.HOLZ);
         nameToClassMap.put("Ziegel", MaterialClass.ZIEGEL);
         nameToClassMap.put("Dämmung", MaterialClass.DAEMMUNG);
-        nameToClassMap.put("Fenster", MaterialClass.FENSTER);
+        nameToClassMap.put("Fensterrahmen", MaterialClass.FENSTERRAHMEN);
         nameToClassMap.put("Gipskartonplatten", MaterialClass.GIPSKARTONPLATTEN);
         nameToClassMap.put("Fliesen", MaterialClass.FLIESEN);
         nameToClassMap.put("Dachziegel", MaterialClass.DACHZIEGEL);
-        nameToClassMap.put("Sanitäranlagen", MaterialClass.SANITAERANLAGEN);
+        nameToClassMap.put("Sanitäreinrichtungen", MaterialClass.SANITAERANLAGEN);
         nameToClassMap.put("Verkabelung", MaterialClass.VERKABELUNG);
         nameToClassMap.put("Wasserleitung", MaterialClass.WASSERLEITUNG);
         nameToClassMap.put("Putz", MaterialClass.PUTZ);

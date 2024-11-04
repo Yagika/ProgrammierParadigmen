@@ -8,7 +8,7 @@ public enum MaterialClass {
     HOLZ,
     ZIEGEL,
     DAEMMUNG,
-    FENSTER,
+    FENSTERRAHMEN,
     GIPSKARTONPLATTEN,
     FLIESEN,
     DACHZIEGEL,

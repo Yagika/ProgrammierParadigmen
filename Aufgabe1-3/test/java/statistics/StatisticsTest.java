@@ -70,7 +70,8 @@ public class StatisticsTest {
         }
         // Run the test 1500 times to compute the renovation time stamps
         for (int i = 0; i < 1500; i++) {
-            int[] random = statistics.returnRenovationTimeStamps(BuildScenario.createScenario(scenarioName));
+            BuildScenario scenarioBuilder = new BuildScenario();
+            int[] random = statistics.returnRenovationTimeStamps(scenarioBuilder.createScenario(scenarioName));
             for (int j = 0; j < random.length; j++) {
                 if (j == 0) {
                     sum += random[j];

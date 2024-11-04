@@ -51,7 +51,8 @@
     <material>
         <id>8</id>
         <name>Fenster</name>
-        <price>300.0</price>
+        <name>Fensterrahmen</name> <!-- Preis für Rahmen ohne Glas -->
+        <price>200.0</price>
         <productionEmissions>150.0</productionEmissions>
         <demolitionEmissions>10.0</demolitionEmissions>
     </material>

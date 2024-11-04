@@ -70,16 +70,17 @@ public class Test {
         int simulationen = 15;
         Statistics statistics = new Statistics();
         Simulation simulation = new Simulation(statistics);
+        BuildScenario scenarioBuilder = new BuildScenario();
             //Simulating Minimal Scenario
-        Scenario MinimalScenario = BuildScenario.createScenario("Minimal-Scenario");
+        Scenario MinimalScenario = scenarioBuilder.createScenario("Minimal-Scenario");
         simulation.runSimulation(MinimalScenario, simulationen);
 
             //Simulating Ecological Scenario
-        Scenario EcologicalScenario = BuildScenario.createScenario("Ecological-Scenario");
+        Scenario EcologicalScenario = scenarioBuilder.createScenario("Ecological-Scenario");
         simulation.runSimulation(EcologicalScenario, simulationen);
 
             //Simulating High Quality Scenario
-        Scenario HighQualityScenario = BuildScenario.createScenario("High-Quality-Scenario");
+        Scenario HighQualityScenario = scenarioBuilder.createScenario("High-Quality-Scenario");
         simulation.runSimulation(HighQualityScenario, simulationen);
 
 
