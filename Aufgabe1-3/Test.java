@@ -52,8 +52,8 @@ import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
  *      Architecture:
  *          ArchitecturalQualityTest: Larissa
  *      Scenarios:
- *          BuildScenarioTest: Yana
- *          DynamicScenarioTest: Yana und Moritz
+ *          BuildScenarioTest: Yana, Moritz
+ *          DynamicScenarioTest: Yana
  *      UnforeseenEvents:
  *          UnforeseenEventsStoreTest: Larissa
  *          UnforeseenEventsTest: Larissa
@@ -93,7 +93,6 @@ public class Test {
         runTests(SimulationTest.class);
         runTests(UnforeseenEventsStoreTest.class);
         runTests(UnforeseenEventTest.class);
-        runTests(StatisticsTest.class);
 
     }
     /**

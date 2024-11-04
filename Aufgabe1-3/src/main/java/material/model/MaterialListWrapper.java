@@ -4,6 +4,9 @@ import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import java.util.List;
 
+/**
+ * Wrapper class for the list of materials.
+ */
 @XmlRootElement(name = "materials")
 public class MaterialListWrapper {
 

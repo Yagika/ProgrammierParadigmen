@@ -33,8 +33,6 @@ public class MaterialClassMapper {
         nameToClassMap.put("Außenputz", MaterialClass.AUSSENPUTZ);
         nameToClassMap.put("Farbe", MaterialClass.FARBE);
         nameToClassMap.put("Dichtungen", MaterialClass.DICHTUNGEN);
-
-        // Weitere Zuordnungen hier
     }
 
     public static MaterialClass mapNameToClass(String name) {

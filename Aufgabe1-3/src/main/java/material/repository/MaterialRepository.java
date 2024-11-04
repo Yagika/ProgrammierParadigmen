@@ -13,6 +13,10 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Repository for loading materials from a file or API.
+ * STYLE: OBJECT-ORIENTED
+ */
 public class MaterialRepository {
     private static final String FILE_PATH = "Aufgabe1-3/resources/materialData.xml";
     Path materialPath = Paths.get(FILE_PATH);
@@ -42,6 +46,11 @@ public class MaterialRepository {
         }
     }
 
+    /**
+     * Gibt ein Material anhand der Materialklasse zurück
+     * @param materialClass Materialklasse
+     * @return Material
+     */
     public Material getMaterialByClass(MaterialClass materialClass) {
         if (materials.isEmpty()) {
             try {
@@ -59,7 +68,13 @@ public class MaterialRepository {
         return null;
     }
 
-    public List<Material> unmarshalMaterials(InputStream xmlStream) throws JAXBException{
+    /**
+     * Entpackt die Materialien aus dem XML-Stream
+     * @param xmlStream XML-Stream
+     * @return Liste von Materialien
+     * @throws JAXBException wenn das Unmarshalling fehlschlägt
+     */
+    private List<Material> unmarshalMaterials(InputStream xmlStream) throws JAXBException{
             // Erstellen des JAXBContext und Unmarshaller
             JAXBContext context = JAXBContext.newInstance(MaterialListWrapper.class);
             Unmarshaller unmarshaller = context.createUnmarshaller();

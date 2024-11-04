@@ -3,6 +3,10 @@ package src.main.java.material.model;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 
+/**
+ * Represents a material. Used for unmarshalling XML data.
+ * STYLE: OBJECT-ORIENTED
+ */
 @XmlRootElement(name = "material")
 public class Material {
 

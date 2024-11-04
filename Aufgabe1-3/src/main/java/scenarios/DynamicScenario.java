@@ -7,6 +7,7 @@ import java.util.Map;
 
 /**
  * Represents a dynamic scenario with various parameters, such as costs, emissions, and satisfaction.
+ * STYLE: OBJECT ORIENTED
  */
 public class DynamicScenario extends Scenario {
     private String name;
