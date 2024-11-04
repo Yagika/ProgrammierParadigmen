@@ -36,22 +36,6 @@ public class BuildScenario {
                 parameters.put("satisfactionIncrease", statistics.calculateRandomNumberWithDeviation(20, 4));
                 parameters.put("initialResidentSatisfaction", statistics.calculateRandomNumberWithDeviation(75, 5));
                 parameters.put("averageSatisfactionDeclinePerYear", statistics.calculateRandomNumberWithDeviation(2, 1));
-                //parameters.put("constructionCosts", statistics.calculateRandomNumberWithDeviation(125000, 650));
-                //parameters.put("constructionEmissions", statistics.calculateRandomNumberWithDeviation(120, 10));
-                //parameters.put("renovationCosts", statistics.calculateRandomNumberWithDeviation(22500, 2000));
-                //parameters.put("renovationEmissions", statistics.calculateRandomNumberWithDeviation(2000, 200));
-                //parameters.put("renovationWaste", statistics.calculateRandomNumberWithDeviation(80, 15));
-                //parameters.put("operatingEmissions", statistics.calculateRandomNumberWithDeviation(600, 50));
-                //parameters.put("operatingCosts", statistics.calculateRandomNumberWithDeviation(1500, 150));
-                //parameters.put("demolitionCosts", statistics.calculateRandomNumberWithDeviation(12000, 1200));
-                //parameters.put("demolitionEmissions", statistics.calculateRandomNumberWithDeviation(1200, 150));
-                //parameters.put("demolitionWaste", statistics.calculateRandomNumberWithDeviation(2500, 250));
-                //parameters.put("satisfactionIncrease", statistics.calculateRandomNumberWithDeviation(20, 4));
-                //parameters.put("initialResidentSatisfaction", statistics.calculateRandomNumberWithDeviation(75, 5));
-                //parameters.put("averageSatisfactionDeclinePerYear", statistics.calculateRandomNumberWithDeviation(2, 1));
-                //parameters.put("lifetime", statistics.calculateRandomNumberWithDeviation(50, 5));
-                //parameters.put("renovationCycle", 20);
-                //parameters.put("renovationStdDev", 5);
                 break;
 
             //Build High-Quality-Scenario
@@ -64,17 +48,6 @@ public class BuildScenario {
                 parameters.put("lifetime", statistics.calculateRandomNumberWithDeviation(100, 10));
                 parameters.put("renovationCycle", 25);
                 parameters.put("renovationStdDev", 8);
-
-                //parameters.put("constructionCosts", statistics.calculateRandomNumberWithDeviation(150000, 650));
-                //parameters.put("constructionEmissions", statistics.calculateRandomNumberWithDeviation(100, 10));
-                //parameters.put("renovationCosts", statistics.calculateRandomNumberWithDeviation(30000, 3000));
-                //parameters.put("renovationEmissions", statistics.calculateRandomNumberWithDeviation(1500, 150));
-                //parameters.put("renovationWaste", statistics.calculateRandomNumberWithDeviation(100, 15));
-                //parameters.put("operatingEmissions", statistics.calculateRandomNumberWithDeviation(700, 50));
-                //parameters.put("operatingCosts", statistics.calculateRandomNumberWithDeviation(1800, 200));
-                //parameters.put("demolitionCosts", statistics.calculateRandomNumberWithDeviation(15000, 1500));
-                //parameters.put("demolitionEmissions", statistics.calculateRandomNumberWithDeviation(1000, 120));
-                //parameters.put("demolitionWaste", statistics.calculateRandomNumberWithDeviation(2000, 200));
                 break;
 
             //Build Minimal-Scenario
@@ -87,18 +60,6 @@ public class BuildScenario {
                 parameters.put("lifetime", statistics.calculateRandomNumberWithDeviation(50, 5));
                 parameters.put("renovationCycle", 20);
                 parameters.put("renovationStdDev", 5);
-
-                //parameters.put("constructionCosts", statistics.calculateRandomNumberWithDeviation(100000, 650));
-                //parameters.put("constructionEmissions", statistics.calculateRandomNumberWithDeviation(200, 15));
-                //parameters.put("renovationCosts", statistics.calculateRandomNumberWithDeviation(17500, 1500));
-                //parameters.put("renovationEmissions", statistics.calculateRandomNumberWithDeviation(3000, 250));
-                //parameters.put("renovationWaste", statistics.calculateRandomNumberWithDeviation(150, 20));
-                //parameters.put("operatingEmissions", statistics.calculateRandomNumberWithDeviation(1200, 100));
-                //parameters.put("operatingCosts", statistics.calculateRandomNumberWithDeviation(2500, 200));
-                //parameters.put("demolitionCosts", statistics.calculateRandomNumberWithDeviation(10000, 1000));
-                //parameters.put("demolitionEmissions", statistics.calculateRandomNumberWithDeviation(2000, 200));
-                //parameters.put("demolitionWaste", statistics.calculateRandomNumberWithDeviation(4000, 300));
-
                 break;
             // Throw an error for unknown scenarios.
             default:

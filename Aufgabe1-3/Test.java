@@ -46,14 +46,14 @@ import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
  *      UnforeseenEvents:
  *          UnforeseenEventsStoreTest: Larissa
  *          UnforeseenEventsTest: Larissa
- *  Einbindung einer Materialdatenbank:
+ *  Einbindung einer Materialdatenbank und Materialberechnung:
  *      Material: Moritz
  *  Tests:
  *      Architecture:
  *          ArchitecturalQualityTest: Larissa
  *      Scenarios:
  *          BuildScenarioTest: Yana
- *          DynamicScenarioTest: Yana
+ *          DynamicScenarioTest: Yana und Moritz
  *      UnforeseenEvents:
  *          UnforeseenEventsStoreTest: Larissa
  *          UnforeseenEventsTest: Larissa

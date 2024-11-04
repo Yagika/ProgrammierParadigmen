@@ -297,7 +297,7 @@ public class Simulation {
         if (!fatalCatastrophe && catastropheTimeStamp < lifetime) {  //In case of a catastrophe, an intensive renovation is due
             emissions += scenario.getRenovationEmissions() * 2;
         }
-        emissions = (lifetime + 1) * scenario.getOperatingEmissions() + scenario.getConstructionEmissions() + scenario.getDemolitionEmissions() + unforeseenEmissionIncrease;
+        emissions += (lifetime + 1) * scenario.getOperatingEmissions() + scenario.getConstructionEmissions() + scenario.getDemolitionEmissions() + unforeseenEmissionIncrease;
         if (lifetime == 0) {
             int lebensdauer = 1;
             return emissions / (scenario.getNumberOfResidents() * lebensdauer);
