@@ -48,7 +48,6 @@ public class MaterialRepository {
                 materials = loadMaterialList();
             } catch (MaterialLoadException e) {
                 System.out.println("Materialien konnten nicht geladen werden: " + e.getMessage());
-                //TODO
             }
         }
         for (int i = 0; i < materials.size(); i++) {

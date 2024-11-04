@@ -148,7 +148,6 @@ public class Simulation {
         }
         System.out.println("Sustainability score: " + sustainabilityScore);
 
-        //TODO: return results
         return new ScenarioResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction, catastropheTimeStamp, lifetime, sustainabilityScore, renovationTimeStamps, fatalCatastrophe, architecturalQuality);
     }
 
