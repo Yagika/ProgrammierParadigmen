@@ -105,7 +105,7 @@ public class SimulationTest {
         boolean fatalCatastrophe = false;
         int catastropheTimeStamp = 30;
         // Act
-        int costPerResidentPerYear = simulation.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, 10 );
+        int costPerResidentPerYear = simulation.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, 10 , 0);
 
         // Assert
         int expectedCostPerResidentPerYear = ((2 * 5000 + 30 * 200 + 10000 + 5000 + 10) / (100 * 30)) ;
@@ -128,7 +128,7 @@ public class SimulationTest {
         int[] renovationTimeStamps = {10, 20};
 
         // Act
-        int emissionsPerResidentPerYear = simulation.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, false, 30, 10);
+        int emissionsPerResidentPerYear = simulation.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, false, 30, 10, 0);
 
         // Assert
         int expectedEmissionsPerResidentPerYear = (2 * 300 + 30 * 100 + 500 + 300 + 10) / (100 * 30);

@@ -20,6 +20,11 @@ public class ScenarioResults {
     private boolean fatalCatastrophe;
     private int architecturalQuality;
 
+    private int reusedEmission;
+
+    private int reusedCosts;
+
+
     /**
      * Constructor for the ScenarioResults class.
      *
@@ -34,8 +39,10 @@ public class ScenarioResults {
      * @param renovationTimeStamps            Timestamps for renovations.
      * @param fatalCatastrophe                Whether a fatal catastrophe occurred.
      * @param architecturalQuality            The architectural Quality of the scenerio.
+     * @param reusedCosts                     Saved costs because of revitalization.
+     * @param reusedEmission                  Saved emission because of revitalization.
      */
-    public ScenarioResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] decadeSatisfaction, int catastropheTimeStamp, int lifetime, int sustainabilityScore, int[] renovationTimeStamps, boolean fatalCatastrophe, int architecturalQuality) {
+    public ScenarioResults(int costPerResidentPerYear, int[] costPerResidentPerYearPerDecade, int emissionsPerResidentPerYear, int wastePerResidentPerYear, int[] decadeSatisfaction, int catastropheTimeStamp, int lifetime, int sustainabilityScore, int[] renovationTimeStamps, boolean fatalCatastrophe, int architecturalQuality, int reusedEmission, int reusedCosts) {
         this.costPerResidentPerYear = costPerResidentPerYear;
         this.costPerResidentPerYearPerDecade = costPerResidentPerYearPerDecade;
         this.emissionsPerResidentPerYear = emissionsPerResidentPerYear;
@@ -47,7 +54,10 @@ public class ScenarioResults {
         this.renovationTimeStamps = renovationTimeStamps;
         this.fatalCatastrophe = fatalCatastrophe;
         this.architecturalQuality = architecturalQuality;
+        this.reusedEmission = reusedEmission;
+        this.reusedCosts = reusedCosts;
     }
+
 
     /**
      * Returns whether a fatal catastrophe has occurred.

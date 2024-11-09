@@ -1,5 +1,7 @@
 package src.main.java.simulation;
 
+import src.main.java.material.model.Material;
+import src.main.java.material.model.ReusableMaterial;
 import src.main.java.scenarios.Scenario;
 import src.main.java.statistics.Statistics;
 import src.main.java.unforeseenEvents.UnforeseenEvent;
@@ -88,8 +90,15 @@ public class Simulation {
      */
     public ScenarioResults runScenario(Scenario scenario, UnforeseenEvent unforeseenEvent) {
         System.out.println("\n----------------------------");
-        //System.out.println("Simulating a " + scenario.getName());
 
+        Map<Material, Double> materialMap = scenario.getMaterials();
+        Map<Material, Double> reusableMaterial = ReusableMaterial.simulateReusableMaterials(materialMap);
+        int reusedEmmission = 0;
+        int reusedCosts = 0;
+        for(Map.Entry<Material, Double> entry:reusableMaterial.entrySet()) {
+            reusedCosts += (int) (entry.getKey().getPrice() * entry.getValue());
+            reusedEmmission += (int) (entry.getKey().getDemolitionEmissions() * entry.getValue());
+        }
 
         int unforeseenEmissionIncrease = 0;
         int unforeseenCostIncrease = 0;
@@ -113,10 +122,10 @@ public class Simulation {
         int lifetime = fatalCatastrophe ? computeLifetime(scenario, catastropheTimeStamp) : scenario.getLifetime();
 
         //Compute cost per resident per year
-        int costPerResidentPerYear = totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, unforeseenCostIncrease);
+        int costPerResidentPerYear = totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, unforeseenCostIncrease, reusedCosts);
 
         //Compute emissions per resident per year
-        int emissionsPerResidentPerYear = totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, unforeseenEmissionIncrease);
+        int emissionsPerResidentPerYear = totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, unforeseenEmissionIncrease, reusedEmmission);
         //Compute waste per resident per year
         int wastePerResidentPerYear = totalWastePerYearPerResident(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, unforeseenWasteIncrease);
 
@@ -128,7 +137,7 @@ public class Simulation {
         int decadeOfUnforeseenEvent = unforeseenEvent != null ? unforeseenEvent.getTimeOfUnforeseenEvent(decades) : 0;
 
         //Compute cost per resident per year each decade
-        int[] costPerResidentPerYearPerDecade = yearlyCostPerResidentPerDecade(scenario, renovationTimeStamps, lifetime, decades, fatalCatastrophe, catastropheTimeStamp, unforeseenCostIncrease, decadeOfUnforeseenEvent);
+        int[] costPerResidentPerYearPerDecade = yearlyCostPerResidentPerDecade(scenario, renovationTimeStamps, lifetime, decades, fatalCatastrophe, catastropheTimeStamp, unforeseenCostIncrease, decadeOfUnforeseenEvent, reusedCosts);
 
 
         //Compute Satisfaction
@@ -148,7 +157,7 @@ public class Simulation {
         }
         System.out.println("Sustainability score: " + sustainabilityScore);
 
-        return new ScenarioResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction, catastropheTimeStamp, lifetime, sustainabilityScore, renovationTimeStamps, fatalCatastrophe, architecturalQuality);
+        return new ScenarioResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction, catastropheTimeStamp, lifetime, sustainabilityScore, renovationTimeStamps, fatalCatastrophe, architecturalQuality, reusedEmmission, reusedCosts);
     }
 
 
@@ -219,7 +228,7 @@ public class Simulation {
      * @param catastropheTimeStamp The timestamp of when the catastrophe occurred
      * @return The cost per resident per year.
      */
-    public int totalCostPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp, int unforeseenCostIncrease) {
+    public int totalCostPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp, int unforeseenCostIncrease, int reusedCosts) {
         int cost = 0;
         for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
             if (renovationTimeStamp < lifetime) {
@@ -230,6 +239,7 @@ public class Simulation {
             cost += scenario.getRenovationCosts() * 2;
         }
         cost += (lifetime + 1) * scenario.getOperatingCosts() + scenario.getConstructionCosts() + scenario.getDemolitionCosts() + unforeseenCostIncrease;
+        cost -=  reusedCosts;
         if (lifetime == 0) {
             int lebensdauer = 1;
             return cost / (scenario.getNumberOfResidents() * lebensdauer);
@@ -247,7 +257,7 @@ public class Simulation {
      * @param decades              The number of decades the building lasts.
      * @return The cost per resident per year for each decade.
      */
-    private int[] yearlyCostPerResidentPerDecade(Scenario scenario, int[] renovationTimeStamps, int lifetime, int decades, boolean fatalCatastrophe, int catastropheTimeStamp, int unforeseenCostIncrease, int decadeOfUnforeseenEvent) {
+    private int[] yearlyCostPerResidentPerDecade(Scenario scenario, int[] renovationTimeStamps, int lifetime, int decades, boolean fatalCatastrophe, int catastropheTimeStamp, int unforeseenCostIncrease, int decadeOfUnforeseenEvent, int reusedCosts) {
         int[] totalCostPerDecade = new int[decades];
         //Match construction cost to each decade
         for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
@@ -264,6 +274,7 @@ public class Simulation {
         //Construction cost in first and demolition cost in last decade
         totalCostPerDecade[0] += scenario.getConstructionCosts();
         totalCostPerDecade[decades - 1] += scenario.getDemolitionCosts();
+        totalCostPerDecade[decades - 1] -= reusedCosts;
         //Compute cost per year per decade
         int[] costPerDecadePerYear = new int[decades];
         for (int j = 0; j < decades; j++) {
@@ -287,7 +298,7 @@ public class Simulation {
      * @param lifetime             The lifetime of the building.
      * @return The emissions per resident per year.
      */
-    public int totalEmissionsPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp, int unforeseenEmissionIncrease) {
+    public int totalEmissionsPerResidentPerYear(Scenario scenario, int[] renovationTimeStamps, int lifetime, boolean fatalCatastrophe, int catastropheTimeStamp, int unforeseenEmissionIncrease, int reusedEmission) {
         int emissions = 0;
         for (int renovationTimeStamp : renovationTimeStamps) {     //Nur die Renovierungen, die innerhalb der Lebenszeit stattfinden, werden berücksichtigt
             if (renovationTimeStamp < lifetime) {
@@ -298,6 +309,7 @@ public class Simulation {
             emissions += scenario.getRenovationEmissions() * 2;
         }
         emissions += (lifetime + 1) * scenario.getOperatingEmissions() + scenario.getConstructionEmissions() + scenario.getDemolitionEmissions() + unforeseenEmissionIncrease;
+        emissions -=  - reusedEmission;
         if (lifetime == 0) {
             int lebensdauer = 1;
             return emissions / (scenario.getNumberOfResidents() * lebensdauer);

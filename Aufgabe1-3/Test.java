@@ -2,6 +2,7 @@ import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 import src.main.java.scenarios.BuildScenario;
+
 import src.main.java.scenarios.Scenario;
 import src.main.java.simulation.Simulation;
 import src.main.java.statistics.Statistics;
