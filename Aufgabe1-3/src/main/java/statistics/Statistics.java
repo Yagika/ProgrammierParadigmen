@@ -3,12 +3,21 @@ package src.main.java.statistics;
 import src.main.java.scenarios.Scenario;
 
 import java.util.*;
-
 /**
+ * MAIN CLASS Author: Moritz & Larissa.
+ * <p>
+ * JAVA DOC Author: Larissa.
+ * <p>
  * The Statistics class provides various statistical methods for generating random values,
  * such as catastrophe timestamps and renovation schedules. It also calculates random values
  * based on normal distribution for different simulation scenarios.
+ * <p>
+ * STYLE: OBJECT-ORIENTED TODO
+ * <p>
+ * GOOD: The Statistics class focuses only on generating statistical values and performing calculations related to randomnes.
+ * BAD: TODO
  */
+
 public class Statistics {
 
     /**

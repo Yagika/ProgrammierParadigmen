@@ -1,10 +1,18 @@
 package src.main.java.simulation;
 
 /**
+ * MAIN CLASS Author: Moritz.
+ * <p>
+ * JAVA DOC Author: Larissa.
+ * <p>
  * This class represents the results of a scenario in the simulation.
  * It stores various metrics such as costs, emissions, waste, and satisfaction
  * over multiple decades, as well as information about catastrophic events.
- * STYLE: OBJECT-ORIENTED
+ * <p>
+ * STYLE: OBJECT-ORIENTED, because it encapsulates various attributes related to the results of a scenario in object and methods.
+ * <p>
+ * GOOD: The class can be reused in different parts of the application to store and retrieve scenario data, provides a high-level abstraction for scenario results, without exposing the internal details of how the data is stored or calculated.
+ * BAD: The class does not seem to take advantage of inheritance or polymorphism. The use of inheritance could help extend or specialize the behavior of ScenarioResults.
  */
 public class ScenarioResults {
     // Private fields to ensure encapsulation
@@ -27,6 +35,8 @@ public class ScenarioResults {
 
     /**
      * Constructor for the ScenarioResults class.
+     * PRECONDITION: All array parameters must not be null, and arrays must have valid lengths as per data requirements.
+     * POSTCONDITION: All parameters are set to their respective fields.
      *
      * @param costPerResidentPerYear          Annual cost per resident.
      * @param costPerResidentPerYearPerDecade Cost per resident per decade.
@@ -62,6 +72,9 @@ public class ScenarioResults {
     /**
      * Returns whether a fatal catastrophe has occurred.
      *
+     * PRECONDITION: fatalCatastrophe field is initialized.
+     * POSTCONDITION: Returns true if fatalCatastrophe is true, false otherwise.
+     *
      * @return true if a fatal catastrophe occurred, otherwise false.
      */
     public boolean isFatalCatastrophe() {
@@ -70,6 +83,9 @@ public class ScenarioResults {
 
     /**
      * Returns the sustainability score of the scenario.
+     *
+     * PRECONDITION: sustainabilityScore is within a valid range (0-100).
+     * POSTCONDITION: Returns an integer representing the sustainability score.
      *
      * @return The sustainability score.
      */
@@ -80,6 +96,9 @@ public class ScenarioResults {
     /**
      * Returns the renovation timestamps.
      *
+     * PRECONDITION: renovationTimeStamps array is initialized and contains valid timestamps or is empty if no renovations occurred.
+     * POSTCONDITION: Returns an array representing the timestamps for renovations in the scenario.
+     *
      * @return An array with the renovation timestamps.
      */
     public int[] getRenovationTimeStamps() {
@@ -88,6 +107,9 @@ public class ScenarioResults {
 
     /**
      * Returns the annual cost per resident.
+     *
+     * PRECONDITION: costPerResidentPerYear is initialized and represents a non-negative value.
+     * POSTCONDITION: Returns an integer representing the annual cost per resident.
      *
      * @return The annual cost per resident.
      */
@@ -98,6 +120,9 @@ public class ScenarioResults {
     /**
      * Returns the cost per resident per decade.
      *
+     * PRECONDITION: costPerResidentPerYearPerDecade array is initialized and contains valid cost values per decade.
+     * POSTCONDITION: Returns an array representing the costs per resident for each decade.
+     *
      * @return An array with the costs per decade.
      */
     public int[] getCostPerResidentPerYearPerDecade() {
@@ -106,6 +131,9 @@ public class ScenarioResults {
 
     /**
      * Returns the annual emissions per resident.
+     *
+     * PRECONDITION: emissionsPerResidentPerYear is initialized and represents a non-negative value.
+     * POSTCONDITION: Returns an integer representing the annual emissions per resident.
      *
      * @return The annual emissions per resident.
      */
@@ -116,6 +144,9 @@ public class ScenarioResults {
     /**
      * Returns the annual waste per resident.
      *
+     * PRECONDITION: wastePerResidentPerYear is initialized and represents a non-negative value.
+     * POSTCONDITION: Returns an integer representing the annual waste per resident.
+     *
      * @return The annual waste per resident.
      */
     public int getWastePerResidentPerYear() {
@@ -125,6 +156,9 @@ public class ScenarioResults {
     /**
      * Returns the satisfaction levels over multiple decades.
      *
+     * PRECONDITION: decadeSatisfaction array is initialized and contains valid satisfaction scores (between 0-100) per decade.
+     * POSTCONDITION: Returns an array representing the satisfaction levels for each decade in the scenario.
+     *
      * @return An array with the satisfaction values per decade.
      */
     public int[] getDecadeSatisfaction() {
@@ -133,6 +167,8 @@ public class ScenarioResults {
 
     /**
      * Returns the catastrophe timestamp.
+     * PRECONDITION: catastropheTimeStamp is initialized and represents a valid timestamp or null if no catastrophe occurred.
+     * POSTCONDITION: Returns an integer representing the timestamp of a catastrophe in the simulation.
      *
      * @return The catastrophe timestamp in the simulation.
      */
@@ -142,6 +178,8 @@ public class ScenarioResults {
 
     /**
      * Returns the lifetime of the scenario.
+     * PRECONDITION: lifetime is initialized and represents a positive integer value.
+     * POSTCONDITION: Returns an integer representing the lifetime of the scenario in years.
      *
      * @return The lifetime in years.
      */
@@ -151,9 +189,12 @@ public class ScenarioResults {
 
 
     /**
-     * Returns the architectural Quality of the scenario.
+     * Returns the architectural quality of the scenario.
      *
-     * @return The architectural Quality in years.
+     * PRECONDITION: architecturalQuality is initialized and represents a non-negative integer value between 0 - 100.
+     * POSTCONDITION: Returns an integer representing the architectural quality rating of the scenario.
+     *
+     * @return The architectural quality rating.
      */
     public int getArchitecturalQuality() {
         return architecturalQuality;

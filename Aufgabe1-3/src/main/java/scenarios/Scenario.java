@@ -4,9 +4,22 @@ import src.main.java.material.model.Material;
 
 import java.util.Map;
 /**
+ * MAIN CLASS Author: Yana.
+ * <p>
+ * JAVA DOC Author: Larissa.
+ * <p>
  * Abstract class representing a construction scenario.(Module)
  * This class defines the essential methods that any specific scenario must implement,
  * covering aspects such as construction, renovation, operating costs, demolition, and resident satisfaction.
+ * <p>
+ * STYLE: OBJECT-ORIENTED, because of the Encapsulation, Polymorphism, Inheritance (the class itself is abstract and doesn't hold data, it defines the methods that any concrete subclass must implement.
+ *      This ensures that the subclasses can manage their own internal state and calculations.)
+ * <p>
+ * BAD: Excessive Number of Methods. As an abstract class, Scenario forces subclasses to implement all methods, even though some methods might have default or common behavior that could be shared across multiple subclasses.
+ * GOOD: Abstract methods provide a clear and consistent interface that must be implemented by the subclasses. This ensures uniformity across different types of scenarios. The use of inheritance allows concrete scenario classes to inherit the fundamental functionality from Scenario
+ * SOLUTION: this class should be removed instead there should be a class Scenario with multiple subtypes which inherit methods like computeConstructionEmissions,
+ *          but implements constructor and methods like computeMaterialListForHighQuality() themselves.
+
  */
 public abstract class Scenario {
 

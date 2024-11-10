@@ -4,12 +4,25 @@ import src.main.java.architecture.ArchitecturalQuality;
 import src.main.java.material.model.Material;
 
 import java.util.Map;
-
 /**
- * STYLE: OBJECT ORIENTED
- *
+ * MAIN CLASS Author: Yana.
+ * <p>
+ * JAVA DOC Author: Larissa.
+ * <p>
  * Represents a dynamic scenario with various parameters, such as costs, emissions, and satisfaction.
+ * <p>
+ * STYLE: OBJECT-ORIENTED, because the class encapsulates the properties and behaviors of a dynamic scenario. Access to these properties is done through methods,
+ * such as the constructor or other internal methods like initiate(), which control how values are set and calculated.
+ * <p>
+ * GOOD: The class encapsulates all relevant scenario data ,these fields are private and can only be accessed through public methods. The scenario encapsulates its parameters and computations.
+ * BAD: The class has many fields, and it encapsulates a lot of logic related to both storing and computing scenario data. This violates the Single Responsibility Principle.
+ * BAD: The constructor for DynamicScenario takes a Map<String, Integer> for parameters, but this method could be more flexible by allowing individual parameters to be passed directly.
+ * ERROR: relies on correct parameter names if a false name is provided, the system could become inconsistent.
+ * SOLUTION: Separating the logic for computing different aspects of the scenario (e.g., costs, satisfaction, emissions) into separate classes,
+ *              Instead of using string keys like "constructionCosts" there should be constants for each parameter.
+ *              Instead of tightly coupling the DynamicScenario to the parameters map, more arguments to the constructor
  */
+
 public class DynamicScenario extends Scenario {
     private String name;
     private int numberOfResidents;
