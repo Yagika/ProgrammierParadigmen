@@ -50,6 +50,12 @@ public class DynamicScenario extends Scenario {
     /**
      * Constructor that sets the scenario's name and parameters, and initializes the number of residents.
      *
+     * PRECONDITION: the name parameter is a non-null, non-empty string, the parameters map is non-null and contains all required parameter keys,
+     *          the buildPlan map is either null or a valid map of material quantities.
+     * POSTCONDITION: the name field is set to the provided name, the parameters field is set to the provided parameters
+     *              the architecturalQuality field is initialized as a new ArchitecturalQuality object, the buildPlan field is set to the provided build plan,
+     *              the initiate method to initialize scenario attributes based on parameters.
+     *
      * @param name       the name of the scenario
      * @param parameters the scenario parameters
      */
@@ -63,6 +69,10 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Initializes all scenario values by computing each one based on parameters.
+     *
+     * PRECONDITION: the parameters map is initialized and contains valid values for all required keys.
+     * POSTCONDITION: Scenario attributes such as numberOfResidents, constructionCosts, renovationCosts, emissions, waste, satisfaction metrics,
+     *          and lifecycle parameters are set based on parameter values.
      */
     @Override
     public void initiate() {
@@ -90,6 +100,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the scenario name.
      *
+     * PRECONDITION: name is initialized.
+     * POSTCONDITION: Returns the name of the scenario.
+     *
      * @return the name of the scenario
      */
     @Override
@@ -99,6 +112,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the parameters of the scenario.
+     *
+     * PRECONDITION: parameters is initialized.
+     * POSTCONDITION: Returns a map with scenario parameters and values.
      *
      * @return a Map containing the parameter names as keys and their corresponding integer values.
      */
@@ -110,6 +126,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the construction costs of the scenario.
      *
+     * PRECONDITION: constructionCosts is initialized.
+     * POSTCONDITION: Returns the construction costs in Euros.
+     *
      * @return the construction costs in Euros.
      */
     @Override
@@ -119,6 +138,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the CO2 emissions produced during construction.
+     *
+     * PRECONDITION: constructionEmissions is initialized.
+     * POSTCONDITION: Returns the construction emissions in kg CO2.
      *
      * @return the construction emissions in kg CO2.
      */
@@ -130,6 +152,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the renovation costs of the scenario.
      *
+     * PRECONDITION: renovationCosts is initialized.
+     * POSTCONDITION: Returns the renovation costs in Euros.
+     *
      * @return the renovation costs in Euros.
      */
     @Override
@@ -139,6 +164,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the CO2 emissions produced during renovation.
+     *
+     * PRECONDITION: renovationEmissions is initialized.
+     * POSTCONDITION: Returns the renovation emissions in kg CO2.
      *
      * @return the renovation emissions in kg CO2.
      */
@@ -150,6 +178,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the amount of waste produced during renovation.
      *
+     * PRECONDITION: renovationWaste is initialized.
+     * POSTCONDITION: Returns the renovation waste in kg.
+     *
      * @return the renovation waste in kg.
      */
     @Override
@@ -159,6 +190,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the CO2 emissions produced during ongoing operations.
+     *
+     * PRECONDITION: operatingEmissions is initialized.
+     * POSTCONDITION: Returns the operating emissions in kg CO2 per year.
      *
      * @return the operating emissions in kg CO2 per year.
      */
@@ -170,6 +204,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the ongoing operating costs of the scenario.
      *
+     * PRECONDITION: operatingCosts is initialized.
+     * POSTCONDITION: Returns the operating costs in Euros per year.
+     *
      * @return the operating costs in Euros per year.
      */
     @Override
@@ -179,6 +216,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the number of residents in the scenario.
+     *
+     * PRECONDITION: numberOfResidents is initialized.
+     * POSTCONDITION: Returns the number of residents.
      *
      * @return the number of residents.
      */
@@ -190,6 +230,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the lifetime of the building in years.
      *
+     * PRECONDITION: lifetime is initialized.
+     * POSTCONDITION: Returns the lifetime in years.
+     *
      * @return the lifetime in years.
      */
     @Override
@@ -199,6 +242,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the demolition costs of the building.
+     *
+     * PRECONDITION: demolitionCosts is initialized.
+     * POSTCONDITION: Returns the demolition costs in Euros.
      *
      * @return the demolition costs in Euros.
      */
@@ -210,6 +256,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the CO2 emissions produced during demolition.
      *
+     * PRECONDITION: demolitionEmissions is initialized.
+     * POSTCONDITION: Returns the demolition emissions in kg CO2.
+     *
      * @return the demolition emissions in kg CO2.
      */
     @Override
@@ -219,6 +268,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the amount of waste produced during demolition.
+     *
+     * PRECONDITION: demolitionWaste is initialized.
+     * POSTCONDITION: Returns the demolition waste in kg.
      *
      * @return the demolition waste in kg.
      */
@@ -230,6 +282,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the initial satisfaction level of the residents.
      *
+     * PRECONDITION: initialResidentSatisfaction is initialized.
+     * POSTCONDITION: Returns the satisfaction level on a scale of 1 to 10.
+     *
      * @return the satisfaction level on a scale of 1 to 10.
      */
     @Override
@@ -239,6 +294,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the average decline in resident satisfaction per year.
+     *
+     * PRECONDITION: averageSatisfactionDeclinePerYear is initialized.
+     * POSTCONDITION: Returns the decline in satisfaction per year.
      *
      * @return the decline in satisfaction per year.
      */
@@ -250,6 +308,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the increase in satisfaction due to renovation.
      *
+     * PRECONDITION: satisfactionIncrease is initialized.
+     * POSTCONDITION: Returns the increase in satisfaction on a scale of 1 to 10.
+     *
      * @return the increase in satisfaction on a scale of 1 to 10.
      */
     @Override
@@ -259,6 +320,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the number of years between each major renovation of the building.
+     *
+     * PRECONDITION: renovationCycle is initialized.
+     * POSTCONDITION: Returns the renovation cycle in years.
      *
      * @return the number of years between renovations (renovation cycle).
      */
@@ -270,6 +334,9 @@ public class DynamicScenario extends Scenario {
     /**
      * Returns the variability in the timing of renovations, expressed as the standard deviation in years.
      *
+     * PRECONDITION: renovationStdDev is initialized.
+     * POSTCONDITION: Returns the standard deviation of the renovation cycle in years.
+     *
      * @return the standard deviation of the renovation cycle in years.
      */
     @Override
@@ -279,6 +346,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the architectural quality of the building
+     *
+     * PRECONDITION: architecturalQuality is initialized.
+     * POSTCONDITION: Returns the architectural quality score.
      *
      * @return the architectural quality.
      */
@@ -290,6 +360,9 @@ public class DynamicScenario extends Scenario {
 
     /**
      * Returns the build plan of the building
+     *
+     * PRECONDITION: buildPlan is initialized.
+     * POSTCONDITION: Returns the build plan as a map of materials and quantities.
      *
      * @return the build plan.
      */
