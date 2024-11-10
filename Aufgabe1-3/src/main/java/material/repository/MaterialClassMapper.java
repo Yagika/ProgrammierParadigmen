@@ -6,12 +6,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Maps the name of a material class to the corresponding enum value.
  * STYLE: PROZEDURAL
+ * <p>
+ * Maps the name of a material class to the corresponding enum value.
  */
 public class MaterialClassMapper {
     private static final Map<String, MaterialClass> nameToClassMap = new HashMap<>();
 
+    // NOTE: Static block to initialize the map with material names and their corresponding classes
     static {
         nameToClassMap.put("Beton", MaterialClass.BETON);
         nameToClassMap.put("Stahl", MaterialClass.STAHL);
@@ -35,6 +37,11 @@ public class MaterialClassMapper {
         nameToClassMap.put("Dichtungen", MaterialClass.DICHTUNGEN);
     }
 
+    /**
+     * NOTE: Maps a material name to its corresponding MaterialClass enum.
+     *
+     * @return the matching MaterialClass if the name exists in the map, or null if the name is not found.
+     */
     public static MaterialClass mapNameToClass(String name) {
         return nameToClassMap.get(name);
     }

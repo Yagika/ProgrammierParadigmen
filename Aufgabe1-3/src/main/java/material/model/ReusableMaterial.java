@@ -2,30 +2,23 @@ package src.main.java.material.model;
 
 import java.util.*;
 
-/*
- STYLE: Prozedural(, because it directly manipulates data using functions (such as simulateReusableMaterials and getReusePercentageForClass)
- to perform specific tasks without encapsulating state in objects. The logic is executed in a linear, step-by-step manner,
- where data (e.g., the materials map) is passed into functions and the results are returned.
- The program makes use of global variables (like random) to handle the control flow.
- */
-
-
 /**
- * The `ReusableMaterial` class simulates the reuse of construction materials based on predefined probabilities and material classes.
- * It contains a method to calculate how much of a given material can be reused.
- *
- * The reuse is decided randomly, with each material type having a specific probability of being reused.
- * The amount of material that can be reused depends on its material class.
+ * STYLE: PROCEDURAL (because it directly manipulates data using functions and global variables, following a step-by-step approach).
+ * <p>
+ * This class simulates the reuse of construction materials based on probabilities.
+ * Reuse is determined randomly for each material class.
+ * <p>
+ * GOOD: Random reuse adds variety and simulates real-world scenarios.
  */
 public class ReusableMaterial {
 
     private static final Random random = new Random();
+
     /**
-     * Simulates the reuse of materials and calculates how much of each material can be reused.
+     * NOTE: Simulates the reusable amount for each material.
      *
-     * @param materials A map of materials (Material as the key) and their available quantities (Double as the value).
-     * @return A map of reusable materials and the calculated amounts that can be reused.
-     *         If a material cannot be reused, it will not be included in the returned map.
+     * @param materials Map of materials and their quantities.
+     * @return A map of reusable materials and the calculated amounts.
      */
     public static Map<Material, Double> simulateReusableMaterials(Map<Material, Double> materials) {
         Map<Material, Double> reusableMaterials = new HashMap<>();
@@ -48,11 +41,10 @@ public class ReusableMaterial {
     }
 
     /**
-     * Determines the percentage of a material that can be reused based on its material class.
-     * Each material class has a different reuse probability range.
+     * NOTE: Calculates reuse percentage based on material class.
      *
-     * @param materialClass The material class of the current material.
-     * @return A double value representing the reuse percentage (from 0.0 to 1.0).
+     * @param materialClass The material class.
+     * @return Reuse percentage (0.0 to 1.0).
      */
     private static double getReusePercentageForClass(MaterialClass materialClass) {
         double reusePercentage;

@@ -25,9 +25,7 @@ public class Material {
     private MaterialClass materialClass; // NOTE: Material classification, cannot be null
 
     /**
-     * STYLE: OBJECT-ORIENTED
-     *
-     * Default constructor required by JAXB for unmarshalling XML data.
+     * NOTE: Default constructor required by JAXB for unmarshalling XML data.
      *
      * INVARIANT: This constructor ensures that the Material object is
      * correctly instantiated. All attributes are later set through
@@ -40,9 +38,7 @@ public class Material {
         // NOTE: No-arg constructor required by JAXB
     }
     /**
-     * STYLE: OBJECT-ORIENTED
-     *
-     * Returns the ID of the material.
+     * NOTE: Returns the ID of the material.
      * @return the ID of the material, must be positive.
      *
      * PRECONDITION: The ID has been set and is positive.
@@ -53,9 +49,7 @@ public class Material {
         return id;
     }
     /**
-     * STYLE: OBJECT-ORIENTED
-     *
-     * Sets the ID of the material.
+     * NOTE: Sets the ID of the material.
      * @param id the ID of the material, must be positive.
      *
      * ERROR: If a negative ID is provided, the system could become inconsistent.
@@ -65,9 +59,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Returns the name of the material.
      *
-     * Returns the name of the material.
      * @return the name of the material, cannot be null or empty.
      *
      * PRECONDITION: The name has been set and is not empty.
@@ -79,9 +72,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Sets the name of the material.
      *
-     * Sets the name of the material.
      * @param name the name of the material, cannot be null or empty.
      *
      * ERROR: A null or empty name would make the material invalid.
@@ -93,9 +85,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Returns the price of the material.
      *
-     * Returns the price of the material.
      * @return the price of the material, must be non-negative.
      *
      * PRECONDITION: The price has been set and is non-negative.
@@ -107,9 +98,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Sets the price of the material.
      *
-     * Sets the price of the material.
      * @param price the price of the material, must be non-negative.
      *
      * ERROR: A negative price would be incorrect and disrupt the data flow.
@@ -119,9 +109,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Returns the production emissions of the material.
      *
-     * Returns the production emissions of the material.
      * @return the production emissions of the material, must be non-negative.
      *
      * PRECONDITION: The production emissions have been set and are non-negative.
@@ -133,9 +122,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Sets the production emissions of the material.
      *
-     * Sets the production emissions of the material.
      * @param productionEmissions the production emissions of the material, must be non-negative.
      *
      * ERROR: Negative emissions make no sense and must be avoided.
@@ -145,9 +133,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Returns the demolition emissions of the material.
      *
-     * Returns the demolition emissions of the material.
      * @return the demolition emissions of the material, must be non-negative.
      *
      * PRECONDITION: The demolition emissions have been set and are non-negative.
@@ -159,9 +146,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Sets the demolition emissions of the material.
      *
-     * Sets the demolition emissions of the material.
      * @param demolitionEmissions the demolition emissions of the material, must be non-negative.
      *
      * ERROR: Negative demolition emissions make no sense and would lead to inconsistent data.
@@ -171,9 +157,8 @@ public class Material {
     }
 
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Returns the material class of the material.
      *
-     * Returns the material class of the material.
      * @return the material class of the material, cannot be null.
      *
      * PRECONDITION: The material class has been set.
@@ -183,9 +168,8 @@ public class Material {
         return materialClass;
     }
     /**
-     * STYLE: OBJECT-ORIENTED
+     * NOTE: Sets the material class of the material.
      *
-     * Sets the material class of the material.
      * @param materialClass the material class of the material, cannot be null.
      *
      * ERROR: A null material class would be incorrect and invalidate the material.

@@ -1,7 +1,11 @@
 package src.main.java.material.model;
 
 /**
- * Represents the class of a material.
+ * STYLE: OBJECT-ORIENTED
+ *
+ * Represents different types of materials used in construction.
+ *
+ * GOOD: Enum is type-safe way to handle materials and ensures that only valid material types can be used.
  */
 public enum MaterialClass {
     BETON,
