@@ -8,6 +8,12 @@ import src.main.java.unforeseenEvents.UnforeseenEvent;
 
 import java.util.Map;
 
+/**
+ * SimulationThread performs the simulation for a single scenario.
+ * It calculates various metrics such as costs, emissions, waste, and satisfaction for the scenario.
+ *
+ * STYLE: PARALLEL PROGRAMMING, when used in parallel stream to run multiple simulation threads concurrently.
+ */
 public class SimulationThread extends Thread{
     private final Statistics statistics;
     private final Scenario scenario;
