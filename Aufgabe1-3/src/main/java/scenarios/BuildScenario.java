@@ -22,7 +22,6 @@ import java.util.Map;
  * ERROR: relies on correct scenario names if a false name is provided, the system could become inconsistent.
  * SOLUTION: this class should be removed instead there should be a class Scenario with multiple subtypes which inherit methods like computeConstructionEmissions,
  *          but implements constructor and methods like computeMaterialListForHighQuality() themselves.
-
  */
 public class BuildScenario {
     // Object to generate random numbers with deviation.

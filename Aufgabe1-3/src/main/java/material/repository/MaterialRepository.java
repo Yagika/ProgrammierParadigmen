@@ -14,11 +14,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * MAIN CLASS Author: Moritz.
+ * <p>
+ * JAVA DOC Author: Yana.
+ * <p>
  * STYLE: OBJECT-ORIENTED
  * <p>
  * Repository for loading materials from a file or API.
- *
+ * <p>
  * GOOD: Proper error handling for file I/O issues and JAXB unmarshalling problems.
+ * BAD: The path to the file is hardcoded, making it less flexible if the file location changes.
+ * ERROR: If the XML format is incorrect or the file is not available, it may result in exceptions.
+ * SOLUTION: Consider adding fallback mechanisms or configurable paths for better flexibility.
  */
 public class MaterialRepository {
     private static final String FILE_PATH = "Aufgabe1-3/resources/materialData.xml";
@@ -26,7 +33,10 @@ public class MaterialRepository {
     List<Material> materials = new ArrayList<>();
 
     /**
-     * NOTE: Loads materials from an XML file or API.
+     * Loads materials from an XML file or API.
+     * <p>
+     * PRECONDITION: The file at the path specified in FILE_PATH must exist and be accessible.
+     * POSTCONDITION: The method returns a list of materials loaded from the XML file. If loading fails, throws a MaterialLoadException.
      *
      * @return List of materials
      * @throws MaterialLoadException if the materials cannot be loaded
@@ -51,7 +61,10 @@ public class MaterialRepository {
     }
 
     /**
-     * NOTE: Returns a material based on its material class.
+     * Returns a material based on its material class.
+     * <p>
+     * PRECONDITION: The `materialClass` parameter must not be null. The materials list must be loaded before this method is called.
+     * POSTCONDITION: If a matching material is found, it is returned. Otherwise, `null` is returned.
      *
      * @param materialClass the material class
      * @return the material
@@ -74,7 +87,10 @@ public class MaterialRepository {
     }
 
     /**
-     * NOTE: Unmarshals materials from an XML stream.
+     * Unmarshals materials from an XML stream.
+     * <p>
+     * PRECONDITION: The input `xmlStream` must be a valid stream of XML data.
+     * POSTCONDITION: The method returns a list of materials unmarshalled from the XML stream.
      *
      * @param xmlStream the XML stream
      * @return List of materials
