@@ -5,19 +5,16 @@ import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-
 import src.main.java.scenarios.Scenario;
-import src.main.java.simulation.Simulation;
+import src.main.java.simulation.SimulationThread;
 import src.main.java.statistics.Statistics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
-/**
- * This class is designed to test the functionality of the Simulation class.
- */
-public class SimulationTest {
-
+public class SimulationThreadTest {
     @Mock
     private Scenario scenario; // Mocking Scenario class
 
@@ -25,7 +22,7 @@ public class SimulationTest {
     private Statistics statistics; // Mocking Statistics class
 
     @InjectMocks
-    private Simulation simulation; // Inject mocks into Simulation class
+    private SimulationThread simulationThread; // Inject mocks into Simulation class
 
     /**
      * Initializes mock objects before each test
@@ -33,7 +30,7 @@ public class SimulationTest {
     @Before
     public void setUp() {
         MockitoAnnotations.openMocks(this); // Initialize mocks
-    }
+        }
 
     /**
      * Tests whether the simulation runs correctly with basic scenario parameters.
@@ -63,7 +60,7 @@ public class SimulationTest {
         when(statistics.returnRenovationTimeStamps(any(Scenario.class))).thenReturn(new int[]{10, 20});
 
         // Act
-        simulation.runScenario(scenario, null);
+        simulationThread.runScenario(scenario, null);
 
         // Assert
         verify(statistics).returnCatastropheTimestamp(); // Ensure catastrophe timestamp was retrieved
@@ -82,7 +79,7 @@ public class SimulationTest {
         int catastropheTimeStamp = 30;
 
         // Act
-        int lifetime = simulation.computeLifetime(scenario, catastropheTimeStamp);
+        int lifetime = simulationThread.computeLifetime(scenario, catastropheTimeStamp);
 
         // Assert
         assertEquals(30, lifetime); // Lifetime should be limited by catastrophe
@@ -105,7 +102,7 @@ public class SimulationTest {
         boolean fatalCatastrophe = false;
         int catastropheTimeStamp = 30;
         // Act
-        int costPerResidentPerYear = simulation.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, 10 , 0);
+        int costPerResidentPerYear = simulationThread.totalCostPerResidentPerYear(scenario, renovationTimeStamps, lifetime, fatalCatastrophe, catastropheTimeStamp, 10 , 0);
 
         // Assert
         int expectedCostPerResidentPerYear = ((2 * 5000 + 30 * 200 + 10000 + 5000 + 10) / (100 * 30)) ;
@@ -128,7 +125,7 @@ public class SimulationTest {
         int[] renovationTimeStamps = {10, 20};
 
         // Act
-        int emissionsPerResidentPerYear = simulation.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, false, 30, 10, 0);
+        int emissionsPerResidentPerYear = simulationThread.totalEmissionsPerResidentPerYear(scenario, renovationTimeStamps, lifetime, false, 30, 10, 0);
 
         // Assert
         int expectedEmissionsPerResidentPerYear = (2 * 300 + 30 * 100 + 500 + 300 + 10) / (100 * 30);
@@ -149,7 +146,7 @@ public class SimulationTest {
         int[] renovationTimeStamps = {10, 20};
 
         // Act
-        int totalWaste = simulation.totalWastePerYearPerResident(scenario, renovationTimeStamps, lifetime, false, 30, 10);
+        int totalWaste = simulationThread.totalWastePerYearPerResident(scenario, renovationTimeStamps, lifetime, false, 30, 10);
 
         // Assert
         int expectedWastePerResidentPerYear = ((2 * 200 + 400 + 10) / (100 * 30));
