@@ -70,7 +70,7 @@ import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
  *      Funktional (ScenerioCalculation): Yana
  *
  *  Kommentare und Umsetzung von Design-by-Contract:
- *      ArchitectureQuality: Moritz
+ *      ArchitectureQuality: Yana
  *      Material: Yana
  *      Scenarios: Larissa
  *      Simulation:
@@ -78,7 +78,7 @@ import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
  *          Simulation: Moritz
  *          SimulationThread: Moritz
  *      Statistics: Larissa
- *      UnforeseenEvents: Moritz
+ *      UnforeseenEvents: Yana
  */
 
 /**
