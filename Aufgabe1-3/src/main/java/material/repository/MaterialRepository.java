@@ -41,6 +41,7 @@ public class MaterialRepository {
      *
      */
     public List<Material> loadMaterialList() {
+        System.out.println("Aktuelles Arbeitsverzeichnis: " + System.getProperty("user.dir"));
         if (Files.exists(materialPath)) {
             System.out.println(materialPath.getFileName());
             try (InputStream xmlStream = new FileInputStream(materialPath.toFile())) {
