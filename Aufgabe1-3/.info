@@ -1,8 +1,13 @@
 Abgabeordner Aufgabe 1 bis 3
 
-Um das Project kompilieren zu können muss man Pakete einbinden, das ist möglich mit folgenden Befehlen:
+Um das Project kompilieren zu können muss man Pakete einbinden, das ist möglich mit folgenden Befehlen (auf windows Terminal):
     1. $env:CLASSPATH = "lib/*;src;."
     2. javac -cp $env:CLASSPATH Test.java
+
+In bash-terminal:
+    1. export CLASSPATH="lib/*:src:."
+    2. javac -cp $CLASSPATH Test.java
+
 
 Anschließend kann man es mit java Test ausführen
 
