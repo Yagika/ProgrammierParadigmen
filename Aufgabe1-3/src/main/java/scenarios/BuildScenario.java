@@ -7,6 +7,9 @@ import src.main.java.statistics.Statistics;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import static src.main.java.ScenarioCalculation.ScenarioCalculation.*;
+
 /**
  * MAIN CLASS Author: Yana.
  * <p>
@@ -190,38 +193,38 @@ public class BuildScenario {
         return parameters;
     }
 
-    /**
-     * Computes the total construction cost based on the materials in the build plan.
-     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value.
-     * POSTCONDITION: Returns the calculated total construction cost as an integer.
-     *
-     * @param buildPlan The map containing materials and their quantities for construction.
-     * @return The total construction cost in euro.
-     */
-    private static int computeConstructionCost(Map<Material, Double> buildPlan) {
-        int constructionCost = 0;
-        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
-            constructionCost += (int) (entry.getKey().getPrice() * entry.getValue()); //Construction Cost per resident
-        }
-        return constructionCost;
-    }
-
-    /**
-     * Computes the total construction emissions based on the materials in the build plan.
-     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value.
-     * POSTCONDITION: Returns the calculated total construction emissions as an integer.
-     *
-     *
-     * @param buildPlan The map containing materials and their quantities for construction.
-     * @return The total construction emissions in kg.
-     */
-    private static int computeConstructionEmissions(Map<Material, Double> buildPlan) {
-        int constructionEmissions = 0;
-        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
-            constructionEmissions += (int) (entry.getKey().getProductionEmissions() * entry.getValue()); //Construction Cost per resident
-        }
-        return constructionEmissions;
-    }
+//    /**
+//     * Computes the total construction cost based on the materials in the build plan.
+//     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value.
+//     * POSTCONDITION: Returns the calculated total construction cost as an integer.
+//     *
+//     * @param buildPlan The map containing materials and their quantities for construction.
+//     * @return The total construction cost in euro.
+//     */
+//    private static int computeConstructionCost(Map<Material, Double> buildPlan) {
+//        int constructionCost = 0;
+//        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
+//            constructionCost += (int) (entry.getKey().getPrice() * entry.getValue()); //Construction Cost per resident
+//        }
+//        return constructionCost;
+//    }
+//
+//    /**
+//     * Computes the total construction emissions based on the materials in the build plan.
+//     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value.
+//     * POSTCONDITION: Returns the calculated total construction emissions as an integer.
+//     *
+//     *
+//     * @param buildPlan The map containing materials and their quantities for construction.
+//     * @return The total construction emissions in kg.
+//     */
+//    private static int computeConstructionEmissions(Map<Material, Double> buildPlan) {
+//        int constructionEmissions = 0;
+//        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
+//            constructionEmissions += (int) (entry.getKey().getProductionEmissions() * entry.getValue()); //Construction Cost per resident
+//        }
+//        return constructionEmissions;
+//    }
 
     /**
      * Computes the renovation costs based on the construction costs.
@@ -272,27 +275,27 @@ public class BuildScenario {
     }
 
 
-    /**
-     * Computes the insulation factor based on the materials in the build plan.
-     *
-     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value and materialRepository must not be null.
-     * POSTCONDITION: Returns the insulation factor, which is a double value calculated based on the materials in the build plan and must be between 0 and 100.
-     *
-     * @param buildPlan The map of materials and their quantities used for construction.
-     * @return The insulation factor as a double.
-     */
-    private static double computeInsulationFactor(Map<Material, Double> buildPlan) {
-        double insulationFactor = 1.0;
-        if (buildPlan.containsKey(materialRepository.getMaterialByClass(MaterialClass.DREIFACHGLAS))) {
-            insulationFactor *= 0.7;
-        } else if (buildPlan.containsKey(materialRepository.getMaterialByClass(MaterialClass.DOPPELGLAS))) {
-            insulationFactor *= 0.85;
-        }
-        if (buildPlan.containsKey(materialRepository.getMaterialByClass(MaterialClass.DAEMMUNG))) {
-            insulationFactor *= 0.9;
-        }
-        return insulationFactor;
-    }
+//    /**
+//     * Computes the insulation factor based on the materials in the build plan.
+//     *
+//     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value and materialRepository must not be null.
+//     * POSTCONDITION: Returns the insulation factor, which is a double value calculated based on the materials in the build plan and must be between 0 and 100.
+//     *
+//     * @param buildPlan The map of materials and their quantities used for construction.
+//     * @return The insulation factor as a double.
+//     */
+//    private static double computeInsulationFactor(Map<Material, Double> buildPlan) {
+//        double insulationFactor = 1.0;
+//        if (buildPlan.containsKey(materialRepository.getMaterialByClass(MaterialClass.DREIFACHGLAS))) {
+//            insulationFactor *= 0.7;
+//        } else if (buildPlan.containsKey(materialRepository.getMaterialByClass(MaterialClass.DOPPELGLAS))) {
+//            insulationFactor *= 0.85;
+//        }
+//        if (buildPlan.containsKey(materialRepository.getMaterialByClass(MaterialClass.DAEMMUNG))) {
+//            insulationFactor *= 0.9;
+//        }
+//        return insulationFactor;
+//    }
 
     /**
      * Computes the demolition costs based on the materials in the build plan.
@@ -310,39 +313,39 @@ public class BuildScenario {
         }
         return statistics.calculateRandomNumberWithDeviation(demolitionCosts, 1200);
     }
-    /**
-     * Computes the demolition emissions based on the materials in the build plan.
-     *
-     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value and statistics must not be null.
-     * POSTCONDITION: Returns the calculated demolition emissions with random deviation applied.
-     *
-     *
-     * @param buildPlan The map of materials and their quantities used for construction.
-     * @return The demolition emissions kg as an integer.
-     */
-    private static int computeDemolitionEmissions(Map<Material, Double> buildPlan) {
-        int demolitionEmissions = 0;
-        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
-            demolitionEmissions += (int) (entry.getKey().getDemolitionEmissions() * entry.getValue());
-        }
-        return statistics.calculateRandomNumberWithDeviation(demolitionEmissions, 150);
-    }
-
-    /**
-     * Computes the demolition waste based on the materials in the build plan.
-     *
-     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value and statistics must not be null.
-     * POSTCONDITION: Returns the calculated demolition waste with random deviation applied.
-     *
-     *
-     * @param buildPlan The map of materials and their quantities used for construction.
-     * @return The demolition waste in kg as an integer.
-     */
-    private static int computeDemolitionWaste(Map<Material, Double> buildPlan) {
-        int demolitionWaste = 0;
-        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
-            demolitionWaste += (int) (entry.getKey().getProductionEmissions() * entry.getValue() * 0.1);
-        }
-        return statistics.calculateRandomNumberWithDeviation(demolitionWaste, 250);
-    }
+//    /**
+//     * Computes the demolition emissions based on the materials in the build plan.
+//     *
+//     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value and statistics must not be null.
+//     * POSTCONDITION: Returns the calculated demolition emissions with random deviation applied.
+//     *
+//     *
+//     * @param buildPlan The map of materials and their quantities used for construction.
+//     * @return The demolition emissions kg as an integer.
+//     */
+//    private static int computeDemolitionEmissions(Map<Material, Double> buildPlan) {
+//        int demolitionEmissions = 0;
+//        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
+//            demolitionEmissions += (int) (entry.getKey().getDemolitionEmissions() * entry.getValue());
+//        }
+//        return statistics.calculateRandomNumberWithDeviation(demolitionEmissions, 150);
+//    }
+//
+//    /**
+//     * Computes the demolition waste based on the materials in the build plan.
+//     *
+//     * PRECONDITION: buildPlan is not null and contains valid entries with positive quantities for each material and Materials with positive key and value and statistics must not be null.
+//     * POSTCONDITION: Returns the calculated demolition waste with random deviation applied.
+//     *
+//     *
+//     * @param buildPlan The map of materials and their quantities used for construction.
+//     * @return The demolition waste in kg as an integer.
+//     */
+//    private static int computeDemolitionWaste(Map<Material, Double> buildPlan) {
+//        int demolitionWaste = 0;
+//        for (Map.Entry<Material, Double> entry : buildPlan.entrySet()) {
+//            demolitionWaste += (int) (entry.getKey().getProductionEmissions() * entry.getValue() * 0.1);
+//        }
+//        return statistics.calculateRandomNumberWithDeviation(demolitionWaste, 250);
+//    }
 }
