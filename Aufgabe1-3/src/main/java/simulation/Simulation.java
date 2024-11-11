@@ -35,6 +35,9 @@ public class Simulation {
      *
      * @param scenario       the building scenario to simulate.
      * @param simulationRuns the number of simulation iterations to run.
+     * PRECONDITION: given a valid scenario and a positive number of simulation runs.
+     * POSTCONDITION: all scenario runs are simulated and a sustainability score is printed.
+     *                       The simulation with the average sustainability score is computed and printed with details.
      *
      * STYLE: PARALLEL PROGRAMMING, because it uses parallel streams to run multiple simulation threads concurrently.
      */

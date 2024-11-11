@@ -11,8 +11,10 @@ import java.util.Map;
 /**
  * SimulationThread performs the simulation for a single scenario.
  * It calculates various metrics such as costs, emissions, waste, and satisfaction for the scenario.
+ * This class represents the parallelized part of the simulation logic. It ensures thread-safe operations during simulation execution.
  *
  * STYLE: PARALLEL PROGRAMMING, when used in parallel stream to run multiple simulation threads concurrently.
+ * STYLE: Also object-oriented
  */
 public class SimulationThread extends Thread{
     private final Statistics statistics;
@@ -33,6 +35,8 @@ public class SimulationThread extends Thread{
 
     /**
      * Runs the simulation for the given scenario and computes various metrics such as costs, emissions, waste, and satisfaction.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, and a UnforeseeEnvent object, that can be null.
+     * POSTCONDITION: The method returns a ScenarioResults object containing the computed metrics including a sustainability score.
      *
      * @param scenario the scenario to simulate.
      * @return the scenario results including computed metrics and sustainability score.
@@ -116,6 +120,8 @@ public class SimulationThread extends Thread{
 
     /**
      * Computes the lifetime of the building based on the scenario and catastrophe timestamp.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, and a catastrophe timestamp as a positive integer.
+     * POSTCONDITION: The method returns the actual lifetime of the building as an integer.
      *
      * @param scenario             The scenario being simulated.
      * @param catastropheTimeStamp The year a potential catastrophe occurs.
@@ -127,6 +133,8 @@ public class SimulationThread extends Thread{
 
     /**
      * Computes total waste per resident per year based on renovations, lifetime, and possible catastrophes.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, an array of renovation timestamps, a lifetime as a positive integer, a boolean indicating a fatal catastrophe, a catastrophe timestamp as a positive integer, and an unforeseen waste increase as a positive integer.
+     * POSTCONDITION: The method returns the total waste produced per resident per year as an integer.
      *
      * @param scenario             the building scenario.
      * @param renovationTimeStamps timestamps of renovations.
@@ -147,6 +155,8 @@ public class SimulationThread extends Thread{
 
     /**
      * Computes the total waste produced by the building during its lifetime.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, a lifetime as a positive integer, an array of renovation timestamps, a boolean indicating a fatal catastrophe, a catastrophe timestamp as a positive integer, and an unforeseen waste increase as a positive integer.
+     * POSTCONDITION: The method returns the total waste produced by the building as an integer.
      *
      * @param scenario             the building scenario.
      * @param lifetime             the total lifetime of the building.
@@ -173,6 +183,8 @@ public class SimulationThread extends Thread{
 
     /**
      * Calculates the total cost per resident per year during the building's lifetime.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, an array of renovation timestamps, a lifetime as a positive integer, a boolean indicating a fatal catastrophe, a catastrophe timestamp as a positive integer, an unforeseen cost increase as a positive integer, and a reused cost as a positive integer.
+     * POSTCONDITION: The method returns the total cost per resident per year as an integer.
      *
      * @param scenario             The scenario being simulated.
      * @param renovationTimeStamps The timestamps of renovations.
@@ -203,6 +215,7 @@ public class SimulationThread extends Thread{
 
     /**
      * Calculates the cost per resident per year for each decade of the building's lifetime.
+     * PRE- and POSTCONDITION: analog to totalCostPerResidentPerYear
      *
      * @param scenario             The scenario being simulated.
      * @param renovationTimeStamps The timestamps of renovations.
@@ -245,6 +258,8 @@ public class SimulationThread extends Thread{
 
     /**
      * Calculates total emissions per resident per year during the building's lifetime.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, an array of renovation timestamps, a lifetime as a positive integer, a boolean indicating a fatal catastrophe, a catastrophe timestamp as a positive integer, an unforeseen emission increase as a positive integer, and a reused emission as a positive integer.
+     * POSTCONDITION: The method returns the total emissions per resident per year as an integer.
      *
      * @param scenario             The scenario being simulated.
      * @param renovationTimeStamps The timestamps of renovations.
@@ -275,6 +290,8 @@ public class SimulationThread extends Thread{
      * Calculates resident satisfaction for each decade based on initial satisfaction,
      * annual satisfaction decline, renovation timestamps, lifetime, and satisfaction
      * increase from renovations.
+     * PRECONDITION: The method is given a valid Scenario object initialized with calculated parameters and material plans, an initial satisfaction value as a positive integer, an annual satisfaction decline as a positive integer, an array of renovation timestamps, a lifetime as a positive integer, a satisfaction increase as a positive integer, an unforeseen satisfaction decrease as a positive integer, and a decade of unforeseen event as a positive integer.
+     * POSTCONDITION: The method returns an array of average satisfaction values for each decade.
      *
      * @param startSatisfaction              initial satisfaction of residents
      * @param satisfactionDeclinePerYear     percentage of decline in satisfaction each year
@@ -395,6 +412,11 @@ public class SimulationThread extends Thread{
         return (int) Math.round(score);
     }
 
+    /**
+     * Returns the results of the simulation.
+     *
+     * @return the results of the simulation.
+     */
     public ScenarioResults getResult() {
         return results;
     }
