@@ -75,6 +75,8 @@ public class Statistics {
      * @param standardDev deviation from the cycle
      * @param lifetime    building's lifetime
      * @return an array of renovation timestamps
+     *
+     * ERROR: Does not validate that cycle is greater than 0 => runs into infinite loop if cycle is 0
      */
     private int[] computeRenovationTimeStamps(int cycle, int standardDev, int lifetime) {
         //every 20 years, a renovation is due

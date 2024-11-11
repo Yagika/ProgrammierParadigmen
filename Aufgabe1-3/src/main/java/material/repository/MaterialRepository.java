@@ -27,7 +27,7 @@ import java.util.List;
  * SOLUTION: Consider adding fallback mechanisms or configurable paths for better flexibility.
  */
 public class MaterialRepository {
-    private static final String FILE_PATH = "Aufgabe1-3/resources/materialData.xml";
+    private static final String FILE_PATH = "/resources/materialData.xml";
     Path materialPath = Paths.get(FILE_PATH);
     List<Material> materials = new ArrayList<>();
 
@@ -42,19 +42,22 @@ public class MaterialRepository {
      */
     public List<Material> loadMaterialList() {
         if (Files.exists(materialPath)) {
+            System.out.println(materialPath.getFileName());
             try (InputStream xmlStream = new FileInputStream(materialPath.toFile())) {
                 // NOTE: Reads file contents and calls a helper function to unmarshal materials.
                 materials = unmarshalMaterials(xmlStream);
+                xmlStream.close();
                 return materials;
             } catch (IOException e) {
-                System.out.println("Datei nicht gefunden oder konnte nicht gelesen werden!");
+                System.out.println("Datei nicht gefunden oder konnte nicht gelesen werden!" + e.getMessage());
+                e.printStackTrace();
                 return null;
             } catch (JAXBException e) {
                 System.out.println("Fehler beim Unmarshalling der Materialien!");
                 return null;
             }
         } else {
-            System.out.println("Datei nicht gefunden oder konnte nicht gelesen werden!");
+            System.out.println("Datei nicht am gegebenen Ort gefunden!");
             return new ArrayList<>();
         }
     }

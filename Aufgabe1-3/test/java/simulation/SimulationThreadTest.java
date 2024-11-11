@@ -5,11 +5,18 @@ import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import src.main.java.material.model.Material;
+import src.main.java.material.model.MaterialClass;
 import src.main.java.scenarios.Scenario;
+import src.main.java.simulation.ScenarioResults;
 import src.main.java.simulation.SimulationThread;
 import src.main.java.statistics.Statistics;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -38,6 +45,14 @@ public class SimulationThreadTest {
     @Test
     public void testRunSimulationBasic() {
         // Arrange
+        Map<Material, Double> materials = new HashMap<>();
+        Material material = new Material();
+        material.setDemolitionEmissions(300);
+        material.setProductionEmissions(500);
+        material.setPrice(100);
+        material.setMaterialClass(MaterialClass.BETON);
+        materials.put(material, 2.0);
+        when(scenario.getMaterials()).thenReturn(materials);
         when(scenario.getName()).thenReturn("Test Scenario");
         when(scenario.getInitialResidentSatisfaction()).thenReturn(80);
         when(scenario.getAverageSatisfactionDeclinePerYear()).thenReturn(5);
@@ -45,6 +60,7 @@ public class SimulationThreadTest {
         when(scenario.getLifetime()).thenReturn(40); // Lifetime of 40 years
         when(scenario.getNumberOfResidents()).thenReturn(100);
         when(scenario.getRenovationCosts()).thenReturn(5000);
+        when(scenario.getRenovationCycle()).thenReturn(10);
         when(scenario.getRenovationEmissions()).thenReturn(300);
         when(scenario.getRenovationWaste()).thenReturn(200);
         when(scenario.getOperatingCosts()).thenReturn(200);
@@ -54,19 +70,21 @@ public class SimulationThreadTest {
         when(scenario.getConstructionEmissions()).thenReturn(500);
         when(scenario.getDemolitionEmissions()).thenReturn(300);
         when(scenario.getDemolitionWaste()).thenReturn(400);
+        when(scenario.getArchitecturalQuality()).thenReturn(10);
 
         // Mocking Statistics behavior
         when(statistics.returnCatastropheTimestamp()).thenReturn(30); // Catastrophe at year 30
         when(statistics.returnRenovationTimeStamps(any(Scenario.class))).thenReturn(new int[]{10, 20});
 
+        simulationThread = new SimulationThread(scenario, null);
         // Act
-        simulationThread.runScenario(scenario, null);
+        simulationThread.run();
+        ScenarioResults  results = simulationThread.getResult();
 
         // Assert
-        verify(statistics).returnCatastropheTimestamp(); // Ensure catastrophe timestamp was retrieved
-        verify(statistics).returnRenovationTimeStamps(scenario); // Ensure renovation timestamps were retrieved
-
-        // You can add further verification for outputs printed by checking System.out prints
+        verify(scenario).getMaterials(); // Ensure materials were retrieved
+        assertEquals(results.getClass(), ScenarioResults.class); // Ensure results were retrieved
+        assertNotEquals(results.getCostPerResidentPerYear(),0);
     }
 
     /**
