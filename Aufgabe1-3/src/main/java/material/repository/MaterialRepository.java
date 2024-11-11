@@ -27,7 +27,7 @@ import java.util.List;
  * SOLUTION: Consider adding fallback mechanisms or configurable paths for better flexibility.
  */
 public class MaterialRepository {
-    private static final String FILE_PATH = "/resources/materialData.xml";
+    private static final String FILE_PATH = "resources/materialData.xml";
     Path materialPath = Paths.get(FILE_PATH);
     List<Material> materials = new ArrayList<>();
 
