@@ -32,7 +32,6 @@ public class SimulationThread extends Thread{
      * @return the scenario results including computed metrics and sustainability score.
      */
     public ScenarioResults runScenario(Scenario scenario, UnforeseenEvent unforeseenEvent) {
-        System.out.println("\n----------------------------");
 
         Map<Material, Double> materialMap = scenario.getMaterials();
         Map<Material, Double> reusableMaterial = ReusableMaterial.simulateReusableMaterials(materialMap);
@@ -75,6 +74,7 @@ public class SimulationThread extends Thread{
 
         // Calculate the number of decades (round up)
         int decades = (lifetime + 9) / 10;
+        if(decades == 0) decades = 1;
 
         // Get random time of unforeseen event
         int decadeOfUnforeseenEvent = unforeseenEvent != null ? unforeseenEvent.getTimeOfUnforeseenEvent(decades) : 0;
@@ -92,13 +92,16 @@ public class SimulationThread extends Thread{
 
         int architecturalQuality = scenario.getArchitecturalQuality();
         int sustainabilityScore = sustainabilityScore(costPerResidentPerYear, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction, architecturalQuality);
-
+        StringBuilder outputString = new StringBuilder();
+        outputString.append("\n----------------------------");
         if (catastropheTimeStamp == lifetime && fatalCatastrophe) {
-            System.out.println("Fatal catastrophe after " + catastropheTimeStamp + " years");
+            outputString.append("\nFatal catastrophe after ").append(catastropheTimeStamp).append(" years");
         } else if (catastropheTimeStamp < lifetime && !fatalCatastrophe) {
-            System.out.println("Non-fatal catastrophe after " + catastropheTimeStamp + " years");
+            outputString.append("\nNon-fatal catastrophe after ").append(catastropheTimeStamp).append(" years");
         }
-        System.out.println("Sustainability score: " + sustainabilityScore);
+        outputString.append("\nSustainability score: ").append(sustainabilityScore);
+
+        System.out.println(outputString.toString());
 
         results = new ScenarioResults(costPerResidentPerYear, costPerResidentPerYearPerDecade, emissionsPerResidentPerYear, wastePerResidentPerYear, decadeSatisfaction, catastropheTimeStamp, lifetime, sustainabilityScore, renovationTimeStamps, fatalCatastrophe, architecturalQuality, reusedEmmission, reusedCosts);
 
