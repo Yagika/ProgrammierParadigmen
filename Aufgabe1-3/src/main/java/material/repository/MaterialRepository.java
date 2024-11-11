@@ -1,7 +1,6 @@
 package src.main.java.material.repository;
 
 import src.main.java.material.model.Material;
-import src.main.java.material.exception.MaterialLoadException;
 import src.main.java.material.model.MaterialClass;
 import src.main.java.material.model.MaterialListWrapper;
 
@@ -38,10 +37,10 @@ public class MaterialRepository {
      * PRECONDITION: The file at the path specified in FILE_PATH must exist and be accessible.
      * POSTCONDITION: The method returns a list of materials loaded from the XML file. If loading fails, throws a MaterialLoadException.
      *
-     * @return List of materials
-     * @throws MaterialLoadException if the materials cannot be loaded
+     * @return List of materials or null if loading fails
+     *
      */
-    public List<Material> loadMaterialList() throws MaterialLoadException {
+    public List<Material> loadMaterialList() {
         if (Files.exists(materialPath)) {
             try (InputStream xmlStream = new FileInputStream(materialPath.toFile())) {
                 // NOTE: Reads file contents and calls a helper function to unmarshal materials.
@@ -49,10 +48,10 @@ public class MaterialRepository {
                 return materials;
             } catch (IOException e) {
                 System.out.println("Datei nicht gefunden oder konnte nicht gelesen werden!");
-                throw new MaterialLoadException(e.getMessage());
+                return null;
             } catch (JAXBException e) {
                 System.out.println("Fehler beim Unmarshalling der Materialien!");
-                throw new MaterialLoadException(e.getMessage());
+                return null;
             }
         } else {
             System.out.println("Datei nicht gefunden oder konnte nicht gelesen werden!");
@@ -71,10 +70,9 @@ public class MaterialRepository {
      */
     public Material getMaterialByClass(MaterialClass materialClass) {
         if (materials.isEmpty()) {
-            try {
-                materials = loadMaterialList();
-            } catch (MaterialLoadException e) {
-                System.out.println("Materialien konnten nicht geladen werden: " + e.getMessage());
+            materials = loadMaterialList();
+            if(materials.isEmpty()) {
+                return null;
             }
         }
         for (int i = 0; i < materials.size(); i++) {
