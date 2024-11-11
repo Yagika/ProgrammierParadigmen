@@ -58,6 +58,27 @@ import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
  *      UnforeseenEvents:
  *          UnforeseenEventsStoreTest: Larissa
  *          UnforeseenEventsTest: Larissa
+ *
+ *
+ *
+ * ### Aufgabe3 ###
+ * Arbeitsteilung
+ * Je Arbeitspaket ist der Hauptverantwortliche genannt. Die anderen Gruppenmitglieder haben den Hauptverantwortlichen unterstützt.
+ *  Verschiedene Programmierstile umsetzen:
+ *      Prozedural (Reusable Material): Larissa
+ *      Parallel (SimulationThread): Moritz
+ *      Funktional (ScenerioCalculation): Yana
+ *
+ *  Kommentare und Umsetzung von Design-by-Contract:
+ *      ArchitectureQuality: Moritz
+ *      Material: Yana
+ *      Scenarios: Larissa
+ *      Simulation:
+ *          ScenerioResults: Larissa
+ *          Simulation: Moritz
+ *          SimulationThread: Moritz
+ *      Statistics: Larissa
+ *      UnforeseenEvents: Moritz
  */
 
 /**

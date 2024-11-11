@@ -16,6 +16,7 @@ import java.util.Map;
  * Simulation is the main class that performs all calculations for a building scenario.
  * This class simulates the lifecycle of a building scenario by calculating and evaluating costs,
  * emissions, waste, and resident satisfaction.
+ * OBJECT-ORIENTED, because it encapsulates the simulation logic in a class and provides a method to run the simulation
  */
 public class Simulation {
     private Statistics statistics;
@@ -34,6 +35,8 @@ public class Simulation {
      *
      * @param scenario       the building scenario to simulate.
      * @param simulationRuns the number of simulation iterations to run.
+     *
+     * STYLE: PARALLEL PROGRAMMING, because it uses parallel streams to run multiple simulation threads concurrently.
      */
     public void runSimulation(Scenario scenario, int simulationRuns) {
         scenario.initiate();
@@ -49,10 +52,10 @@ public class Simulation {
             threads.add(new SimulationThread(scenario, unforeseenEvent));
         }
 
-        // Parallelisierte Ausführung
+        // STYLE: Parallel
         threads.parallelStream().forEach(Thread::start);
 
-        // Warten, bis alle Threads fertig sind
+        // wait for all threads to finish
         threads.forEach(thread -> {
             try {
                 thread.join();
@@ -61,7 +64,7 @@ public class Simulation {
             }
         });
 
-        // Ergebnisse sammeln
+        // collect results from all threads
         ScenarioResults[] results = threads.stream()
                 .map(SimulationThread::getResult)
                 .toArray(ScenarioResults[]::new);
