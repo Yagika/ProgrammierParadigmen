@@ -3,12 +3,23 @@ package src.main.java.statistics;
 import src.main.java.scenarios.Scenario;
 
 import java.util.*;
-
 /**
+ * MAIN CLASS Author: Moritz & Larissa.
+ * <p>
+ * JAVA DOC Author: Larissa.
+ * <p>
  * The Statistics class provides various statistical methods for generating random values,
  * such as catastrophe timestamps and renovation schedules. It also calculates random values
  * based on normal distribution for different simulation scenarios.
+ * <p>
+ * STYLE: OBJECT-ORIENTED, because it uses encapsulation (it hides internal details like how random numbers are generated),
+ *              abstraction (it provides simple methods to interact with complex logic), and modularity (it groups related functionality together)
+ * <p>
+ * GOOD: The Statistics class focuses only on generating statistical values and performing calculations related to randomnes.
+ * BAD: The Statistics class is tightly coupled to the Random class, which means it directly depends on it for its behavior.
+ * BAD: The class doesn't handle potential errors that might arise from invalid input (e.g., negative standard deviations).
  */
+
 public class Statistics {
 
     /**
@@ -18,6 +29,9 @@ public class Statistics {
 
     /**
      * Calculates a random number based on a mean and standard deviation.
+     *
+     * PRECONDITION: stdDev >= 0.
+     * POSTCONDITION: Returns a random integer within approximately one standard deviation of the mean.
      *
      * @param mean   the average value
      * @param stdDev the deviation from the average
@@ -31,6 +45,8 @@ public class Statistics {
     /**
      * Returns a random timestamp for a catastrophe event (within 300 years).
      *
+     * POSTCONDITION: Returns an integer between 0 and 300.
+     *
      * @return a random value between 0 and 300
      */
     public int returnCatastropheTimestamp() {
@@ -41,6 +57,8 @@ public class Statistics {
     /**
      * Returns whether a catastrophe is fatal.
      *
+     * POSTCONDITION: Returns true if the catastrophe is fatal, otherwise false.
+     *
      * @return true if the catastrophe is fatal, false otherwise
      */
     public boolean isFatalCatastrophe() {
@@ -49,6 +67,9 @@ public class Statistics {
 
     /**
      * Calculates renovation timestamps over the lifetime of a building.
+     *
+     * PRECONDITION: cycle > 0, standardDev >= 0, lifetime > 0.
+     * POSTCONDITION: Returns an array of renovation timestamps within the building's lifetime.
      *
      * @param cycle       renovation cycle
      * @param standardDev deviation from the cycle
@@ -76,6 +97,9 @@ public class Statistics {
     /**
      * Returns renovation timestamps based on the scenario.
      *
+     * PRECONDITION: scenario is initialized and has cycle > 0, standardDev >= 0, lifetime > 0.
+     * POSTCONDITION: Returns an array of renovation timestamps based on the scenario.
+     *
      * @param scenario the scenario
      * @return renovation timestamps
      */
@@ -89,6 +113,9 @@ public class Statistics {
 
     /**
      * Returns a random integer between 0 (inclusive) and the specified maximum value (inclusive).
+     *
+     * PRECONDITION: max >= 0.
+     * POSTCONDITION: Returns an integer between 0 and max.
      *
      * @param max the upper bound (inclusive) for the random number generation.
      * @return a randomly generated integer between 0 and max (inclusive).
