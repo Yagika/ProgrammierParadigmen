@@ -1,4 +1,4 @@
 package types;
 
-public class Lift {
+public class Lift extends Interior{
 }
