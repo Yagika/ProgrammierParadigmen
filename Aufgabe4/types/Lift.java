@@ -1,5 +1,9 @@
 package types;
 
+/**
+ * Invariant:
+ * - Connected rooms are vertically.
+ */
 public class Lift extends Circulation implements Space {
     private String name;
     private int floors;

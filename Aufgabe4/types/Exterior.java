@@ -1,4 +1,10 @@
 package types;
+
+/**
+ *
+ * Invariant:
+ * - An exterior must not be fully "umgeben von einer gebauedehuelle".
+ */
 public class Exterior implements Space {
     private String name;
     private double area;

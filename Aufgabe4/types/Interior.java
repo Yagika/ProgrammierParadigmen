@@ -1,6 +1,10 @@
 package types;
 
-
+/**
+ * Invariant:
+ * - A room "rundum durch eine Huelle abgeschlossen".
+ * - Hat connectedRooms??
+ */
 public class Interior implements Space {
     private String name;
     private double area;
