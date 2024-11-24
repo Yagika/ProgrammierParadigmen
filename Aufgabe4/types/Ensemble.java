@@ -8,8 +8,13 @@ import java.util.Set;
 // 2. verstreut liegende, einander benachbarte Gebäude mit gemeinsamen Merkmalen ->??
 // 3. bilden ein Ensemble, wenn sie als Einheit erkennbar sind. -> ??
 public class Ensemble implements Entity{
-    List<Building> buildingsAndComplexes;
+    public Set<Building> buildings;
+    public Set<Complex> complexes;
 
+    //TODO: vlt Untertyp bei building oder complex? Tbd later.
+
+    //OLD STUFF BELOW TODO delete all
+    //List<Building> buildingsAndComplexes;
 
 //    entities() gibt die Menge der Gebäude(komplexe)
 //    zurück, die zum Ensemble gehören. Ein Gebäude(komplex) kann zu
@@ -20,6 +25,7 @@ public class Ensemble implements Entity{
     public Set<Complex> entities() {
         return null;
     }
+
     //gibt den Bereich zurück, der durch das Ensemble umschlossen wird, oder null bei Nichtexistenz.
     public Set<Space> space() {
         return null;
@@ -36,7 +42,7 @@ public class Ensemble implements Entity{
     }
 
     @Override
-    public void removeEntity() {
+    public void removeEntity(Entity entity) {
 
     }
 

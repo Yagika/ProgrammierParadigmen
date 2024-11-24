@@ -4,17 +4,34 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Represents a building as a structure designed for human occupancy.
+ * Represents a building as a structure designed for human occupancy, is a Huelle. TODO
  *
  * Invariants:
- * - A building consists of a set of spaces (interior and exterior).
- * - The set of spaces can only change explicitly (adding or removing spaces).
+ * - A building must contain at least one space.
  *
- * Methods:
- * - spaces(): Returns all spaces (interior and exterior) associated with this building.
+ * Client-controlled history-constraint:
+ * - A space can only be removed if at least to spaces have been added before.
+ * TODO: Building subtype of entity: what to do with addEntity?!!
  */
-public interface Building extends Entity{
+public interface Building /*extends Entity*/{
     //Set<Space> spaces;
+
+    /**
+     * @param space: the space to be added to this building.
+     *
+     * Postcondition:
+     * - after adding the space, the space will be in the building
+     */
+    public void addSpace(Space space);
+
+    /**
+     * @param space: the space to be removed from this building.
+     * Precondition:
+     * - space must be in the building already
+     * Postcondition:
+     * - after calling removeSpace, the space will be removed from this building
+     */
+    public void removeSpace(Space space);
 
     /**
      * @return A set of all spaces (interior and exterior) included in this building.
