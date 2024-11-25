@@ -2,13 +2,22 @@ package types;
 
 import java.util.Set;
 
-public class PublicRoad {
+public class PublicRoad /*TODO implements Space (by definition in Space)*/{
 
     private Set<Exterior> exteriorSpaces;
 
     public PublicRoad(Set<Exterior> exteriorSpaces) {
         this.exteriorSpaces = exteriorSpaces;
     }
+
+    /**
+     * Postcondition:
+     * - returns null.
+     */
+    /*@Override
+    public Escape escape() {
+
+    }*/
 
     /**
      * @return A set of exterior spaces connected by the public road.
