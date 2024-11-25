@@ -1,32 +1,46 @@
+import tests.SubtypesOfEntitiesTest;
+
 /**
  *
  * Subtype Description:
- * Complex is not a subtype of Entity, because the addEntity method in Complex requires an Object of type Building, which is a strengthened precondition to entity.
  *
- * A room cannot be a subtype of building because the building and the room are strictly separated in the given instruction.
+ * - Space
+ *      - Room subtype of space
+ *          -Interior subtype of room
+ *              -ServantSpace subtype of interior
+ *              -ServedSpace subtype of interior
+ *              -Lift subtype of interior
+ *          -Exterior subtype of room
+ *      - PublicRoad subtype of space
+ *      - Circulation subtype of space
+ *         - PureCirculation subtype of Circulation
+ * - Entity
+ *    - Building
+ *    - Complex
+ *    - Ensemble
+ * - Escape
  *
- *
- *
- * -Space
- *      -Room
- *          -Interior
- *              -ServantSpace
- *              -ServedSpace
- *              -Lift
- *          -Exterior
- *      -PublicRoad
- *
+ * TODO: circulation, escape
+ * - Building, Ensemble and Complex are subtypes of entities as requested in the instructions.
  *
  * NO Subtypes:
+ * - All subtypes of entities (Building, Ensemble, Complex) cannot be subtypes of Space, because spaces are not entities, and vice versa, as given in the instructions.
+ * - Ensemble cannot be a subtype of Complex, because the TODO
+ * - Escape cannot be a subtype of circulation, because TODO
+ *
+ * - Complex cannot be a subtype of Building, because the spaces() methods do not comply:
+ *     the signatures match a subtype-relationship, but in a complex, only the exterior spaces in the complex (but not
+ *     in a building) are returned, while in building, alle spaces included in the building are returned.
+ * - Building cannot be a subtype of Complex, because the spaces() method in complex returns a set of exterior, while in building,
+ *     the spaces() method return a set of space objects. Thus, the return type in the subtype would be a supertype of the return type in the supertype => no covariance.
+ *
+ *
+ *
  *
  *
  */
 public class Test {
     public static void main(String[] args) {
-        System.out.println("hello world");
-        // Building building = new Building();
-        // Complex complex = new Complex();
-        // PublicRoad publicRoad = new PublicRoad("Main Street", 100, "asphalt");
-        // Space space = new Space();
+        SubtypesOfEntitiesTest.main(args);
     }
 }
