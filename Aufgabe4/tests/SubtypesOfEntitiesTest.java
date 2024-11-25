@@ -10,5 +10,6 @@ public class SubtypesOfEntitiesTest {
         Entity complex = new Complex(null);
         Entity entity = new Complex(null);
         //All the given classes can be subtypes of entity
+        System.out.println("Subtypes of Entity are working");
     }
 }

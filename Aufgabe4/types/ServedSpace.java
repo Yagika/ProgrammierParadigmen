@@ -6,7 +6,7 @@ import java.util.Set;
  * Invariante:
  *  -  Must comply with the minimum standards specified in building regulations
  */
-public class ServedSpace implements Room{
+public class ServedSpace implements Interior{
 
 
     private Escape escape;
