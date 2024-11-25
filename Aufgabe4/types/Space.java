@@ -40,5 +40,5 @@ public interface Space {
      * - The method can modify other ways out of a building.
      *
      */
-    Set<Space> remove();
+    Set<Space> remove(Space space);
 }

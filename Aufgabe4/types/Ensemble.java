@@ -1,5 +1,6 @@
 package types;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -8,10 +9,14 @@ import java.util.Set;
 // 2. verstreut liegende, einander benachbarte Gebäude mit gemeinsamen Merkmalen ->??
 // 3. bilden ein Ensemble, wenn sie als Einheit erkennbar sind. -> ??
 public class Ensemble implements Entity{
-    public Set<Building> buildings;
-    public Set<Complex> complexes;
+    private Set<Building> buildings;
+    private Set<Complex> complexes;
+    private Set<Space> spaces;
 
-    //TODO: vlt Untertyp bei building oder complex? Tbd later.
+    public Ensemble(Set<Building> buildings) {
+        this.buildings = buildings;
+    }
+
 
     //OLD STUFF BELOW TODO delete all
     //List<Building> buildingsAndComplexes;
@@ -22,28 +27,31 @@ public class Ensemble implements Entity{
 //
 //    space() gibt den Bereich zurück, der
 //    durch das Ensemble umschlossen wird, oder null bei Nichtexistenz.
-    public Set<Complex> entities() {
-        return null;
-    }
+
 
     //gibt den Bereich zurück, der durch das Ensemble umschlossen wird, oder null bei Nichtexistenz.
     public Set<Space> space() {
-        return null;
+        return spaces;
     }
 
-    //TODO: brauche ich diese Methode? Stammt (glaube ich) von Larissa.
-    public Set<Space> spaces(){
-        return null; //ToDo: All Spaces of buildings And Complexes
+
+    public Set<Building> buildings() {
+        return buildings;
     }
 
-    @Override
-    public void addEntity(Entity entity) {
 
+    public void addEntity(Building building) {
+        buildings.add(building);
+    }
+    public void addEntity(Complex complex) {
+        complexes.add(complex);
     }
 
-    @Override
-    public void removeEntity(Entity entity) {
-
+    public void removeEnity(Building building) {
+        buildings.remove(building);
+    }
+    public void removeEnity(Complex complex) {
+        complexes.remove(complex);
     }
 
 }

@@ -23,12 +23,10 @@ import java.util.Set;
  * - buildings(): Returns all buildings in the complex.
  * - spaces(): Returns all exterior spaces not embedded in buildings.
  */
-public class Complex{
-    Set<Building> buildings;
-    Set<Exterior> exteriors;
-    //TODO: exteriors vom Typ Exterior statt Space?
+public class Complex implements Entity{
 
-
+    private Set<Building> buildings;
+    private Set<Exterior> exteriorSpaces;
     public Complex(Set<Building> buildings) {
         this.buildings = buildings;
     }
@@ -38,9 +36,10 @@ public class Complex{
      * Postcondition:
      * - Returns all buildings that have been added to the complex, that haven't been removed.
      */
-    public Set<Building> buildings(){
+    Set<Building> buildings() {
         return buildings;
     }
+
 
     /**
      * Postcondition:
@@ -51,9 +50,9 @@ public class Complex{
      *
      * @param building: the building, complex or ensemble to be added to this entity.
      */
-    public void addEntity(Building building) {
-        buildings.add(building);
-    }
+     void addEntity(Building building){
+         buildings.add(building);
+     }
 
     /**
      * Precondition:
@@ -66,27 +65,8 @@ public class Complex{
      * - Removes the building from the complex if the complex contains more than two buildings after removing.
      * @param building the building to be removed from the complex
      */
-    public void removeBuilding(Building building) {
+     void removeBuilding(Building building){
         if(buildings.size() > 2) buildings.remove(building);
     }
 
-    /**
-     * @return A set of all exterior spaces in this complex.
-     * Postcondition:
-     * - Returns all exterior spaces of the complex (that are not in a complex)
-     * - Spaces can be null if there are no exterior spaces encapsulated by the complex
-     */
-    public Set<Exterior> spaces(){
-        return exteriors;
-    }
-    //TODO: setter for exterior spaces??
-
-    /**
-     * Invariant:
-     * - the exterior space must be encapsulated by the complex.
-     * @param exterior: the exterior space that is encapsulated by the complex
-     */
-    public void addExteriorSpace(Exterior exterior) {
-        exteriors.add(exterior);
-    }
 }

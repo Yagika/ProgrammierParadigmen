@@ -1,25 +1,26 @@
 package types;
 
+import java.util.List;
 import java.util.Set;
 
 /**
  * Represents an escape path for emergency situations, part of the building's circulation.
  */
-public class Escape implements Circulation {
+public class Escape {
 
-    private Set<Space> circulationPath;
+    private List<Space> circulationPath;
+    private Space space;
 
-    public Escape(Set<Space> circulationPath) {
+    public Escape(List<Space> circulationPath) {
         this.circulationPath = circulationPath;
     }
 
-    @Override
-    public Set<Space> returnCirculationPath() {
+
+    public List<Space> returnCirculationPath() {
         return circulationPath;
     }
 
-    @Override
-    public boolean isCirculation() {
-        return true;
+    public Space space(){
+        return space;
     }
 }

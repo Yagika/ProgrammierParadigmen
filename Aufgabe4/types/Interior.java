@@ -11,44 +11,13 @@ import java.util.Set;
  * - Hat connectedRooms??
  * - An interior must be part of a building.
  */
-public class Interior implements Space {
-    private String name;
-    private double area;
-    private Set<Space> circulationPath;
-
-    public Interior(String name, double area) {
-        this.name = name;
-        this.area = area;
-        this.circulationPath = new HashSet<>();
-    }
+public interface Interior extends Room {
+    @Override
+    public Entity entity();
 
     @Override
-    public String getName() {
-        return name;
-    }
+    public Escape escape();
 
     @Override
-    public double getArea() {
-        return area;
-    }
-
-    @Override
-    public Set<Space> returnCirculationPath() {
-        return circulationPath;
-    }
-
-    @Override
-    public boolean isCirculation() {
-        return !circulationPath.isEmpty();
-    }
-
-    @Override
-    public void addToCirculationPath(Space space) {
-        circulationPath.add(space);
-    }
-
-    @Override
-    public void removeFromCirculationPath(Space space) {
-        circulationPath.remove(space);
-    }
+    public Set<Space> remove(Space spaces);
 }

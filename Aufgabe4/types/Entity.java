@@ -17,24 +17,5 @@ import java.util.Set;
  */
 public interface Entity {
 
-    /**
-     * @param entity: the building, complex or ensemble to be added to this entity.
-     * @return A set of all spaces associated with this entity.
-     * Precondition:
-     * - entity added to the entity must not be in the entity already
-     * Postcondition:
-     * - after calling addEntity, the entity will be added to this entity
-     */
-    void addEntity(Entity entity);
 
-    /**
-     * @param entity
-     * Precondition:
-     * - removed entity cannot be a city
-     * Postcondition:
-     * - removes this entity and all spaces/entities associated/included
-     * - all spaces associated with the entity are removed
-     */
-    //TODO entfernt nur die SPACES, aber nicht die enthaltenen Entities? Macht wenig Sinn oder? Vgl. Angabe
-    void removeEntity(Entity entity);
 }

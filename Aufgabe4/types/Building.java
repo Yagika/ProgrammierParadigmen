@@ -13,8 +13,14 @@ import java.util.Set;
  * - A space can only be removed if at least to spaces have been added before.
  * TODO: Building subtype of entity: what to do with addEntity?!!
  */
-public interface Building /*extends Entity*/{
-    //Set<Space> spaces;
+public class Building implements Entity{
+
+
+    Set<Space> spaces;
+
+    public Building(Set<Space> spaces) {
+        this.spaces = spaces;
+    }
 
     /**
      * @param space: the space to be added to this building.
@@ -22,7 +28,9 @@ public interface Building /*extends Entity*/{
      * Postcondition:
      * - after adding the space, the space will be in the building
      */
-    public void addSpace(Space space);
+    public void addSpace(Space space){
+        spaces.add(space);
+    }
 
     /**
      * @param space: the space to be removed from this building.
@@ -31,7 +39,9 @@ public interface Building /*extends Entity*/{
      * Postcondition:
      * - after calling removeSpace, the space will be removed from this building
      */
-    public void removeSpace(Space space);
+    public void removeSpace(Space space){
+        space.remove(space);
+    }
 
     /**
      * @return A set of all spaces (interior and exterior) included in this building.
@@ -39,5 +49,7 @@ public interface Building /*extends Entity*/{
      * - The returned set includes all interior and exterior spaces directly embedded in the building.
      */
     // returns all the interior and exterior spaces encapsulated by the building
-    public Set<Space> spaces();
+    public Set<Space> spaces(){
+        return spaces;
+    };
 }

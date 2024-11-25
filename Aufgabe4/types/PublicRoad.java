@@ -2,27 +2,21 @@ package types;
 
 import java.util.Set;
 
-public class PublicRoad /*TODO implements Space (by definition in Space)*/{
+public class PublicRoad implements Space{
 
-    private Set<Exterior> exteriorSpaces;
+    /*not only exterior weil tür kann ja direkt auf die straße TODO Larissa*/
+    private Set<Space> exteriorSpaces;
 
-    public PublicRoad(Set<Exterior> exteriorSpaces) {
+    public PublicRoad(Set<Space> exteriorSpaces) {
         this.exteriorSpaces = exteriorSpaces;
     }
 
-    /**
-     * Postcondition:
-     * - returns null.
-     */
-    /*@Override
-    public Escape escape() {
 
-    }*/
 
     /**
      * @return A set of exterior spaces connected by the public road.
      */
-    public Set<Exterior> getExteriorSpaces() {
+    public Set<Space> getExteriorSpaces() {
         return exteriorSpaces;
     }
 
@@ -32,5 +26,33 @@ public class PublicRoad /*TODO implements Space (by definition in Space)*/{
      */
     public void addExteriorSpace(Exterior exterior) {
         exteriorSpaces.add(exterior);
+    }
+
+    /**
+     *PostCondition:
+     * - always returns null
+     */
+    @Override
+    public Entity entity() {
+        return null;
+    }
+
+    /**
+     * Postcondition:
+     * - returns null.
+     */
+    @Override
+    public Escape escape() {
+        return null;
+    }
+
+    /**
+     * Postcondition:
+     * - removes Space connected to Space
+     */
+    @Override
+    public Set<Space> remove(Space space) {
+        exteriorSpaces.remove(space);
+        return exteriorSpaces;
     }
 }

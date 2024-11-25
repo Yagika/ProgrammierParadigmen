@@ -10,58 +10,54 @@ import java.util.Set;
  * - Connected rooms are vertically.
  * - A lift must be part of a circulation system.
  * - A lift must connect at least two floors (spaces).
+ * - openings are not windows
  */
-public class Lift implements Space, Circulation {
-    private String name;
-    private double area;
-    private Set<Space> circulationPath;
-    private Set<Space> connectedFloors;
+public class Lift implements Room {//TODO Circulation
 
-    public Lift(String name, double area, Set<Space> connectedFloors) {
-        if (connectedFloors == null || connectedFloors.size() < 2) {
-            throw new IllegalArgumentException("A lift must connect at least two floors.");
-        }
-        this.name = name;
-        this.area = area;
-        this.connectedFloors = connectedFloors;
-        this.circulationPath = new HashSet<>();
+    private Set<Space> connectedSpaces;
+    private Entity entity;
+    private Escape escape;
+
+    public Lift(Set<Space> connectedSpaces, Entity entity, Escape escape) {
+        this.connectedSpaces = connectedSpaces;
+        this.entity = entity;
+        this.escape = escape;
+    }
+
+    /**
+     * PostCondition:
+     * - returns number of connected Spaces through the lift
+     */
+    @Override
+    public int openings() {
+        return connectedSpaces.size();
+    }
+
+    /**
+     * Invariant:
+     * - spaces which are connected through the lift
+     */
+    @Override
+    public Set<Space> connectedSpaces() {
+        return connectedSpaces;
     }
 
     @Override
-    public String getName() {
-        return name;
+    public Entity entity() {
+        return entity;
+    }
+
+    /**
+     * PostCondition:
+     */
+    @Override
+    public Escape escape() {
+        return escape;
     }
 
     @Override
-    public double getArea() {
-        return area;
-    }
-
-    @Override
-    public Set<Space> returnCirculationPath() {
-        return circulationPath;
-    }
-
-    @Override
-    public boolean isCirculation() {
-        return !circulationPath.isEmpty();
-    }
-
-    @Override
-    public void addToCirculationPath(Space space) {
-        circulationPath.add(space);
-    }
-
-    @Override
-    public void removeFromCirculationPath(Space space) {
-        circulationPath.remove(space);
-    }
-
-    public Set<Space> getConnectedFloors() {
-        return connectedFloors;
-    }
-
-    public void addConnectedFloor(Space floor) {
-        connectedFloors.add(floor);
+    public Set<Space> remove(Space space) {
+        connectedSpaces.remove(space);
+        return connectedSpaces();
     }
 }
