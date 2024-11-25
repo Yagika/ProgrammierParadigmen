@@ -22,13 +22,11 @@ import tests.SubtypesOfSpaceTest;
  *    - Ensemble
  * - Escape
  *
- * TODO: circulation, escape
  * - Building, Ensemble and Complex are subtypes of entities as requested in the instructions.
  *
  * NO Subtypes:
  * - All subtypes of entities (Building, Ensemble, Complex) cannot be subtypes of Space, because spaces are not entities, and vice versa, as given in the instructions.
- * - Ensemble cannot be a subtype of Complex, because the TODO
- * - Escape cannot be a subtype of circulation, because TODO
+ * - Ensemble cannot be a subtype of Complex, because it can't always be used when complex is expected.
  *
  * - Complex cannot be a subtype of Building, because the spaces() methods do not comply:
  *     the signatures match a subtype-relationship, but in a complex, only the exterior spaces in the complex (but not
