@@ -4,10 +4,9 @@ import java.util.Set;
 
 /**
  * Invariant:
- * - A room must be some kind of space that is "rundum abgeschlossen". TODO
+ * - A room must be some kind of space that is surrounded by a 'huelle'.
  * - A room must have at least one opening.
- * - The "Huelle" of the room is not part of the room. TODO
- * TODO: Room probably a subtype of space?!
+ * - The 'huelle' of the room is not part of the room.
  */
 public interface Room extends Space{
     public int openings();

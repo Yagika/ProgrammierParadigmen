@@ -4,7 +4,8 @@ import java.util.Set;
 
 /**
  * Invariants:
- *  - has to have at least one opening;
+ *  - Has to have at least one opening.
+ *  - A ServantSpace must comply with standards from building regulations.
  */
 public class ServantSpace implements Interior{
     private Escape escape;
@@ -12,11 +13,6 @@ public class ServantSpace implements Interior{
     private Set<Space> connectedSpaces;
     private int openings;
 
-    /**
-     * @param openings
-     * @param connectedSpaces
-     *
-     */
     public ServantSpace(Escape escape, Entity connectedBuilding, Set<Space> connectedSpaces, int openings) {
         this.escape = escape;
         this.connectedBuilding = connectedBuilding;
@@ -25,21 +21,28 @@ public class ServantSpace implements Interior{
     }
 
 
-
     /**
-     *
-     * @return openings
+     * Postcondition:
+     * - Returns the number of openings in the room.
      */
     @Override
     public int openings() {
         return openings;
     }
 
+    /**
+     * Postcondition:
+     * - Returns the connected spaces of the room.
+     */
     @Override
     public Set<Space> connectedSpaces() {
         return connectedSpaces;
     }
 
+    /**
+     * Postcondition:
+     * - Returns the entity that the space is embedded into.
+     */
     @Override
     public Entity entity() {
         return connectedBuilding;
