@@ -1,29 +1,30 @@
 package types;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
- * Invariant:
+ * Represents a lift (elevator), which is a type of interior space and part of building circulation.
+ * <p>
+ * Invariants:
  * - Connected rooms are vertically.
+ * - A lift must be part of a circulation system.
+ * - A lift must connect at least two floors (spaces).
  */
-public class Lift extends Circulation implements Space {
+public class Lift implements Space, Circulation {
     private String name;
-    private int floors;
-    private boolean isOccupied;
-    private boolean locked;
-    private boolean maintenanceMode;
-    private double weightCapacity;
-    private double height;
+    private double area;
+    private Set<Space> circulationPath;
+    private Set<Space> connectedFloors;
 
-    private double maintenanceCost;
-
-    public Lift(String name, int floors, double weightCapacity) {
+    public Lift(String name, double area, Set<Space> connectedFloors) {
+        if (connectedFloors == null || connectedFloors.size() < 2) {
+            throw new IllegalArgumentException("A lift must connect at least two floors.");
+        }
         this.name = name;
-        this.floors = floors;
-        this.isOccupied = false;
-        this.locked = false;
-        this.maintenanceMode = false;
-        this.maintenanceCost = 100;
-        this.weightCapacity = weightCapacity;
-        this.height = height;
+        this.area = area;
+        this.connectedFloors = connectedFloors;
+        this.circulationPath = new HashSet<>();
     }
 
     @Override
@@ -33,87 +34,34 @@ public class Lift extends Circulation implements Space {
 
     @Override
     public double getArea() {
-        return 10;
+        return area;
     }
 
     @Override
-    public void enter() {
-        if (!isOccupied && !locked) {
-            System.out.println("Entering the lift: " + name);
-            isOccupied = true;
-        } else if (locked) {
-            System.out.println("The lift " + name + " is locked!");
-        } else {
-            System.out.println("The lift " + name + " is already occupied!");
-        }
+    public Set<Space> returnCirculationPath() {
+        return circulationPath;
     }
 
     @Override
-    public void exit() {
-        if (isOccupied) {
-            System.out.println("Exiting the lift: " + name);
-            isOccupied = false;
-        } else {
-            System.out.println("The lift " + name + " is not currently occupied!");
-        }
+    public boolean isCirculation() {
+        return !circulationPath.isEmpty();
     }
 
     @Override
-    public Space escape() {
-        System.out.println("Lift cannot be used for escape. Evacuation must be done through other routes.");
-        return null;
+    public void addToCirculationPath(Space space) {
+        circulationPath.add(space);
     }
 
     @Override
-    public Entity entity() {
-        return null;
+    public void removeFromCirculationPath(Space space) {
+        circulationPath.remove(space);
     }
 
-    @Override
-    public double calculateCost() {
-        return (floors * 30) + (weightCapacity * 0.1) + maintenanceCost;
+    public Set<Space> getConnectedFloors() {
+        return connectedFloors;
     }
 
-    @Override
-    public boolean isOccupied() {
-        return isOccupied;
-    }
-
-    public void lock() {
-        locked = true;
-        System.out.println("The lift " + name + " is now locked.");
-    }
-
-    public void unlock() {
-        locked = false;
-        System.out.println("The lift " + name + " is now unlocked.");
-    }
-
-    public boolean isLocked() {
-        return locked;
-    }
-
-    public void startMaintenance() {
-        maintenanceMode = true;
-        System.out.println("The lift " + name + " is under maintenance.");
-    }
-
-    public void stopMaintenance() {
-        maintenanceMode = false;
-        System.out.println("The lift " + name + " has finished maintenance.");
-    }
-
-    public void clean() {
-        System.out.println("The lift " + name + " is being cleaned.");
-    }
-
-    @Override
-    public String getSpaceInfo() {
-        return "Lift: " + name + ", Floors: " + floors + ", Max Load: " + weightCapacity + " kg, Occupied: " + isOccupied + ", Locked: " + locked + ", Maintenance: " + maintenanceMode;
-    }
-
-    @Override
-    public String getSpaceType() {
-        return "Lift";
+    public void addConnectedFloor(Space floor) {
+        connectedFloors.add(floor);
     }
 }
