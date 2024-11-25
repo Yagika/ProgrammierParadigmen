@@ -6,7 +6,7 @@ import java.util.Set;
  * Invariants:
  *  - has to have at least one opening;
  */
-public class ServantSpace implements Room{
+public class ServantSpace implements Interior{
     private Escape escape;
     private Entity connectedBuilding;
     private Set<Space> connectedSpaces;

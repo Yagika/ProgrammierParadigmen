@@ -12,7 +12,7 @@ import java.util.Set;
  * - A lift must connect at least two floors (spaces).
  * - openings are not windows
  */
-public class Lift implements Room {//TODO Circulation
+public class Lift implements Interior {//TODO Circulation
 
     private Set<Space> connectedSpaces;
     private Entity entity;

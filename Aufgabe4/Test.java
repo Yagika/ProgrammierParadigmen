@@ -1,4 +1,6 @@
+import tests.OtherSubtypesTest;
 import tests.SubtypesOfEntitiesTest;
+import tests.SubtypesOfSpaceTest;
 
 /**
  *
@@ -42,5 +44,7 @@ import tests.SubtypesOfEntitiesTest;
 public class Test {
     public static void main(String[] args) {
         SubtypesOfEntitiesTest.main(args);
+        SubtypesOfSpaceTest.main(args);
+        OtherSubtypesTest.main(args);
     }
 }
