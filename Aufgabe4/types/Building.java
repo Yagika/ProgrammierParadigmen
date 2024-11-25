@@ -4,14 +4,13 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Represents a building as a structure designed for human occupancy, is a Huelle. TODO
+ * Represents a building as a structure designed for human occupancy, is a 'Huelle'.
  *
  * Invariants:
  * - A building must contain at least one space.
  *
  * Client-controlled history-constraint:
  * - A space can only be removed if at least to spaces have been added before.
- * TODO: Building subtype of entity: what to do with addEntity?!!
  */
 public class Building implements Entity{
 
@@ -35,7 +34,7 @@ public class Building implements Entity{
     /**
      * @param space: the space to be removed from this building.
      * Precondition:
-     * - space must be in the building already
+     * - space must be in the building
      * Postcondition:
      * - after calling removeSpace, the space will be removed from this building
      */

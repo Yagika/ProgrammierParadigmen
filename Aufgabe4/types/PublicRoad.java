@@ -14,6 +14,7 @@ public class PublicRoad implements Space{
 
 
     /**
+     * Postcondition:
      * @return A set of exterior spaces connected by the public road.
      */
     public Set<Space> getExteriorSpaces() {

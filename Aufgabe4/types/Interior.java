@@ -7,8 +7,7 @@ import java.util.Set;
  * Represents an interior space inside a building.
  *
  * Invariants:
- * - A room "rundum durch eine Huelle abgeschlossen".
- * - Hat connectedRooms??
+ * - An exterior must not be fully surrounded by a 'huelle'.
  * - An interior must be part of a building.
  */
 public interface Interior extends Room {

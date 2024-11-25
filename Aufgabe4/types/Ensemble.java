@@ -1,57 +1,61 @@
 package types;
 
-import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
-// 1.Gebäude bilden ein Ensemble, wenn die Straße oder der Platz durch die Gebäude als eigener Bereich erkennbar
-// wird; die Gebäude schließen den Bereich (unvollständig) ab, ohne Teil davon zu sein. -> ??
-// 2. verstreut liegende, einander benachbarte Gebäude mit gemeinsamen Merkmalen ->??
-// 3. bilden ein Ensemble, wenn sie als Einheit erkennbar sind. -> ??
 public class Ensemble implements Entity{
-    private Set<Building> buildings;
-    private Set<Complex> complexes;
+    private Set<Entity> buildingsComplexes;
     private Set<Space> spaces;
 
-    public Ensemble(Set<Building> buildings) {
-        this.buildings = buildings;
+    public Ensemble(Set<Entity> buildings) {
+        this.buildingsComplexes = buildings;
     }
 
-
-    //OLD STUFF BELOW TODO delete all
-    //List<Building> buildingsAndComplexes;
-
-//    entities() gibt die Menge der Gebäude(komplexe)
-//    zurück, die zum Ensemble gehören. Ein Gebäude(komplex) kann zu
-//    mehreren Ensembles gehören (etwa Vorder- und Rückansicht zu unterschiedlichen).
-//
-//    space() gibt den Bereich zurück, der
-//    durch das Ensemble umschlossen wird, oder null bei Nichtexistenz.
-
-
-    //gibt den Bereich zurück, der durch das Ensemble umschlossen wird, oder null bei Nichtexistenz.
+    /**
+     * Postcondition:
+     * - Returns the space that the ensemble surrounds, or null if non-existent.
+     */
     public Set<Space> space() {
         return spaces;
     }
 
-
-    public Set<Building> buildings() {
-        return buildings;
+    /**
+     * Postcondition:
+     * - Returns all buildings and complexes in the ensemble.
+     *
+     * Client-controlled history-constraint:
+     * - Before calling entities(), at least one building or complex must be added to the ensemble.
+     */
+    public Set<Entity> entities() {
+        return buildingsComplexes;
     }
 
-
+    /**
+     * AddEntity
+     * Postcondition:
+     * - The given building or complex will be included in the ensemble after calling.
+     *
+     * @param building
+     */
     public void addEntity(Building building) {
-        buildings.add(building);
+        buildingsComplexes.add(building);
     }
     public void addEntity(Complex complex) {
-        complexes.add(complex);
+        buildingsComplexes.add(complex);
     }
 
-    public void removeEnity(Building building) {
-        buildings.remove(building);
+    /**
+     * RemoveEntity
+     * Postcondition:
+     * - The given building or complex won't be removed from the ensemble after calling.
+     * - The removal of an Entity will remove all spaces associated with it.
+     *
+     * @param building
+     */
+    public void removeEntity(Building building) {
+        buildingsComplexes.remove(building);
     }
-    public void removeEnity(Complex complex) {
-        complexes.remove(complex);
+    public void removeEntity(Complex complex) {
+        buildingsComplexes.remove(complex);
     }
 
 }

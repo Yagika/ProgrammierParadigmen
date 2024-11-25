@@ -4,7 +4,7 @@ import java.util.Set;
 /**
  *
  * Invariant:
- * - An exterior must not be fully "umgeben von einer gebauedehuelle".
+ * - An exterior must not be fully surrounded by a 'huelle'.
  */
 public class Exterior implements Room {
     private Escape escape;
