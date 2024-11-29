@@ -1,0 +1,57 @@
+package main;
+
+import java.util.*;
+
+public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X, P, T> {
+    private final Set<X> entries = new HashSet<>();
+    private final Set<P> criterions = new HashSet<>();
+
+    @Override
+    public void add(X x) {
+        // Fügt einen Eintrag hinzu, falls dieser nicht bereits existiert
+        entries.add(x);
+    }
+
+    @Override
+    public void addCriterion(P p) {
+        // Fügt ein Kriterium hinzu, falls dieses nicht bereits existiert
+        criterions.add(p);
+    }
+
+    @Override
+    public Iterator<X> iteratorAll() {
+        // Gibt einen Iterator über alle Einträge zurück
+        return entries.iterator();
+    }
+
+    @Override
+    public Iterator<X> iterator(P p) {
+        // Gibt einen Iterator über Einträge zurück, für die x.approved(p) != null
+        return entries.stream()
+                .filter(x -> x.approved(p) != null)
+                .iterator();
+    }
+
+    @Override
+    public Iterator<X> iteratorNot(P p) {
+        // Gibt einen Iterator über Einträge zurück, für die x.approved(p) == null
+        return entries.stream()
+                .filter(x -> x.approved(p) == null)
+                .iterator();
+    }
+
+    @Override
+    public Iterator<X> iterator() {
+        // Gibt einen Iterator über Einträge zurück, für die x.approved(p) != null
+        // für jedes hinzugefügte Kriterium p
+        return entries.stream()
+                .filter(x -> criterions.stream().allMatch(p -> x.approved(p) != null))
+                .iterator();
+    }
+
+    @Override
+    public Iterator<P> criterions() {
+        // Gibt einen Iterator über alle Kriterien zurück
+        return criterions.iterator();
+    }
+}

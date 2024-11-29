@@ -1,7 +1,6 @@
 import tests.OtherSubtypesTest;
 import tests.SubtypesOfEntitiesTest;
 import tests.SubtypesOfSpaceTest;
-
 /**
  *
  * Subtype Description:
@@ -39,7 +38,7 @@ import tests.SubtypesOfSpaceTest;
  *
  *
  */
-public class Test {
+public class Test2 {
     public static void main(String[] args) {
         SubtypesOfEntitiesTest.main(args);
         SubtypesOfSpaceTest.main(args);
