@@ -12,12 +12,14 @@ public class Exterior<P> extends Space<P> {
 
     // Methode zur Überprüfung, ob der Außenbereich öffentlich zugänglich ist
     public boolean isPublic() {
-        return isPublic; // Gibt den Zugänglichkeitsstatus zurück
+//        return isPublic; // Gibt den Zugänglichkeitsstatus zurück
+        return false;
     }
 
     // Optional: Überschreiben der toString-Methode, um den Zugänglichkeitsstatus hinzuzufügen
     @Override
     public String toString() {
-        return super.toString() + (isPublic ? " (Öffentlich zugänglich)" : " (Nicht öffentlich zugänglich)");
+//        return super.toString() + (isPublic ? " (Öffentlich zugänglich)" : " (Nicht öffentlich zugänglich)");
+        return null;
     }
 }

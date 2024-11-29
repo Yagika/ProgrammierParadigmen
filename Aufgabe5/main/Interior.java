@@ -12,13 +12,15 @@ public class Interior<P> extends Space<P> {
 
     // Methode zur Rückgabe der Fläche in m²
     public double area() {
-        return size; // Gibt die Größe des Innenraums zurück
+//        return size; // Gibt die Größe des Innenraums zurück
+        return 0;
     }
 
     // Optional: Überschreiben der toString-Methode, um die Größe hinzuzufügen
     @Override
     public String toString() {
-        return super.toString() + " (Größe: " + size + " m²)"; // Beschreibung + Größe
+//        return super.toString() + " (Größe: " + size + " m²)"; // Beschreibung + Größe
+        return null; 
     }
 }
 
