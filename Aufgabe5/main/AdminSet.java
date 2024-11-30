@@ -2,7 +2,7 @@ package main;
 
 import java.util.*;
 
-public class AdminSet<X extends Approvable<P, T>, P, T extends Admin<X, T>> implements ApprovableSet<X, P, T> {
+public class AdminSet<X extends Approvable<P, T>, P, T extends Admin<? super X, T>> implements ApprovableSet<X, P, T> {
 
 
     public void extend() {
