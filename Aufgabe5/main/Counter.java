@@ -16,22 +16,20 @@ public class Counter<T> implements  Approvable<Counter<T>, T> {
     // Implementierung der approved-Methode
     @Override
     public Counter approved(Counter p) {
-//        // Erhöht die Zählvariable von this um 1000
-//        this.count += 1000;
-//
-//        // Erhöht die Zählvariable des Genehmigungsobjekts p um 1
-//        p.count += 1;
-//
-//        // Gibt den zuletzt gesetzten Wert (in diesem Fall das Genehmigungsobjekt) zurück
-//        return p;
-        return null;
+        // Erhöht die Zählvariable von this um 1000
+        this.count += 1000;
+
+        // Erhöht die Zählvariable des Genehmigungsobjekts p um 1
+        p.count += 1;
+
+        // Gibt den zuletzt gesetzten Wert (in diesem Fall das Genehmigungsobjekt) zurück
+        return p;
     }
 
     // Überschreiben der toString-Methode
     @Override
     public String toString() {
-//        return Integer.toString(count); // Gibt den Inhalt der Zählvariable zurück
-        return null;
+        return Integer.toString(count); // Gibt den Inhalt der Zählvariable zurück
     }
 
     @Override

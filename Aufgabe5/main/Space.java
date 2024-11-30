@@ -15,25 +15,25 @@ public class Space<P> implements Approvable<P, Path<Space<P>>> {
     // Implementierung der approved-Methode
     @Override
     public Path<Space<P>> approved(P p) {
-        //return approvals.getOrDefault(p, null); // Gibt den gesetzten Wert oder null zurück
-        return null;
+        return approvals.getOrDefault(p, null); // Gibt den gesetzten Wert oder null zurück
+
     }
 
     // Implementierung der approve-Methode
     @Override
     public void approve(P p, Path<Space<P>> path) {
-//        if (p == null) {
-//            throw new IllegalArgumentException("Parameter p darf nicht null sein.");
-//        }
-//        approvals.put(p, path); // Setzt den Wert für p
+        if (p == null) {
+            throw new IllegalArgumentException("Parameter p darf nicht null sein.");
+        }
+        approvals.put(p, path); // Setzt den Wert für p
 
     }
 
     // Überschreiben der toString-Methode
     @Override
     public String toString() {
-//        return description; // Gibt die textuelle Beschreibung zurück
-        return null;
+        return description; // Gibt die textuelle Beschreibung zurück
+
     }
 }
 

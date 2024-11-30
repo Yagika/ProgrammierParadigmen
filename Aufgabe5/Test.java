@@ -1,5 +1,8 @@
 import main.*;
 
+import java.util.Iterator;
+import java.util.List;
+
 public class Test {
     public static void main(String[] args) {
 
@@ -15,5 +18,49 @@ public class Test {
         AdminSet<Space<String>, String, Path<Space<String>>> test9 = new AdminSet<>();
         AdminSet<Interior<String>, String, Path<Space<String>>> test10 =new AdminSet<>();
         AdminSet<Exterior<String>, String, Path<Space<String>>> test11 = new AdminSet<>();
+
+        AdminSet<Space<String>, String, Path<Space<String>>> a = new AdminSet<>();
+        AdminSet<Interior<String>, String, Path<Space<String>>> b = new AdminSet<>();
+        AdminSet<Exterior<String>, String, Path<Space<String>>> c = new AdminSet<>();
+
+
+        b.add(new Interior<>("Büro", 5));
+        b.add(new Interior<>("Schlafzimmer", 20));
+        b.add(new Interior<>("Wohnzimmer", 25));
+        b.add(new Interior<>("Badezimmer", 15));
+        b.add(new Interior<>("Küche", 10));
+
+        c.add(new Exterior<>("Straße", true));
+        c.add(new Exterior<>("Parkplatz", false));
+        c.add(new Exterior<>("Garten", false));
+        c.add(new Exterior<>("Spielplatz", true));
+        c.add(new Exterior<>("Park", true));
+
+
+        Iterator<Interior<String>> bIterator = b.iteratorAll();
+        while (bIterator.hasNext()) {
+            Interior<String> interior = bIterator.next();
+            System.out.println("Interior: " + interior);
+            a.add(interior);
+        }
+
+        Iterator<Exterior<String>> cIterator = c.iteratorAll();
+        while (cIterator.hasNext()) {
+            Exterior<String> exterior = cIterator.next();
+            System.out.println("Exterior: " + exterior);
+            a.add(exterior);
+        }
+
+        int aSize = 0;
+        Iterator<Space<String>> aIterator = a.iteratorAll();
+        while (aIterator.hasNext()) {
+            aIterator.next();
+            aSize++;
+        }
+
+        a.extend();
+        a.shorten();
+
+        System.out.println("Size of a should be: " + 10  + ", but is: " + aSize);
     }
 }
