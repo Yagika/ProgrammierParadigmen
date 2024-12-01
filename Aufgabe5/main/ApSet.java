@@ -9,20 +9,19 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
     @Override
     public void add(X x) {
 //        // Fügt einen Eintrag hinzu, falls dieser nicht bereits existiert
-//        entries.add(x);
+        entries.add(x);
     }
 
     @Override
     public void addCriterion(P p) {
 //        // Fügt ein Kriterium hinzu, falls dieses nicht bereits existiert
-//        criterions.add(p);
+        criterions.add(p);
     }
 
     @Override
     public Iterator<X> iteratorAll() {
 //        // Gibt einen Iterator über alle Einträge zurück
-//        return entries.iterator();
-        return null;
+        return entries.iterator();
     }
 
     @Override
@@ -31,8 +30,13 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
 //        return entries.stream()
 //                .filter(x -> x.approved(p) != null)
 //                .iterator();
-
-        return null;
+        List<X> filteredEntries = new ArrayList<>();
+        for (X entry : entries) {
+            if (entry.approved(p) != null) {
+                filteredEntries.add(entry);
+            }
+        }
+        return filteredEntries.iterator();
     }
 
     @Override
@@ -41,7 +45,13 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
 //        return entries.stream()
 //                .filter(x -> x.approved(p) == null)
 //                .iterator();
-        return null;
+        List<X> filteredEntries = new ArrayList<>();
+        for (X entry : entries) {
+            if (entry.approved(p) == null) {
+                filteredEntries.add(entry);
+            }
+        }
+        return filteredEntries.iterator();
     }
 
     @Override
@@ -51,13 +61,25 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
 //        return entries.stream()
 //                .filter(x -> criterions.stream().allMatch(p -> x.approved(p) != null))
 //                .iterator();
-        return null;
+        List<X> filteredEntries = new ArrayList<>();
+        for (X entry : entries) {
+            boolean approvedForAllCriterions = true;
+            for (P criterion : criterions) {
+                if (entry.approved(criterion) == null) {
+                    approvedForAllCriterions = false;
+                    break;
+                }
+            }
+            if (approvedForAllCriterions) {
+                filteredEntries.add(entry);
+            }
+        }
+        return filteredEntries.iterator();
     }
 
     @Override
     public Iterator<P> criterions() {
 //        // Gibt einen Iterator über alle Kriterien zurück
-//        return criterions.iterator();
-        return null;
+        return criterions.iterator();
     }
 }
