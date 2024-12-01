@@ -11,12 +11,6 @@ import java.util.*;
  * <p>
  * Invarianten: criterions und entries darf niemals null sein.
  *
- * AdminSet und ApSet können keine Untertypenbeziehung haben, weil:
- * -AdminSet zusätzliche Methoden hinzufügt (wie z.B. extend() und shorten()), die in ApSet nicht vorhanden sind.
- * -Jede Klasse führt unterschiedliche und unabhängige Operationen aus, was eine Spezialisierung von ApSet durch
- * AdminSet oder umgekehrt unlogisch macht.
- * -In AdminSet ist der Typparameter T auf Admin<? super X, T> eingeschränkt, während ApSet diese Einschränkung nicht hat.
- *
  * @param <X> Der Typ der Objekte, die das Approvable-Interface implementieren.
  * @param <P> Der Typ des Kriteriums, das für die Genehmigung verwendet wird.
  * @param <T> Der Typ des genehmigten Objekts.

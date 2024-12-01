@@ -24,8 +24,8 @@ public class RCounter implements Approvable<RCounter, Path<RCounter>> {
     x.approved(y) die Zählvariable von x um 1000 und die von y um 1 erhöht; Werte von Zählvariablen werden über
     toString als Texte sichtbar.
      */
-    private int count; // Zählvariable
-    private final CustomMap<RCounter, Path<RCounter>> approvals; // Map zur Verwaltung von Genehmigungen
+    private int count;
+    private final CustomMap<RCounter, Path<RCounter>> approvals;
 
     public RCounter() {
         this.count = 0;

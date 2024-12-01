@@ -18,13 +18,13 @@ import java.util.*;
  */
 public class Counter<T> implements  Approvable<Counter<T>, T> {
 
-    private int count; // Zählvariable
-    private final CustomMap<Counter<T>, T> approvals; // Map zur Verwaltung von Genehmigungen
+    private int count;
+    private final CustomMap<Counter<T>, T> approvals;
 
-    // Konstruktor
+
     public Counter() {
-        this.count = 0; // Initialisierung der Zählvariable
-        this.approvals = new CustomMap<>(); // Initialisierung der Map
+        this.count = 0;
+        this.approvals = new CustomMap<>();
     }
 
 
@@ -60,7 +60,7 @@ public class Counter<T> implements  Approvable<Counter<T>, T> {
      */
     @Override
     public void approve(Counter<T> p, T t) {
-        approvals.put(p, t); // Genehmigung für p setzen
+        approvals.put(p, t);
     }
 
     /**
