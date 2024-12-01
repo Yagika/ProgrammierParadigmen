@@ -4,6 +4,18 @@ import CustomDatastructures.CustomMap;
 
 import java.util.*;
 
+/**
+ * Invarianten (Invariants):
+ * - Zählvariable ist immer >= 0 (Counter variable always non-negative)
+ * - Approved-Wert bleibt nach Konstruktion/approve unverändert (TODO: ??)
+ *
+ * Server-Controlled History Constraints:
+ * - this.approved(y) erhöht eigene Zählvariable um 1000
+ * - this.approved(y) erhöht y's Zählvariable um 1
+ *
+ * Preconditions:
+ * - nimmt Parametertyp T entgegen
+ */
 public class Counter<T> implements  Approvable<Counter<T>, T> {
 
     private int count; // Zählvariable
@@ -15,29 +27,48 @@ public class Counter<T> implements  Approvable<Counter<T>, T> {
         this.approvals = new CustomMap<>(); // Initialisierung der Map
     }
 
-    // Implementierung der approved-Methode
+
+    /**
+     * Pre-Conditions:
+     * - approved(y): y != null
+     * - Akzeptiert ein Objekt p vom Type Counter<T>
+     *
+     * Post-Conditions:
+     * - Nach Aufruf von approve(p, t) liefert approved(p) immer t zurück(TODO: Invariant?)
+     * - Ohne vorangegangenen approve(p, t)-Aufruf gibt approved(p) null zurück
+     * - Zählvariablen werden gemäß der History-Constraints inkrementiert
+     * - Gibt ein Objekt vom Typ T zurück.
+     */
     @Override
     public T approved(Counter<T> p) {
-        // Erhöht die Zählvariable des aktuellen Objekts um 1000
         this.count += 1000;
 
-        // Erhöht die Zählvariable des genehmigten Objekts um 1
         if (p != null) {
-            p.count += 1;
+            p.count += 1;   //TODO: warum geht das? Warum brauchen wir keinen setter bei private Attribut?
         }
 
-        // Gibt den gesetzten Wert zurück
         return approvals.get(p);
     }
 
-    // Überschreiben der toString-Methode
-    @Override
-    public String toString() {
-        return Integer.toString(count); // Gibt den Inhalt der Zählvariable zurück
-    }
-
+    /**
+     * Pre-Conditions:
+     * - approve(p, t): p != null, t kann null sein.
+     *
+     * Post-Conditions:
+     * - Nach Aufruf von approve(p, t) liefert approved(p) immer t zurück
+     *
+     */
     @Override
     public void approve(Counter<T> p, T t) {
         approvals.put(p, t); // Genehmigung für p setzen
+    }
+
+    /**
+     * Postcondition:
+     * - gibt den Inhalt der Zählvariable als Text zurück
+     */
+    @Override
+    public String toString() {
+        return Integer.toString(count);
     }
 }
