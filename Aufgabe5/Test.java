@@ -62,5 +62,21 @@ public class Test {
         a.shorten();
 
         System.out.println("Size of a should be: " + 10  + ", but is: " + aSize);
+
+        System.out.println("___________________________________________");
+        RCounter r1 = new RCounter();
+        RCounter r2 = new RCounter();
+        Path<RCounter> path = new Path<>();
+
+        r1.approve(r2, path);
+
+        System.out.println("RCounter 1: " + r1);
+        System.out.println("RCounter 2: " + r2);
+
+        Path<RCounter> result = r1.approved(r2);
+
+        System.out.println("Genehmigter Pfad: " + result.toString());
+        System.out.println("RCounter 1: " + r1);
+        System.out.println("RCounter 2: " + r2);
     }
 }
