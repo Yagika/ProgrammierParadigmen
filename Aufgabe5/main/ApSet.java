@@ -1,5 +1,6 @@
 package main;
 
+import CustomDatastructures.CustomList;
 import CustomDatastructures.CustomSet;
 
 import java.util.*;
@@ -32,7 +33,7 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
 //        return entries.stream()
 //                .filter(x -> x.approved(p) != null)
 //                .iterator();
-        List<X> filteredEntries = new ArrayList<>();
+        CustomList<X> filteredEntries = new CustomList<>();
         for (X entry : entries) {
             if (entry.approved(p) != null) {
                 filteredEntries.add(entry);
@@ -47,7 +48,7 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
 //        return entries.stream()
 //                .filter(x -> x.approved(p) == null)
 //                .iterator();
-        List<X> filteredEntries = new ArrayList<>();
+        CustomList<X> filteredEntries = new CustomList<>();
         for (X entry : entries) {
             if (entry.approved(p) == null) {
                 filteredEntries.add(entry);
@@ -63,7 +64,7 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
 //        return entries.stream()
 //                .filter(x -> criterions.stream().allMatch(p -> x.approved(p) != null))
 //                .iterator();
-        List<X> filteredEntries = new ArrayList<>();
+        CustomList<X> filteredEntries = new CustomList<>();
         for (X entry : entries) {
             boolean approvedForAllCriterions = true;
             for (P criterion : criterions) {
