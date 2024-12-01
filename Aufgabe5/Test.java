@@ -78,5 +78,14 @@ public class Test {
         System.out.println("Genehmigter Pfad: " + result.toString());
         System.out.println("RCounter 1: " + r1);
         System.out.println("RCounter 2: " + r2);
+
+
+        Iterator<Interior<String>> iterator = b.iteratorAll();
+        Path<Space<String>> path1 = new Path<>();
+        while (iterator.hasNext()){
+            path1.add(iterator.next());
+        }
+
+        System.out.println("Path: "+path1);
     }
 }

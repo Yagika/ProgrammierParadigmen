@@ -1,16 +1,18 @@
 package main;
 
+import CustomDatastructures.CustomMap;
+
 import java.util.*;
 
 public class Counter<T> implements  Approvable<Counter<T>, T> {
 
     private int count; // Zählvariable
-    private final Map<Counter<T>, T> approvals; // Map zur Verwaltung von Genehmigungen
+    private final CustomMap<Counter<T>, T> approvals; // Map zur Verwaltung von Genehmigungen
 
     // Konstruktor
     public Counter() {
         this.count = 0; // Initialisierung der Zählvariable
-        this.approvals = new HashMap<>(); // Initialisierung der Map
+        this.approvals = new CustomMap<>(); // Initialisierung der Map
     }
 
     // Implementierung der approved-Methode

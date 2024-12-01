@@ -1,10 +1,12 @@
 package main;
 
+import CustomDatastructures.CustomSet;
+
 import java.util.*;
 
 public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X, P, T> {
-    private final Set<X> entries = new HashSet<>();
-    private final Set<P> criterions = new HashSet<>();
+    private final CustomSet<X> entries = new CustomSet<>();
+    private final CustomSet<P> criterions = new CustomSet<>();
 
     @Override
     public void add(X x) {

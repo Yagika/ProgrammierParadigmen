@@ -1,11 +1,13 @@
 package main;
 
+import CustomDatastructures.CustomMap;
+
 import java.util.*;
 
 public class Space<P> implements Approvable<P, Path<Space<P>>> {
 
     private final String description; // Textuelle Beschreibung des Bereichs
-    private final Map<P, Path<Space<P>>> approvals = new HashMap<>(); // Genehmigungen
+    private final CustomMap<P, Path<Space<P>>> approvals = new CustomMap<>(); // Genehmigungen
 
     // Konstruktor: Setzt die Beschreibung
     public Space(String description) {
@@ -15,7 +17,7 @@ public class Space<P> implements Approvable<P, Path<Space<P>>> {
     // Implementierung der approved-Methode
     @Override
     public Path<Space<P>> approved(P p) {
-        return approvals.getOrDefault(p, null); // Gibt den gesetzten Wert oder null zurück
+        return approvals.get(p); // Gibt den gesetzten Wert oder null zurück
 
     }
 

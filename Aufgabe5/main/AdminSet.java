@@ -1,11 +1,13 @@
 package main;
 
+import CustomDatastructures.CustomSet;
+
 import java.util.*;
 
 public class AdminSet<X extends Approvable<P, T>, P, T extends Admin<? super X, T>> implements ApprovableSet<X, P, T> {
 
-    private final Set<X> entries = new HashSet<>();
-    private final Set<P> criteria = new HashSet<>();
+    private final CustomSet<X> entries = new CustomSet<>();
+    private final CustomSet<P> criteria = new CustomSet<>();
 
     public void extend() {
         // Iteriere über alle Kriterien
@@ -37,12 +39,16 @@ public class AdminSet<X extends Approvable<P, T>, P, T extends Admin<? super X, 
 
     @Override
     public void add(X x) {
-        entries.add(x);
+        if(!entries.contains(x)){
+            entries.add(x);
+        }
     }
 
     @Override
     public void addCriterion(P p) {
-        criteria.add(p);
+        if(!entries.contains(p)){
+            criteria.add(p);
+        }
     }
 
     @Override

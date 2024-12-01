@@ -1,16 +1,18 @@
 package main;
 
+import CustomDatastructures.CustomMap;
+
 import java.util.*;
 
 public class RCounter implements Approvable<RCounter, Path<RCounter>> {
 
     private int count; // Zählvariable
-    private final Map<RCounter, Path<RCounter>> approvals; // Map zur Verwaltung von Genehmigungen
+    private final CustomMap<RCounter, Path<RCounter>> approvals; // Map zur Verwaltung von Genehmigungen
 
     // Konstruktor
     public RCounter() {
         this.count = 0; // Initialisierung der Zählvariable
-        this.approvals = new HashMap<>(); // Initialisierung der Map
+        this.approvals = new CustomMap<>(); // Initialisierung der Map
     }
 
     // Implementierung der approved-Methode
