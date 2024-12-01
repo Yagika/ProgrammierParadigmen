@@ -1,13 +1,14 @@
-import TestFiles.AdminSetTest;
-import TestFiles.ApSetTest;
-import TestFiles.CounterAndRCounterTest;
-import main.*;
+import TestFiles.*;
 
 /**
  * Aufgabenaufteilung:
- * -
- * -
- * -
+ * - Aufgabe 1: Yana, Moritz, Larissa
+ * - Aufgabe 2: Larissa
+ * - Aufgabe 3: Yana, Moritz
+ * - Aufgabe 4: Yana, Moritz, Larissa
+ *
+ * - Zusicherungen: Yana, Moritz
+ * - Test: Larissa
  *
  * Untertypbeziehungen:
  * Zwischen RCounter und Counter besteht keine Untertypbeziehung:
