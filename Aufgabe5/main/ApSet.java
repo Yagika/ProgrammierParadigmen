@@ -32,14 +32,6 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
         entries.add(x);
     }
 
-    /**
-     * Fügt ein Kriterium zur Sammlung hinzu, wenn es noch nicht vorhanden ist.
-     * <p>
-     * Vorbedingungen: Das Kriterium p ist vom Typ P.
-     * Nachbedingungen: Das Kriterium p wird zur Sammlung hinzugefügt, falls es nicht bereits vorhanden ist.
-     *
-     * @param p Das hinzuzufügende Kriterium.
-     */
     @Override
     public void addCriterion(P p) {
         criterions.add(p);
