@@ -4,6 +4,19 @@ package CustomDatastructures;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * Eine benutzerdefinierte Map, die eine Zuordnung von Schlüsseln zu Werten verwaltet.
+ * <p>
+ * Invarianten:
+ * - Jeder Schlüssel ist eindeutig und ist mit genau einem Wert verknüpft.
+ * - Die Map unterstützt grundlegende Operationen wie Einfügen, Abrufen und Entfernen von Schlüssel-Wert-Paaren.
+ * <p>
+ * Methoden:
+ * - put(K key, V value): Fügt ein Schlüssel-Wert-Paar in die Map ein oder aktualisiert den Wert, falls der Schlüssel bereits existiert.
+ * - get(K key): Gibt den Wert für den angegebenen Schlüssel zurück oder null, wenn der Schlüssel nicht existiert.
+ * - toString(): Gibt eine String-Darstellung der Map zurück.
+ * - iterator(): Gibt einen Iterator zurück, um über die Schlüssel-Wert-Paare in der Map zu iterieren.
+ */
 public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
 
     private Node<K, V> head;
@@ -35,17 +48,17 @@ public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
 
         Node<K, V> current = head;
         while (current != null) {
-            if (current.key.equals(key)) { // Schlüssel existiert bereits
-                current.value = value; // Update des Wertes
+            if (current.key.equals(key)) {
+                current.value = value;
                 return;
             }
-            if (current.next == null) { // Letzter Knoten erreicht
+            if (current.next == null) {
                 break;
             }
             current = current.next;
         }
 
-        // Neuen Knoten hinzufügen
+
         current.next = new Node<>(key, value, null);
         size++;
     }

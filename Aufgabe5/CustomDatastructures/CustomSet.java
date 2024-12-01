@@ -4,6 +4,19 @@ package CustomDatastructures;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * Eine benutzerdefinierte Menge, die eine Sammlung von einzigartigen Elementen verwaltet.
+ * <p>
+ * Invarianten: Die Menge enthält nur einzigartige Elemente, Duplikate sind nicht erlaubt.
+ * <p>
+ * Methoden:
+ * - add(E e): Fügt ein Element zur Menge hinzu, wenn es noch nicht vorhanden ist.
+ * - remove(E e): Entfernt ein Element aus der Menge.
+ * - contains(E e): Überprüft, ob ein Element in der Menge enthalten ist.
+ * - size(): Gibt die Anzahl der Elemente in dem Set zurück.
+ * - toString(): Gibt eine String-Darstellung dem Set zurück.
+ * - iterator(): Gibt einen Iterator zurück, um über die Elemente der Menge zu iterieren.
+ */
 public class CustomSet<E> implements Iterable<E> {
 
     private Node<E> head;
