@@ -46,7 +46,7 @@ public class AdminSet<X extends Approvable<P, T>, P, T extends Admin<? super X, 
 
     @Override
     public void addCriterion(P p) {
-        if(!entries.contains(p)){
+        if(!criteria.contains(p)){
             criteria.add(p);
         }
     }
@@ -59,23 +59,27 @@ public class AdminSet<X extends Approvable<P, T>, P, T extends Admin<? super X, 
 
     @Override
     public Iterator<X> iterator(P p) {
-        return entries.stream()
-                .filter(x -> x.approved(p) != null)
-                .iterator();
+//        return entries.stream()
+//                .filter(x -> x.approved(p) != null)
+//                .iterator();
+        return null;
     }
 
     @Override
     public Iterator<X> iteratorNot(P p) {
-        return entries.stream()
-                .filter(x -> x.approved(p) == null)
-                .iterator();
+//        return entries.stream()
+//                .filter(x -> x.approved(p) == null)
+//                .iterator();
+
+        return null;
     }
 
     @Override
     public Iterator<X> iterator() {
-        return entries.stream()
-                .filter(x -> criteria.stream().allMatch(p -> x.approved(p) != null))
-                .iterator();
+//        return entries.stream()
+//                .filter(x -> criteria.stream().allMatch(p -> x.approved(p) != null))
+//                .iterator();
+        return null;
     }
 
     @Override
