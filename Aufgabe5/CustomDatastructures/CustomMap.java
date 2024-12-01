@@ -6,10 +6,9 @@ import java.util.NoSuchElementException;
 
 public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
 
-    private Node<K, V> head; // Referenz auf den ersten Knoten
-    private int size;        // Größe der Map
+    private Node<K, V> head;
+    private int size;
 
-    // Innerer Knoten der Map
     private static class Node<K, V> {
         K key;
         V value;
@@ -22,13 +21,11 @@ public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
         }
     }
 
-    // Konstruktor: Erstellt eine leere Map
     public CustomMap() {
         this.head = null;
         this.size = 0;
     }
 
-    // Fügt ein Schlüssel-Wert-Paar hinzu oder aktualisiert das vorhandene
     public void put(K key, V value) {
         if (head == null) {
             head = new Node<>(key, value, null);
@@ -53,19 +50,17 @@ public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
         size++;
     }
 
-    // Gibt den Wert für den angegebenen Schlüssel zurück
     public V get(K key) {
         Node<K, V> current = head;
         while (current != null) {
             if (current.key.equals(key)) {
-                return current.value; // Wert gefunden
+                return current.value;
             }
             current = current.next;
         }
-        return null; // Schlüssel nicht gefunden
+        return null;
     }
 
-    // Gibt die Map als lesbaren String zurück
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("{");
@@ -81,13 +76,11 @@ public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
         return sb.toString();
     }
 
-    // Gibt einen Iterator für die Map zurück
     @Override
     public Iterator<Entry<K, V>> iterator() {
         return new CustomMapIterator<>(head);
     }
 
-    // Innerer Iterator für die Map
     private static class CustomMapIterator<K, V> implements Iterator<Entry<K, V>> {
         private Node<K, V> current;
 
@@ -122,7 +115,7 @@ public class CustomMap<K, V> implements Iterable<CustomMap.Entry<K, V>> {
 
         @Override
         public String toString() {
-            return key + "=" + value; // Ausgabe des Schlüssel-Wert-Paares
+            return key + "=" + value;
         }
     }
 }

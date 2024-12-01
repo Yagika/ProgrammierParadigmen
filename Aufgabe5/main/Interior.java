@@ -1,25 +1,50 @@
 package main;
 
+/**
+ * Repräsentiert einen Innenraum in einem Gebäude mit einer spezifischen Beschreibung
+ * und einer bestimmten Fläche.
+ * <p>
+ * Invarianten: size muss größer als 0 sein.
+ */
 public class Interior<P> extends Space<P> {
 
-    private final double size; // Größe des Raums in Quadratmetern
+    private final double size;
 
-    // Konstruktor: Setzt die Beschreibung und die Größe des Innenraums
+    /**
+     * Konstruktor für einen Innenraum.
+     *
+     * @param description Beschreibung des Innenraums.
+     * @param size        Größe des Innenraums in Quadratmetern.
+     */
     public Interior(String description, double size) {
-        super(description); // Aufruf des Konstruktors der Oberklasse
-        this.size = size; // Setzen der Größe
+        super(description);
+        this.size = size;
     }
 
-    // Methode zur Rückgabe der Fläche in m²
+    /**
+     * Gibt die Größe des Innenraums in Quadratmetern zurück.
+     * <p>
+     * Vorbedingungen: Der Innenraum wurde korrekt initialisiert.
+     * Nachbedingungen: Gibt die Fläche des Innenraums zurück.
+     *
+     * @return Die Größe des Innenraums in Quadratmetern.
+     */
     public double area() {
-        return size; // Gibt die Größe des Innenraums zurück
+        return size;
 
     }
 
-    // Optional: Überschreiben der toString-Methode, um die Größe hinzuzufügen
+    /**
+     * Gibt eine textuelle Beschreibung des Innenraums zurück, einschließlich seiner Größe.
+     * <p>
+     * Vorbedingungen: Der Innenraum wurde korrekt initialisiert.
+     * Nachbedingungen: Gibt die vollständige Beschreibung des Innenraums zurück.
+     *
+     * @return Eine String-Repräsentation des Innenraums, die die Beschreibung und Größe enthält.
+     */
     @Override
     public String toString() {
-        return super.toString() + " (Größe: " + size + " m²)"; // Beschreibung + Größe
+        return super.toString() + " (Größe: " + size + " m²)";
     }
 }
 

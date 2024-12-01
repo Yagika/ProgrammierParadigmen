@@ -1,38 +1,75 @@
 package main;
 
+import CustomDatastructures.CustomList;
 import CustomDatastructures.CustomSet;
 
 import java.util.*;
 
+/**
+ * Das ApSet implementiert das ApprovableSet-Interface und verwaltet eine Sammlung von Objekten,
+ * die für bestimmte Kriterien genehmigt werden können.
+ * <p>
+ * Invarianten: criterions und entries darf niemals null sein.
+ *
+ * @param <X> Der Typ der Objekte, die das Approvable-Interface implementieren.
+ * @param <P> Der Typ des Kriteriums, das für die Genehmigung verwendet wird.
+ * @param <T> Der Typ des genehmigten Objekts.
+ */
 public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X, P, T> {
     private final CustomSet<X> entries = new CustomSet<>();
     private final CustomSet<P> criterions = new CustomSet<>();
 
+    /**
+     * Fügt ein Objekt zur Sammlung hinzu, wenn es noch nicht vorhanden ist.
+     * <p>
+     * Vorbedingungen: Das Objekt x ist vom Typ X.
+     * Nachbedingungen: Das Objekt x wird zur Sammlung hinzugefügt, falls es nicht bereits vorhanden ist.
+     *
+     * @param x Das hinzuzufügende Objekt.
+     */
     @Override
     public void add(X x) {
-//        // Fügt einen Eintrag hinzu, falls dieser nicht bereits existiert
         entries.add(x);
     }
 
+    /**
+     * Fügt ein Kriterium zur Sammlung hinzu, wenn es noch nicht vorhanden ist.
+     * <p>
+     * Vorbedingungen: Das Kriterium p ist vom Typ P.
+     * Nachbedingungen: Das Kriterium p wird zur Sammlung hinzugefügt, falls es nicht bereits vorhanden ist.
+     *
+     * @param p Das hinzuzufügende Kriterium.
+     */
     @Override
     public void addCriterion(P p) {
-//        // Fügt ein Kriterium hinzu, falls dieses nicht bereits existiert
         criterions.add(p);
     }
 
+    /**
+     * Gibt einen Iterator zurück, der über alle Objekte im Set iteriert.
+     * <p>
+     * Vorbedingungen: Es gibt Objekte im Set.
+     * Nachbedingungen: Der Iterator gibt alle Objekte im Set zurück.
+     *
+     * @return Ein Iterator für alle Objekte im Set.
+     */
     @Override
     public Iterator<X> iteratorAll() {
-//        // Gibt einen Iterator über alle Einträge zurück
         return entries.iterator();
     }
 
+    /**
+     * Gibt einen Iterator zurück, der nur die Objekte enthält, die für das angegebene Kriterium genehmigt sind.
+     * <p>
+     * Vorbedingungen: Das Kriterium p ist definiert und Objekte existieren im Set.
+     * Nachbedingungen: Der Iterator gibt nur die Objekte zurück, die für das Kriterium genehmigt sind.
+     *
+     * @param p Das Kriterium, für das die Genehmigung geprüft wird.
+     * @return Ein Iterator für genehmigte Objekte.
+     */
     @Override
     public Iterator<X> iterator(P p) {
-//        // Gibt einen Iterator über Einträge zurück, für die x.approved(p) != null
-//        return entries.stream()
-//                .filter(x -> x.approved(p) != null)
-//                .iterator();
-        List<X> filteredEntries = new ArrayList<>();
+        CustomList<X> filteredEntries = new CustomList<>();
         for (X entry : entries) {
             if (entry.approved(p) != null) {
                 filteredEntries.add(entry);
@@ -41,13 +78,18 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
         return filteredEntries.iterator();
     }
 
+    /**
+     * Gibt einen Iterator zurück, der nur die Objekte enthält, die für das angegebene Kriterium nicht genehmigt sind.
+     * <p>
+     * Vorbedingungen: Das Kriterium p ist definiert und Objekte existieren im Set.
+     * Nachbedingungen: Der Iterator gibt nur die Objekte zurück, die für das Kriterium nicht genehmigt sind.
+     *
+     * @param p Das Kriterium, für das die Genehmigung geprüft wird.
+     * @return Ein Iterator für nicht genehmigte Objekte.
+     */
     @Override
     public Iterator<X> iteratorNot(P p) {
-//        // Gibt einen Iterator über Einträge zurück, für die x.approved(p) == null
-//        return entries.stream()
-//                .filter(x -> x.approved(p) == null)
-//                .iterator();
-        List<X> filteredEntries = new ArrayList<>();
+        CustomList<X> filteredEntries = new CustomList<>();
         for (X entry : entries) {
             if (entry.approved(p) == null) {
                 filteredEntries.add(entry);
@@ -56,14 +98,17 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
         return filteredEntries.iterator();
     }
 
+    /**
+     * Gibt einen Iterator zurück, der nur die Objekte enthält, die für alle eingefügten Kriterien genehmigt sind.
+     * <p>
+     * Vorbedingungen: Es gibt Kriterien im Set und Objekte im Set.
+     * Nachbedingungen: Der Iterator gibt nur die Objekte zurück, die für alle Kriterien genehmigt sind.
+     *
+     * @return Ein Iterator für alle genehmigten Objekte.
+     */
     @Override
     public Iterator<X> iterator() {
-//        // Gibt einen Iterator über Einträge zurück, für die x.approved(p) != null
-//        // für jedes hinzugefügte Kriterium p
-//        return entries.stream()
-//                .filter(x -> criterions.stream().allMatch(p -> x.approved(p) != null))
-//                .iterator();
-        List<X> filteredEntries = new ArrayList<>();
+        CustomList<X> filteredEntries = new CustomList<>();
         for (X entry : entries) {
             boolean approvedForAllCriterions = true;
             for (P criterion : criterions) {
@@ -79,9 +124,16 @@ public class ApSet<X extends Approvable<P, T>, P, T> implements ApprovableSet<X,
         return filteredEntries.iterator();
     }
 
+    /**
+     * Gibt einen Iterator zurück, der über alle eingefügten Kriterien im Set iteriert.
+     * <p>
+     * Vorbedingungen: Es gibt Kriterien im Set.
+     * Nachbedingungen: Der Iterator gibt alle eingefügten Kriterien zurück.
+     *
+     * @return Ein Iterator für alle Kriterien.
+     */
     @Override
     public Iterator<P> criterions() {
-//        // Gibt einen Iterator über alle Kriterien zurück
         return criterions.iterator();
     }
 }
