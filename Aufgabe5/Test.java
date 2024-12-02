@@ -14,8 +14,10 @@ import TestFiles.*;
  * Zwischen RCounter und Counter besteht keine Untertypbeziehung:
  * - RCounter nimmt in der approved-Methode einen Parameter vom Typ RCounter entgegen (gemäß Definition). Wäre RCounter
  * Untertyp vom Counter, könnte als Parameter für approved kein RCounter-Objekt übergeben werden, da die
- * Kontravarianz verletzt wäre.
- * - In Counter genauso- das Problem mit binären Methoden.
+ * Kontravarianz verletzt wäre. Außerdem gibt RCounter RCounter für P und Path<RCounter> für T an Approvable weiter.
+ * Diese Einschränkung lässt sich nicht in einer Untertypbeziehung von RCounter zu Counter abbilden.
+ * - In Counter genauso- die approved-Methode nimmt einen Parameter vom Typ Counter<T> entgegen, was die Kontravarianz
+ * von Eingangsparametern verletzen würde, würde eine Untertypbeziehung bestehen.
  * <p>
  * Zwischen AdminSet und ApSet besteht keine Untertypbeziehung:
  * -AdminSet zusätzliche Methoden hinzufügt (wie z.B. extend() und shorten()), die in ApSet nicht vorhanden sind.
