@@ -20,10 +20,10 @@ import TestFiles.*;
  * von Eingangsparametern verletzen würde, würde eine Untertypbeziehung bestehen.
  * <p>
  * Zwischen AdminSet und ApSet besteht keine Untertypbeziehung:
- * -AdminSet zusätzliche Methoden hinzufügt (wie z.B. extend() und shorten()), die in ApSet nicht vorhanden sind.
- * -Jede Klasse führt unterschiedliche und unabhängige Operationen aus, was eine Spezialisierung von ApSet durch
- * AdminSet oder umgekehrt unlogisch macht.
+ * -AdminSet zusätzliche Methoden hinzufügt (wie z.B. extend() und shorten()), die in ApSet nicht vorhanden sind. Dadurch
+ * ist ApSet als Untertyp von AdminSet nicht sinnvoll, da ApSet diese Methoden nicht implementiert.
  * -In AdminSet ist der Typparameter T auf Admin<? super X, T> eingeschränkt, während ApSet diese Einschränkung nicht hat.
+ *   -> AdminSet kann also nicht Untertyp vom ApSet sein, da der Typparameter im Untertyp stärker eingeschränkt wäre.
  */
 public class Test {
     public static void main(String[] args) {
