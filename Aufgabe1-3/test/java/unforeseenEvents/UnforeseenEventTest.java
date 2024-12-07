@@ -1,6 +1,9 @@
 package test.java.unforeseenEvents;
 
 import org.junit.Test;
+import src.main.java.unforeseenEvents.Earthquake;
+import src.main.java.unforeseenEvents.Flood;
+import src.main.java.unforeseenEvents.Hurricane;
 import src.main.java.unforeseenEvents.UnforeseenEvent;
 
 import static org.junit.Assert.assertTrue;
@@ -26,7 +29,7 @@ public class UnforeseenEventTest {
         int costSum = 0;
 
         for (int i = 0; i < numberOfEvents; i++) {
-            UnforeseenEvent event = new UnforeseenEvent(0);
+            UnforeseenEvent event = new Hurricane(0);
             wasteSum = wasteSum + event.getWasteIncrease();
             emissionSum = emissionSum + event.getEmissionIncrease();
             satisfactionSum = satisfactionSum + event.getSatisfactionDecrease();
@@ -38,10 +41,10 @@ public class UnforeseenEventTest {
         int averageSatisfaction = satisfactionSum / numberOfEvents;
         int averageCost = costSum / numberOfEvents;
 
-        int baseWaste = 200;
-        int baseCost = 1000;
-        int baseSatisfactionDecrease = 5;
-        int baseEmission = 150;
+        int baseWaste = 100;
+        int baseCost = 2000;
+        int baseSatisfactionDecrease = 15;
+        int baseEmission = 100;
 
         double wasteDeviation = baseWaste * 0.25 * 1;
         double costDeviation = baseCost * 0.2 * 1;
@@ -77,7 +80,7 @@ public class UnforeseenEventTest {
         int costSum = 0;
 
         for (int i = 0; i < numberOfEvents; i++) {
-            UnforeseenEvent event = new UnforeseenEvent(1);
+            UnforeseenEvent event = new Flood(0);
             wasteSum = wasteSum + event.getWasteIncrease();
             emissionSum = emissionSum + event.getEmissionIncrease();
             satisfactionSum = satisfactionSum + event.getSatisfactionDecrease();
@@ -89,15 +92,15 @@ public class UnforeseenEventTest {
         int averageSatisfaction = satisfactionSum / numberOfEvents;
         int averageCost = costSum / numberOfEvents;
 
-        int baseWaste = 400;
-        int baseCost = 2000;
-        int baseSatisfactionDecrease = 10;
-        int baseEmission = 300;
+        int baseWaste = 300;
+        int baseCost = 5000;
+        int baseSatisfactionDecrease = 20;
+        int baseEmission = 400;
 
-        double wasteDeviation = baseWaste * 0.25 * 2;
-        double costDeviation = baseCost * 0.2 * 2;
-        double satisfactionDeviation = baseSatisfactionDecrease * 0.3 * 2;
-        double emissionDeviation = baseEmission * 0.3 * 2;
+        double wasteDeviation = baseWaste * 0.5 * 1;
+        double costDeviation = baseCost * 0.4 * 1;
+        double satisfactionDeviation = baseSatisfactionDecrease * 0.2 * 1;
+        double emissionDeviation = baseEmission * 0.3 * 1;
 
         assertTrue("The average Waste should be within the expected deviation, but was " + averageWaste ,
                 averageWaste >= baseWaste - wasteDeviation
@@ -128,7 +131,7 @@ public class UnforeseenEventTest {
         int costSum = 0;
 
         for (int i = 0; i < numberOfEvents; i++) {
-            UnforeseenEvent event = new UnforeseenEvent(2);
+            UnforeseenEvent event = new Earthquake(0);
             wasteSum = wasteSum + event.getWasteIncrease();
             emissionSum = emissionSum + event.getEmissionIncrease();
             satisfactionSum = satisfactionSum + event.getSatisfactionDecrease();
@@ -140,15 +143,15 @@ public class UnforeseenEventTest {
         int averageSatisfaction = satisfactionSum / numberOfEvents;
         int averageCost = costSum / numberOfEvents;
 
-        int baseWaste = 600;
-        int baseCost = 3000;
-        int baseSatisfactionDecrease = 15;
-        int baseEmission = 450;
+        int baseWaste = 500;
+        int baseCost = 10000;
+        int baseSatisfactionDecrease = 30;
+        int baseEmission = 600;
 
-        double wasteDeviation = baseWaste * 0.25 * 3;
-        double costDeviation = baseCost * 0.2 * 3;
-        double satisfactionDeviation = baseSatisfactionDecrease * 0.3 * 3;
-        double emissionDeviation = baseEmission * 0.3 * 3;
+        double wasteDeviation = baseWaste * 0.4 * 1;
+        double costDeviation = baseCost * 0.3 * 1;
+        double satisfactionDeviation = baseSatisfactionDecrease * 0.3 * 1;
+        double emissionDeviation = baseEmission * 0.2 * 1;
 
         assertTrue("The average Waste should be within the expected deviation, but was " + averageWaste ,
                 averageWaste >= baseWaste - wasteDeviation

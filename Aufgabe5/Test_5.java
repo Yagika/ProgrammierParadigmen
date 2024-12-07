@@ -25,7 +25,7 @@ import TestFiles.*;
  * -In AdminSet ist der Typparameter T auf Admin<? super X, T> eingeschränkt, während ApSet diese Einschränkung nicht hat.
  *   -> AdminSet kann also nicht Untertyp vom ApSet sein, da der Typparameter im Untertyp stärker eingeschränkt wäre.
  */
-public class Test {
+public class Test_5 {
     public static void main(String[] args) {
         CounterAndRCounterTest.runTests();
         AdminSetTest.runTests();

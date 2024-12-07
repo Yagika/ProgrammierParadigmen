@@ -3,7 +3,6 @@ package src.main.java.unforeseenEvents;
 import src.main.java.statistics.Statistics;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -48,15 +47,15 @@ public class UnforeseenEventsStore {
 
         for (int i = 0; i < simulationRuns; i++) {
             if (smallEventInterval == 0) {
-                unforeseenEvents.put(i, new UnforeseenEvent(0));
+                unforeseenEvents.put(i, new Hurricane(5));
                 smallEventInterval = statistics.calculateRandomNumberWithDeviation(5, 1);
             }
             if (mediumEventInterval == 1) {
-                unforeseenEvents.put(i, new UnforeseenEvent(1));
+                unforeseenEvents.put(i, new Flood(3));
                 mediumEventInterval = statistics.calculateRandomNumberWithDeviation(10, 3);
             }
             if (largeEventInterval == 0) {
-                unforeseenEvents.put(i, new UnforeseenEvent(2));
+                unforeseenEvents.put(i, new Earthquake(2));
                 largeEventInterval = statistics.calculateRandomNumberWithDeviation(40, 7);
             }
 

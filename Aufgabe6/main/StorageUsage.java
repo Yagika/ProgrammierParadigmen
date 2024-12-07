@@ -10,4 +10,9 @@ public class StorageUsage implements Usage {
     public float getStorageArea() {
         return storageArea;
     }
+
+    @Override
+    public int getWorkPlaces() {
+        return 0;
+    }
 }

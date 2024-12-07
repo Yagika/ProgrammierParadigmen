@@ -13,6 +13,7 @@ class Room {
     private int lightPower;  //in lm
     private boolean bureauOrStorageSpace;  //TODO: Die Raumnutzung kann jederzeit getauscht werden; Objekt Raumnutzung??
     private Usage usage;
+    private float storageSpace;
 
     //TODO: Wechselnde Verwendung??
     // Bei der Nutzung als Büroraum wird die Anzahl der Arbeitsplätze als ganze Zahl gespeichert. Bei der Nutzung
