@@ -9,34 +9,32 @@ class Room {
     private String name;
     private float length;  //in m
     private float width;   //in m
+    private boolean hasWindow;
     private float windowArea;  //in m2 //TODO: subtype of Room- room with window and room without window??
     private int lightPower;  //in lm
-    private boolean bureauOrStorageSpace;  //TODO: Die Raumnutzung kann jederzeit getauscht werden; Objekt Raumnutzung??
-    private Usage usage;
-    private float storageSpace;
+    private RoomUsage usage;
 
-    //TODO: Wechselnde Verwendung??
-    // Bei der Nutzung als Büroraum wird die Anzahl der Arbeitsplätze als ganze Zahl gespeichert. Bei der Nutzung
-    // als Lagerraum wird das Lagervolumen in m3 als Gleitkommazahl gespeichert.
     //Erzeugen eines fensterlosen Raums mit Name, Länge, Breite und Lichtstärke
-    public Room(String name, float length, float width, int lightPower) {
+    public Room(String name, float length, float width, int lightPower, RoomUsage usage) {
         this.name = name;
         this.length = length;
         this.width = width;
+        this.hasWindow = false;
         this.lightPower = lightPower;
-        //TODO: usable, workplaces, storageSpace?
+        this.usage = usage;
     }
     //Erzeugen eines Raums mit Fenstern mit Name, Länge, Breite und Fensterfläche
-    public Room(String name, float length, float width, float windowArea) {
+    public Room(String name, float length, float width, float windowArea, RoomUsage usage) {
         this.name = name;
         this.length = length;
         this.width = width;
+        this.hasWindow = true;
         this.windowArea = windowArea;
-        //TODO: usable, workplaces, storageSpace?
+        this.usage = usage;
     }
 
     //TODO: Ändern der Nutzungsart eines Raumes, wobei Informationen über frühere Nutzungen verloren gehen.
-    public void setUsage(Usage usage) {
+    public void setUsage(RoomUsage usage) {
         this.usage = usage;
     }
 
@@ -44,11 +42,19 @@ class Room {
         return name;
     }
 
-    public double getLength() {
-        return 0;
+    public float getLength() {
+        return length;
     }
-    public double getWidth() {
-        return 0;
+    public float getWidth() {
+        return width;
+    }
+
+    public boolean hasWindow() {
+        return hasWindow;
+    }
+
+    public RoomUsage getUsage() {
+        return usage;
     }
 
     /**
@@ -58,8 +64,12 @@ class Room {
      * - Der Raum muss ein Raum mit Fenstern sein.
      * @return
      */
-    public double getWindowArea() {
-        return 0;
+    public float getWindowArea() {
+        if(hasWindow) {
+            return windowArea;
+        } else {
+            throw new RuntimeException();
+        }
     }
 
     /**
@@ -69,8 +79,12 @@ class Room {
      * - Der Raum ist ein fensterloser Raum.
      * @return
      */
-    public double getLightPower() {
-        return 0;
+    public int getLightPower() {
+        if(!hasWindow) {
+            return lightPower;
+        } else {
+            throw new RuntimeException();
+        }
     }
 
     /**
@@ -78,10 +92,18 @@ class Room {
      *
      * Precondition:/ TODO: Client-controlled History-Constraint?
      * - Der Raum ist ein Büroraum.
+     *
+     * Postcondition:
+     * - Returned die Anzahl der Arbeitsplätze.
+     * - Wirft RuntimeException wenn Raum kein Büroraum ist (da Server sich bei nicht einhalten der preconition beliebig verhalten darf)
      * @return
      */
     public int getWorkPlaces() {
-        return usage.getWorkPlaces();
+        if(usage.getUsageType().equals("Office")) {
+            return ((OfficeRoomUsage) usage).getSeats();
+        } else {
+            throw new RuntimeException();
+        }
     }
 
     /**
@@ -89,10 +111,19 @@ class Room {
      *
      * Precondition:/ TODO: Client-controlled History-Constraint?
      * - Der Raum ist ein Lagerraum.
+     *
+     *
+     * Postcondition:
+     * - Returned das Volumen des Lagerraums.
+     * - Wirft RuntimeException wenn Raum kein Lagerraum ist (da Server sich bei nicht einhalten der preconition beliebig verhalten darf)
      * @return
      */
     public float getStorageSpace() {
-        return storageSpace;
+        if(usage.getUsageType().equals("Storage")) {
+            return ((StorageRoomUsage) usage).getVolume();
+        } else {
+            throw new RuntimeException();
+        }
     }
 
     //TODO: nicht explizit gefordert, aber erleichtert die Flächenberechnung später.

@@ -37,33 +37,14 @@ public abstract class UnforeseenEvent {
      * POSTCONDITION: The object will be initialized with the calculated increases in waste, cost, emissions,
      * and satisfaction decrease based on the event's strength
      *
-//     * @param eventStrength an integer representing the strength of the event.
+     * @param eventStrength an integer representing the strength of the event.
      *                      Higher values indicate more significant impacts on metrics.
      */
-//    public UnforeseenEvent(int eventStrength) {
-//
-//
-//        int baseWaste = 200;
-//        int baseCost = 1000;
-//        int baseSatisfactionDecrease = 5;
-//        int baseEmission = 150;
-//
-//        double wasteDeviation = baseWaste * 0.25 * (eventStrength + 1);
-//        double costDeviation = baseCost * 0.2 * (eventStrength + 1);
-//        double satisfactionDeviation = baseSatisfactionDecrease * 0.3 * (eventStrength + 1);
-//        double emissionDeviation = baseEmission * 0.3 * (eventStrength + 1);
-//
-//        this.wasteIncrease = statistics.calculateRandomNumberWithDeviation(baseWaste * (eventStrength + 1), wasteDeviation);
-//        this.costIncrease = statistics.calculateRandomNumberWithDeviation(baseCost * (eventStrength + 1), costDeviation);
-//        this.satisfactionDecrease = statistics.calculateRandomNumberWithDeviation(baseSatisfactionDecrease * (eventStrength + 1), satisfactionDeviation);
-//        this.emissionIncrease = statistics.calculateRandomNumberWithDeviation(baseEmission * (eventStrength + 1), emissionDeviation);
-//    }
 
     public UnforeseenEvent(int eventStrength) {
         this.eventStrength = eventStrength;
         calculateImpact();
     }
-
     protected abstract void calculateImpact();
     /**
      * Returns the decrease in satisfaction caused by the unforeseen event.
