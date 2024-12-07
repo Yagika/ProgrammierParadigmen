@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Verwaltet Informationen über Büroeinheiten mit Räumen und ermöglicht statistische Auswertungen über diese Büroeinheiten.
  * Invariant:
- * - Jede Büroeinheit hat eine eindeutige Nummer im Bürogebäude TODO: wo Eindeutigkeit sicherstellen?
+ * - Jede Büroeinheit hat eine eindeutige Nummer im Bürogebäude TODO: wo/wie Eindeutigkeit sicherstellen?
  * - Es muss mindestens ein Raum enthalten sein
  * @param <T>
  */
@@ -67,7 +67,7 @@ public class OfficeGen<T extends Room> {
         rooms.remove(room);
     }
 
-    public void updateRoomUsage(T room, Usage usage) {
+    public void updateRoomUsage(T room, RoomUsage usage) {
         room.setUsage(usage);
     }
 
