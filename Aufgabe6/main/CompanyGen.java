@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CompanyGen<T extends BuildingGen<?>> {
-    private String name;  // Name des Unternehmens
-    private List<T> buildings;  // Liste der Gebäude des Unternehmens
+    private final String name;  // Name des Betreibers
+    private List<T> buildings;  // Liste der Gebäude des Betreibers
 
     public CompanyGen(String name) {
         this.name = name;
