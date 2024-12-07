@@ -49,6 +49,14 @@ class Room {
         return width;
     }
 
+    public boolean hasWindow() {
+        return hasWindow;
+    }
+
+    public RoomUsage getUsage() {
+        return usage;
+    }
+
     /**
      * Auslesen der Fensterfläche eines Raumes.
      *
