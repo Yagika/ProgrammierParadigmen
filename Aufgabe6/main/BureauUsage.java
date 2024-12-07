@@ -11,4 +11,8 @@ public class BureauUsage implements Usage {
         return numberOfEmployees;
     }
 
+    @Override
+    public int getWorkPlaces() {
+        return 0;
+    }
 }
