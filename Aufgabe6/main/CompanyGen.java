@@ -12,6 +12,10 @@ public class CompanyGen<T extends BuildingGen<?>> {
         this.buildings = new ArrayList<>();
     }
 
+    public String getName() {
+        return name;
+    }
+
     // Methode zur Hinzufügung eines Gebäudes
     public void addBuilding(T building) {
         buildings.add(building);
@@ -25,7 +29,9 @@ public class CompanyGen<T extends BuildingGen<?>> {
     // Methode zur Anzeige aller Gebäude und ihrer Büroeinheiten
     public void displayAllBuildings() {
         for (T building : buildings) {
+            System.out.println("Building Name: " + building.getName());
             building.displayAllOffices();
         }
     }
+
 }

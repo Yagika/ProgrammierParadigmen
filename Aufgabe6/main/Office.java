@@ -1,14 +1,16 @@
 package main;
 
-class Office {
+import java.util.ArrayList;
+import java.util.List;
+
+public class Office {
     private int officeNumber;
     private double sideRoomArea;
-    private Room[] rooms;
-
+    private final List<Room> rooms;
     public Office(int officeNumber, double sideRoomArea) {
         this.officeNumber = officeNumber;
         this.sideRoomArea = sideRoomArea;
-        this.rooms = new Room[0];
+        this.rooms = new ArrayList<>();
     }
 
     public int getOfficeNumber() {
@@ -22,20 +24,153 @@ class Office {
         }
         return totalArea;
     }
+    public String getRooms(){
+        String rooms = "Rooms: ";
+        int i = 0;
+        for (Room room : this.rooms) {
+            if(i == this.rooms.size()-1){
+                rooms += room.getName();
+            }else{
+                rooms += (room.getName()+ ", ");
+            }
+        }
+        return rooms;
+    }
+
+    public double getSideRoomArea() {
+        return sideRoomArea;
+    }
 
     public void addRoom(Room room) {
-        Room[] newRooms = new Room[rooms.length + 1];
-        System.arraycopy(rooms, 0, newRooms, 0, rooms.length);
-        newRooms[rooms.length] = room;
-        rooms = newRooms;
+        rooms.add(room);
+    }
+    public void removeRoom(Room room) {
+        rooms.remove(room);
+    }
+    public void updateRoom(Room oldRoom, Room newRoom) {
+        for (int i = 0; i < rooms.size(); i++) {
+            if (rooms.get(i).equals(oldRoom)) {
+                rooms.set(i, newRoom);
+                return;
+            }
+        }
+        System.out.println("Room with name " + oldRoom.getName() + " not found.");
     }
 
     public double getAverageRoomArea() {
-        if (rooms.length == 0) return 0;
-        double totalArea = 0;
+        if (rooms.isEmpty()) return 0.0;
+
+        double totalArea = 0.0;
         for (Room room : rooms) {
             totalArea += room.getArea();
         }
-        return totalArea / rooms.length;
+        return totalArea / rooms.size();
+    }
+    public double averageRoomAreaWithWindows() {
+        double totalArea = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (room.hasWindow()) {
+                totalArea += room.getArea();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalArea / count;
+    }
+    public double averageRoomAreaWithoutWindows() {
+        double totalArea = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (!room.hasWindow()) {
+                totalArea += room.getArea();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalArea / count;
+    }
+    public double averageStorageVolume() {
+        double totalVolume = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (room.getUsage().equals("Storage")) {
+                totalVolume += room.getStorageSpace();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalVolume / count;
+    }
+
+    public double averageWorkplaces() {
+        int totalWorkplaces = 0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (room.getUsage().equals("Office")) {
+                totalWorkplaces += room.getWorkPlaces();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : (double) totalWorkplaces / count;
+    }
+
+    public double averageWindowToAreaRatio() {
+        double totalRatio = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (room.hasWindow()) {
+                totalRatio += room.getWindowArea() / room.getArea();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalRatio / count;
+    }
+    public double averageWindowToAreaRatioByUsage(String usageType) {
+        double totalRatio = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (room.hasWindow() && room.getUsage().equals(usageType)) {
+                totalRatio += room.getWindowArea() / room.getArea();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalRatio / count;
+    }
+
+    public double averageIlluminationWithoutWindows() {
+        double totalIllumination = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (!room.hasWindow()) {
+                totalIllumination += (double) room.getLightPower() / room.getArea();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalIllumination / count;
+    }
+    public double averageIlluminationWithoutWindowsByUsage(String usageType) {
+        double totalIllumination = 0.0;
+        int count = 0;
+
+        for (Room room : rooms) {
+            if (!room.hasWindow() && room.getUsage().equals(usageType)) {
+                totalIllumination += (double) room.getLightPower() / room.getArea();
+                count++;
+            }
+        }
+
+        return count == 0 ? 0.0 : totalIllumination / count;
     }
 }

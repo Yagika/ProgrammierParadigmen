@@ -1,6 +1,7 @@
 package main;
 
-public interface Usage {
+public interface Usage <T>{
 
-    int getWorkPlaces();
+    T getWorkPlaces();
+    String getName();
 }

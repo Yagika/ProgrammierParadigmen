@@ -1,6 +1,6 @@
 package main;
 
-public class OfficeRoomUsage implements RoomUsage {
+public class OfficeRoomUsage implements RoomUsage<Integer> {
     private final int seats;
 
     public OfficeRoomUsage(int seats) {
@@ -13,7 +13,9 @@ public class OfficeRoomUsage implements RoomUsage {
         return "Office";
     }
 
-    public int getSeats() {
+    @Override
+    public Integer getSize() {
         return seats;
     }
+
 }

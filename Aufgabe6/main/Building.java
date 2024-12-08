@@ -1,12 +1,16 @@
 package main;
 
-class Building {
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class Building {
     private String buildingName;
-    private Office[] offices;
+    private List<Office> offices;
 
     public Building(String name) {
         this.buildingName = name;
-        this.offices = new Office[0];
+        this.offices = new ArrayList<>();
     }
 
     public String getBuildingName() {
@@ -14,17 +18,23 @@ class Building {
     }
 
     public void addOffice(Office office) {
-        Office[] newOffices = new Office[offices.length + 1];
-        System.arraycopy(offices, 0, newOffices, 0, offices.length);
-        newOffices[offices.length] = office;
-        offices = newOffices;
+        offices.add(office);
     }
 
     public void displayOffices() {
+        System.out.println("All offices of the building: " + buildingName);
         for (Office office : offices) {
-            System.out.println("Office Number: " + office.getOfficeNumber());
+            System.out.println("\nOffice Number: " + office.getOfficeNumber());
             System.out.println("Total Area: " + office.getTotalArea());
             System.out.println("Average Room Area: " + office.getAverageRoomArea());
+        }
+    }
+
+    public void deleteOffice(Office office) {
+        if(offices.contains(office)){
+            offices.remove(office);
+        }else{
+            System.out.println("Office not found.");
         }
     }
 }

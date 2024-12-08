@@ -5,7 +5,7 @@ package main;
  * - Jeder Raum hat einen eindeutigen Namen (im Gebäude).
  * - TODO Ein Raum ist entweder ein Raum mit Fenster oder ein Raum ohne Fenster.
  */
-class Room {
+public class Room {
     private String name;
     private float length;  //in m
     private float width;   //in m
@@ -53,8 +53,8 @@ class Room {
         return hasWindow;
     }
 
-    public RoomUsage getUsage() {
-        return usage;
+    public String getUsage() {
+        return usage.getUsageType();
     }
 
     /**
@@ -100,7 +100,7 @@ class Room {
      */
     public int getWorkPlaces() {
         if(usage.getUsageType().equals("Office")) {
-            return ((OfficeRoomUsage) usage).getSeats();
+            return ((OfficeRoomUsage) usage).getSize();
         } else {
             throw new RuntimeException();
         }
@@ -120,7 +120,7 @@ class Room {
      */
     public float getStorageSpace() {
         if(usage.getUsageType().equals("Storage")) {
-            return ((StorageRoomUsage) usage).getVolume();
+            return ((StorageRoomUsage) usage).getSize();
         } else {
             throw new RuntimeException();
         }

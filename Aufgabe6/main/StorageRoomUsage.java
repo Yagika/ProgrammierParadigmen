@@ -1,6 +1,6 @@
 package main;
 
-public class StorageRoomUsage implements RoomUsage {
+public class StorageRoomUsage implements RoomUsage<Float> {
     private final float volume;
 
     public StorageRoomUsage(float volume) {
@@ -13,7 +13,9 @@ public class StorageRoomUsage implements RoomUsage {
         return "Storage";
     }
 
-    public float getVolume() {
+    @Override
+    public Float getSize() {
         return volume;
     }
+
 }

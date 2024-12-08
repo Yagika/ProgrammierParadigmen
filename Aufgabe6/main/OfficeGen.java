@@ -26,13 +26,12 @@ public class OfficeGen<T extends Room> {
      * - T room muss ein nutzbarer Raum sein
      * - T darf nicht null sein.
      * @param officeNumber
-     * @param room
      */
-    public OfficeGen(int officeNumber, double auxiliaryArea, T room) {
+    public OfficeGen(int officeNumber, double auxiliaryArea) {
         this.officeNumber = officeNumber;
         this.auxiliaryArea = auxiliaryArea;
         this.rooms = new ArrayList<>();
-        rooms.add(room);
+
     }
 
 
@@ -70,6 +69,15 @@ public class OfficeGen<T extends Room> {
     public void updateRoomUsage(T room, RoomUsage usage) {
         room.setUsage(usage);
     }
+    public void updateRoom(T oldRoom, T newRoom) {
+        for (int i = 0; i < rooms.size(); i++) {
+            if (rooms.get(i).equals(oldRoom)) {
+                rooms.set(i, newRoom);
+                return;
+            }
+        }
+        System.out.println("Room with name " + oldRoom.getName() + " not found.");
+    }
 
     /**
      * Gibt die durchschnittliche Fläche aller Räume (ohne Nebenräume) einer Büroeinheit zurück.
@@ -79,7 +87,7 @@ public class OfficeGen<T extends Room> {
         float bureauArea = 0;
         int bureauCounter = 0;
         for (T room : rooms) {
-            if(room.getWorkPlaces()> 0) {
+            if(room.getUsage().equals("Office") && room.getWorkPlaces()> 0) {
                 bureauArea += room.getArea();
                 bureauCounter++;
             }
@@ -91,7 +99,7 @@ public class OfficeGen<T extends Room> {
         float windowedRoomArea = 0;
         int windowedRoomCounter = 0;
         for (T room : rooms) {
-            if(room.hasWindow() && room.getUsage().getUsageType().equals("Office")) {
+            if(room.hasWindow() && room.getUsage().equals("Office")) {
                 windowedRoomArea += room.getArea();
                 windowedRoomCounter++;
             }
@@ -103,7 +111,7 @@ public class OfficeGen<T extends Room> {
         float windowlessRoomArea = 0;
         int windowlessRoomCounter = 0;
         for (T room : rooms) {
-            if(!room.hasWindow() && room.getUsage().getUsageType().equals("Office")) {
+            if(!room.hasWindow() && room.getUsage().equals("Office")) {
                 windowlessRoomArea += room.getArea();
                 windowlessRoomCounter++;
             }
@@ -115,7 +123,7 @@ public class OfficeGen<T extends Room> {
         float storageRoomVolume = 0;
         int storageRoomCounter = 0;
         for (T room : rooms) {
-            if(room.getUsage().getUsageType().equals("Storage")) {
+            if(room.getUsage().equals("Storage")) {
                 storageRoomVolume += room.getStorageSpace();
                 storageRoomCounter++;
             }
@@ -127,7 +135,7 @@ public class OfficeGen<T extends Room> {
         float seatsPerBureauRoom = 0;
         int bureauRoomCounter = 0;
         for (T room : rooms) {
-            if(room.getUsage().getUsageType().equals("Office")) {
+            if(room.getUsage().equals("Office")) {
                 seatsPerBureauRoom += room.getWorkPlaces();
                 bureauRoomCounter++;
             }
@@ -147,29 +155,29 @@ public class OfficeGen<T extends Room> {
         return windowToRoomRatio / windowedRoomCounter;
     }
 
-    public float WindowToRoomRatioBureaus() {
-        float windowToRoomRatio = 0;
-        int windowedRoomCounter = 0;
-        for (T room : rooms) {
-            if(room.hasWindow() && room.getUsage().getUsageType().equals("Office")) {
-                windowToRoomRatio += (float) (room.getWindowArea() / room.getArea());
-                windowedRoomCounter++;
-            }
-        }
-        return windowToRoomRatio / windowedRoomCounter;
-    }
-
-    public float WindowToRoomRatioStorage() {
-        float windowToRoomRatio = 0;
-        int windowedRoomCounter = 0;
-        for (T room : rooms) {
-            if(room.hasWindow() && room.getUsage().getUsageType().equals("Storage")) {
-                windowToRoomRatio += (float) (room.getWindowArea() / room.getArea());
-                windowedRoomCounter++;
-            }
-        }
-        return windowToRoomRatio / windowedRoomCounter;
-    }
+//    public float WindowToRoomRatioBureaus() {
+//        float windowToRoomRatio = 0;
+//        int windowedRoomCounter = 0;
+//        for (T room : rooms) {
+//            if(room.hasWindow() && room.getUsage().equals("Office")) {
+//                windowToRoomRatio += (float) (room.getWindowArea() / room.getArea());
+//                windowedRoomCounter++;
+//            }
+//        }
+//        return windowToRoomRatio / windowedRoomCounter;
+//    }
+//
+//    public float WindowToRoomRatioStorage() {
+//        float windowToRoomRatio = 0;
+//        int windowedRoomCounter = 0;
+//        for (T room : rooms) {
+//            if(room.hasWindow() && room.getUsage().equals("Storage")) {
+//                windowToRoomRatio += (float) (room.getWindowArea() / room.getArea());
+//                windowedRoomCounter++;
+//            }
+//        }
+//        return windowToRoomRatio / windowedRoomCounter;
+//    }
 
     public float LightToRoomRatio() {
         float lightToRoomRatio = 0;
@@ -187,7 +195,7 @@ public class OfficeGen<T extends Room> {
         float lightToRoomRatio = 0;
         int lightRoomCounter = 0;
         for (T room : rooms) {
-            if(!room.hasWindow() && room.getUsage().getUsageType().equals("Office")) {
+            if(!room.hasWindow() && room.getUsage().equals("Office")) {
                 lightToRoomRatio += (float) (room.getLightPower() / room.getArea());
                 lightRoomCounter++;
             }
@@ -199,11 +207,23 @@ public class OfficeGen<T extends Room> {
         float lightToRoomRatio = 0;
         int lightRoomCounter = 0;
         for (T room : rooms) {
-            if(!room.hasWindow() && room.getUsage().getUsageType().equals("Storage")) {
+            if(!room.hasWindow() && room.getUsage().equals("Storage")) {
                 lightToRoomRatio += (float) (room.getLightPower() / room.getArea());
                 lightRoomCounter++;
             }
         }
         return lightToRoomRatio / lightRoomCounter;
+    }
+    public String getRooms(){
+        String rooms = "Rooms: ";
+        int i = 0;
+        for (Room room : this.rooms) {
+            if(i == this.rooms.size()-1){
+                rooms += room.getName();
+            }else{
+                rooms += (room.getName()+ ", ");
+            }
+        }
+        return rooms;
     }
 }

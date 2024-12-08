@@ -18,10 +18,14 @@ public class BuildingGen<T extends OfficeGen<?>> {
      * - Ein Bürogebäude enthält eine oder mehrere Büroeinheiten
      * - T officeGen darf nicht null sein.
      * @param name
-     * @param officeGen
      */
-    public BuildingGen(String name, T officeGen) {
+    public BuildingGen(String name) {
+        offices = new ArrayList<>();
         this.name = name;
+    }
+
+    public String getName() {
+        return name;
     }
 
     // Methode zum Hinzufügen einer Büroeinheit
@@ -37,10 +41,12 @@ public class BuildingGen<T extends OfficeGen<?>> {
     //TODO: Container entfernen
     //Methode zur Anzeige aller Büroeinheiten und ihrer Informationen
     public void displayAllOffices() {
+        System.out.println("All offices of the building: " + name);
         for (T office : offices) {
-            System.out.println("Gesamtfläche: " + office.getTotalArea());
-            //TODO: ALLE Informationen der Büroeinheiten anzeigen.
-            // Weitere Informationen je Büroeinheit
+            System.out.println("\nOffice Number: " + office.getOfficeNumber());
+            System.out.println("Total Area: " + office.getTotalArea());
+            System.out.println("Average Room Area: " + office.averageBureauArea());
         }
     }
+
 }
