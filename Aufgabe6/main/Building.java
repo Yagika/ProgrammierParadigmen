@@ -70,13 +70,22 @@ public class Building {
      * - Das Büro wird aus der Liste der Büros des Gebäudes entfernt.
      * - Falls das Büro nicht gefunden wird, wird eine Fehlermeldung ausgegeben.
      *
-     * @param office: Das Büro, das aus dem Gebäude entfernt werden soll.
+     * @param officeNumber: Die Nummer des Büros, das aus dem Gebäude entfernt werden soll.
      */
-    public void deleteOffice(Office office) {
-        if (offices.contains(office)) {
-            offices.remove(office);
+    public void deleteOffice(int officeNumber) {
+        Office officeToDelete = null;
+        for (Office office : offices) {
+            if (office.getOfficeNumber() == officeNumber) {
+                officeToDelete = office;
+                break;
+            }
+        }
+
+        if (officeToDelete != null) {
+            offices.remove(officeToDelete);
+            System.out.println("Office deleted with number: " + officeNumber);
         } else {
-            System.out.println("Office not found.");
+            System.out.println("Office not found with number: " + officeNumber);
         }
     }
 }

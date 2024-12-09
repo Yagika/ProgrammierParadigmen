@@ -119,10 +119,23 @@ public class Office {
      * Postconditions:
      * - Der angegebene Raum wird aus der Liste der Räume im Büro entfernt.
      *
-     * @param room: Der Raum, der entfernt werden soll.
+     * @param roomName: Der Name des Raums, der entfernt werden soll.
      */
-    public void removeRoom(Room room) {
-        rooms.remove(room);
+    public void removeRoom(String roomName) {
+        Room roomToRemove = null;
+        for (Room room : rooms) {
+            if (room.getName().equals(roomName)) {
+                roomToRemove = room;
+                break;
+            }
+        }
+
+        if (roomToRemove != null) {
+            rooms.remove(roomToRemove);
+            System.out.println("Room removed: " + roomName);
+        } else {
+            System.out.println("Room with name " + roomName + " not found.");
+        }
     }
 
     /**
@@ -136,18 +149,22 @@ public class Office {
      * - Der alte Raum wird durch den neuen Raum in der Liste der Räume ersetzt.
      * - Wenn der alte Raum nicht gefunden wird, wird eine Fehlermeldung ausgegeben.
      *
-     * @param oldRoom: Der alte Raum, der ersetzt werden soll.
+     * @param oldRoomName: Der Name des alten Raum, der ersetzt werden soll.
      * @param newRoom: Der neue Raum, der hinzugefügt wird.
      */
-    public void updateRoom(Room oldRoom, Room newRoom) {
+    public void updateRoom(String oldRoomName, Room newRoom) {
         for (int i = 0; i < rooms.size(); i++) {
-            if (rooms.get(i).equals(oldRoom)) {
+            if (rooms.get(i).getName().equals(oldRoomName)) {
                 rooms.set(i, newRoom);
+                System.out.println("Room updated: " + oldRoomName);
                 return;
             }
         }
-        System.out.println("Room with name " + oldRoom.getName() + " not found.");
+
+        System.out.println("Room with name " + oldRoomName + " not found.");
     }
+
+
 
     /**
      * Berechnet die durchschnittliche Fläche der Räume im Büro.
