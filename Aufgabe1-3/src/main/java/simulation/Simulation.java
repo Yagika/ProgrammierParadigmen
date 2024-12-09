@@ -42,7 +42,6 @@ public class Simulation {
      * STYLE: PARALLEL PROGRAMMING, because it uses parallel streams to run multiple simulation threads concurrently.
      */
     public void runSimulation(Scenario scenario, int simulationRuns) {
-        scenario.initiate();
         System.out.println("----------------------------");
         System.out.println("Simulating " + scenario.getName());
         //ScenarioResults[] results = new ScenarioResults[simulationRuns]; TODO remove
