@@ -101,7 +101,7 @@ public class Test {
         System.out.println("office rooms: " + office.getRooms());
         System.out.println("officeGen rooms: " + officeGen.getRooms());
         officeGen.removeRoom(room1);
-        office.removeRoom(room2);
+        office.removeRoom(room2.getName());
         System.out.println("office rooms: " + office.getRooms());
         System.out.println("officeGen rooms: " + officeGen.getRooms());
 
@@ -111,7 +111,7 @@ public class Test {
         System.out.println("Update Rooms");
         Room room3 = new Room("Updated Room", 7, 7, 7, officeUsage);
         officeGen.updateRoom(room2, room3);
-        office.updateRoom(room1, room3);
+        office.updateRoom(room1.getName(), room3);
         System.out.println("Office rooms " + office.getRooms());
         System.out.println("OfficeGen rooms " + officeGen.getRooms());
 
@@ -190,7 +190,7 @@ public class Test {
 //      Entfernen von Büroeinheiten eines Gebäude.
         System.out.println("-------------------------------------------------");
         System.out.println("Add Offices");
-        building.deleteOffice(office);
+        building.deleteOffice(office.getOfficeNumber());
         buildingGen.removeOffice(officeGen);
         System.out.println("added offices");
 

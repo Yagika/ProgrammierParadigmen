@@ -30,11 +30,20 @@ public class Building {
         }
     }
 
-    public void deleteOffice(Office office) {
-        if(offices.contains(office)){
-            offices.remove(office);
-        }else{
-            System.out.println("Office not found.");
+    public void deleteOffice(int officeNumber) {
+        Office officeToDelete = null;
+        for (Office office : offices) {
+            if (office.getOfficeNumber() == officeNumber) {
+                officeToDelete = office;
+                break;
+            }
+        }
+
+        if (officeToDelete != null) {
+            offices.remove(officeToDelete);
+            System.out.println("Office deleted with number: " + officeNumber);
+        } else {
+            System.out.println("Office not found with number: " + officeNumber);
         }
     }
 }

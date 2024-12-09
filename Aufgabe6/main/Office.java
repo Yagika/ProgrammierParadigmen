@@ -44,17 +44,32 @@ public class Office {
     public void addRoom(Room room) {
         rooms.add(room);
     }
-    public void removeRoom(Room room) {
-        rooms.remove(room);
+    public void removeRoom(String roomName) {
+        Room roomToRemove = null;
+        for (Room room : rooms) {
+            if (room.getName().equals(roomName)) {
+                roomToRemove = room;
+                break;
+            }
+        }
+
+        if (roomToRemove != null) {
+            rooms.remove(roomToRemove);
+            System.out.println("Room removed: " + roomName);
+        } else {
+            System.out.println("Room with name " + roomName + " not found.");
+        }
     }
-    public void updateRoom(Room oldRoom, Room newRoom) {
+    public void updateRoom(String oldRoomName, Room newRoom) {
         for (int i = 0; i < rooms.size(); i++) {
-            if (rooms.get(i).equals(oldRoom)) {
+            if (rooms.get(i).getName().equals(oldRoomName)) {
                 rooms.set(i, newRoom);
+                System.out.println("Room updated: " + oldRoomName);
                 return;
             }
         }
-        System.out.println("Room with name " + oldRoom.getName() + " not found.");
+
+        System.out.println("Room with name " + oldRoomName + " not found.");
     }
 
     public double getAverageRoomArea() {
