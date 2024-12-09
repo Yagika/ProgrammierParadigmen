@@ -3,10 +3,10 @@ import main.*;
  * Aufgabenaufteilung:
  * Container ohne Generizität richtig und wiederverwendbar implementiert, Typumwandlungen korrekt: Larissa
  * Container unter Verwendung von Generizität wiederverwendbar implementiert: Moritz
- * geforderte Funktionalität vorhanden:
+ * geforderte Funktionalität vorhanden: Larissa, Moritz
  * Lösung wie vorgeschrieben und sinnvoll getestet: Larissa
  * Zusicherungen richtig und sinnvoll eingesetzt: Yana
- * Sichtbarkeit auf kleinstmögliche Bereiche beschränkt:
+ * Sichtbarkeit auf kleinstmögliche Bereiche beschränkt: Larissa, Moritz
  */
 //TODO: rename to Test.java
 public class Test {
