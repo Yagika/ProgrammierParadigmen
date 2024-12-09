@@ -8,7 +8,6 @@ import main.*;
  * Zusicherungen richtig und sinnvoll eingesetzt: Yana
  * Sichtbarkeit auf kleinstmögliche Bereiche beschränkt: Larissa, Moritz
  */
-//TODO: rename to Test.java
 public class Test {
     public static void main(String[] args) {
         System.out.println("-------------------------------------------------");

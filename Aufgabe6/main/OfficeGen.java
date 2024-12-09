@@ -1,5 +1,4 @@
 package main;
-//TODO: Container entfernen.
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,7 +6,7 @@ import java.util.List;
 /**
  * Verwaltet Informationen über Büroeinheiten mit Räumen und ermöglicht statistische Auswertungen über diese Büroeinheiten.
  * Invariant:
- * - Jede Büroeinheit hat eine eindeutige Nummer im Bürogebäude TODO: wo/wie Eindeutigkeit sicherstellen?
+ * - Jede Büroeinheit hat eine eindeutige Nummer im Bürogebäude
  * - Es muss mindestens ein Raum enthalten sein
  *
  * @param <T> Raumtyp, der von Room abgeleitet ist
@@ -42,7 +41,6 @@ public class OfficeGen<T extends Room> {
     }
 
     public double getAuxiliaryArea() {
-        //TODO: auxiliaryArea updaten/neu berechnen?
         return auxiliaryArea;
     }
 
