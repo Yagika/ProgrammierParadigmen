@@ -6,6 +6,7 @@ import src.main.java.scenarios.BuildScenario;
 import src.main.java.scenarios.DynamicScenario;
 import src.main.java.material.model.Material;
 import src.main.java.material.repository.MaterialRepository;
+import src.main.java.scenarios.Parameters;
 
 import java.util.Map;
 
@@ -30,15 +31,15 @@ public class BuildScenarioTest {
         DynamicScenario ecologicalScenario = (DynamicScenario) scenarioBuilder.createScenario("Ecological-Scenario");
 
         assertEquals("Ecological-Scenario", ecologicalScenario.getName());
-        Map<String, Integer> params = ecologicalScenario.getParameters();
+        Parameters params = ecologicalScenario.getParameters();
 
-        assertNotNull(params.get("renovationCosts"));
-        assertNotNull(params.get("renovationEmissions"));
-        assertNotNull(params.get("operatingCosts"));
-        assertNotNull(params.get("operatingEmissions"));
-        assertNotNull(params.get("demolitionCosts"));
-        assertNotNull(params.get("demolitionEmissions"));
-        assertNotNull(params.get("initialResidentSatisfaction"));
+        assertNotEquals(0,params.getRenovationCosts());
+        assertNotEquals(0,params.getRenovationEmissions());
+        assertNotEquals(0,params.getOperatingCosts());
+        assertNotEquals(0,params.getOperatingEmissions());
+        assertNotEquals(0,params.getDemolitionCosts());
+        assertNotEquals(0,params.getDemolitionEmissions());
+        assertNotEquals(0,params.getInitialResidentSatisfaction());
     }
 
     /**
@@ -49,15 +50,15 @@ public class BuildScenarioTest {
         DynamicScenario highQualityScenario = (DynamicScenario) scenarioBuilder.createScenario("High-Quality-Scenario");
 
         assertEquals("High-Quality-Scenario", highQualityScenario.getName());
-        Map<String, Integer> params = highQualityScenario.getParameters();
+        Parameters params = highQualityScenario.getParameters();
 
-        assertNotNull(params.get("renovationCosts"));
-        assertNotNull(params.get("renovationEmissions"));
-        assertNotNull(params.get("operatingCosts"));
-        assertNotNull(params.get("operatingEmissions"));
-        assertNotNull(params.get("demolitionCosts"));
-        assertNotNull(params.get("demolitionEmissions"));
-        assertNotNull(params.get("initialResidentSatisfaction"));
+        assertNotEquals(0,params.getRenovationCosts());
+        assertNotEquals(0,params.getRenovationEmissions());
+        assertNotEquals(0,params.getOperatingCosts());
+        assertNotEquals(0,params.getOperatingEmissions());
+        assertNotEquals(0,params.getDemolitionCosts());
+        assertNotEquals(0,params.getDemolitionEmissions());
+        assertNotEquals(0,params.getInitialResidentSatisfaction());
     }
 
     /**
@@ -68,15 +69,15 @@ public class BuildScenarioTest {
         DynamicScenario minimalScenario = (DynamicScenario) scenarioBuilder.createScenario("Minimal-Scenario");
 
         assertEquals("Minimal-Scenario", minimalScenario.getName());
-        Map<String, Integer> params = minimalScenario.getParameters();
+        Parameters params = minimalScenario.getParameters();
 
-        assertNotNull(params.get("renovationCosts"));
-        assertNotNull(params.get("renovationEmissions"));
-        assertNotNull(params.get("operatingCosts"));
-        assertNotNull(params.get("operatingEmissions"));
-        assertNotNull(params.get("demolitionCosts"));
-        assertNotNull(params.get("demolitionEmissions"));
-        assertNotNull(params.get("initialResidentSatisfaction"));
+        assertNotEquals(0,params.getRenovationCosts());
+        assertNotEquals(0,params.getRenovationEmissions());
+        assertNotEquals(0,params.getOperatingCosts());
+        assertNotEquals(0,params.getOperatingEmissions());
+        assertNotEquals(0,params.getDemolitionCosts());
+        assertNotEquals(0,params.getDemolitionEmissions());
+        assertNotEquals(0,params.getInitialResidentSatisfaction());
     }
 
     /**

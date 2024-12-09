@@ -6,6 +6,7 @@ import src.main.java.material.model.Material;
 import src.main.java.material.model.MaterialClass;
 import src.main.java.material.repository.MaterialRepository;
 import src.main.java.scenarios.DynamicScenario;
+import src.main.java.scenarios.Parameters;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DynamicScenarioTest {
 
     private DynamicScenario dynamicScenario;
-    private Map<String, Integer> parameters;
+    private Parameters parameters;
     private Map<Material, Double> buildPlan;
 
     /**
@@ -25,24 +26,27 @@ public class DynamicScenarioTest {
     @Before
     public void setUp() {
         // Initializing parameters with test values
-        parameters = new HashMap<>();
-        parameters.put("constructionCosts", 2000);
-        parameters.put("constructionEmissions", 100);
-        parameters.put("renovationCosts", 1500);
-        parameters.put("renovationEmissions", 50);
-        parameters.put("renovationWaste", 200);
-        parameters.put("operatingEmissions", 300);
-        parameters.put("operatingCosts", 150);
-        parameters.put("lifetime", 50);
-        parameters.put("demolitionCosts", 1000);
-        parameters.put("demolitionEmissions", 200);
-        parameters.put("demolitionWaste", 300);
-        parameters.put("initialResidentSatisfaction", 75);
-        parameters.put("averageSatisfactionDeclinePerYear", 2);
-        parameters.put("satisfactionIncrease", 5);
-        parameters.put("renovationCycle", 10);
-        parameters.put("renovationStdDev", 2);
-        parameters.put("numberOfResidents", 5);
+        parameters = new Parameters(
+                5,
+                2000,
+                100,
+                1500,
+                50,
+                200,
+                300,
+                150,
+                1000,
+                200,
+                300
+        );
+
+       parameters.setLifetime(50);
+       parameters.setInitialResidentSatisfaction(75);
+       parameters.setAverageSatisfactionDeclinePerYear(2);
+       parameters.setSatisfactionIncrease(5);
+       parameters.setRenovationCycle(10);
+       parameters.setRenovationStdDev(2);
+
 
         // Initializing buildPlan with materials and quantities
         MaterialRepository materialRepository = new MaterialRepository();
@@ -71,7 +75,6 @@ public class DynamicScenarioTest {
      */
     @Test
     public void testInitiate() {
-        dynamicScenario.initiate();
         assertEquals(10000, dynamicScenario.getConstructionCosts());
         assertEquals(500, dynamicScenario.getConstructionEmissions());
         assertEquals(7500, dynamicScenario.getRenovationCosts());
@@ -91,24 +94,14 @@ public class DynamicScenarioTest {
         assertEquals(5, dynamicScenario.getNumberOfResidents());
     }
 
-    /**
-     * Tests if the scenario correctly uses default values for missing parameters.
-     */
-    @Test
-    public void testInitiateWithDefaultValues() {
-        parameters.remove("numberOfResidents");
-        dynamicScenario = new DynamicScenario("Default Scenario", parameters, buildPlan);
-        dynamicScenario.initiate();
-        assertEquals(50, dynamicScenario.getNumberOfResidents()); // Default value when numberOfResidents is missing
-    }
+
 
     /**
      * Tests if the renovation emissions are calculated correctly based on buildPlan and parameters.
      */
     @Test
     public void testRenovationEmissionsCalculation() {
-        dynamicScenario.initiate();
-        int expectedRenovationEmissions = (int) (parameters.get("renovationEmissions") * parameters.get("numberOfResidents"));
+        int expectedRenovationEmissions = (int) (parameters.getRenovationEmissions());
         assertEquals(expectedRenovationEmissions, dynamicScenario.getRenovationEmissions());
     }
 }

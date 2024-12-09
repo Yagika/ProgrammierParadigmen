@@ -46,43 +46,43 @@ public class BuildScenario {
      * @throws IllegalArgumentException if an unknown scenario type is provided.
      */
     public Scenario createScenario(String name) {
-        Map<String, Integer> parameters = new HashMap<>();
+        Parameters parameters;
         Map<Material, Double> buildPlan = new HashMap<>();
         switch (name) {
             //Build Ecological-Scenario
             case "Ecological-Scenario":
                 buildPlan = computeMaterialListForEcological();
                 parameters = computeKeyNumbers(buildPlan);
-                parameters.put("lifetime", statistics.calculateRandomNumberWithDeviation(50, 5));
-                parameters.put("renovationCycle", 20);
-                parameters.put("renovationStdDev", 5);
-                parameters.put("satisfactionIncrease", statistics.calculateRandomNumberWithDeviation(20, 4));
-                parameters.put("initialResidentSatisfaction", statistics.calculateRandomNumberWithDeviation(75, 5));
-                parameters.put("averageSatisfactionDeclinePerYear", statistics.calculateRandomNumberWithDeviation(2, 1));
+                parameters.setLifetime(statistics.calculateRandomNumberWithDeviation(50, 5));
+                parameters.setRenovationCycle(20);
+                parameters.setRenovationStdDev(5);
+                parameters.setSatisfactionIncrease(statistics.calculateRandomNumberWithDeviation(20, 4));
+                parameters.setInitialResidentSatisfaction(statistics.calculateRandomNumberWithDeviation(75, 5));
+                parameters.setAverageSatisfactionDeclinePerYear(statistics.calculateRandomNumberWithDeviation(2, 1));
                 break;
 
             //Build High-Quality-Scenario
             case "High-Quality-Scenario":
                 buildPlan = computeMaterialListForHighQuality();
                 parameters = computeKeyNumbers(buildPlan);
-                parameters.put("satisfactionIncrease", statistics.calculateRandomNumberWithDeviation(25, 5));
-                parameters.put("initialResidentSatisfaction", statistics.calculateRandomNumberWithDeviation(85, 5));
-                parameters.put("averageSatisfactionDeclinePerYear", statistics.calculateRandomNumberWithDeviation(2, 1));
-                parameters.put("lifetime", statistics.calculateRandomNumberWithDeviation(100, 10));
-                parameters.put("renovationCycle", 25);
-                parameters.put("renovationStdDev", 8);
+                parameters.setSatisfactionIncrease(statistics.calculateRandomNumberWithDeviation(25, 5));
+                parameters.setInitialResidentSatisfaction(statistics.calculateRandomNumberWithDeviation(85, 5));
+                parameters.setAverageSatisfactionDeclinePerYear(statistics.calculateRandomNumberWithDeviation(2, 1));
+                parameters.setLifetime( statistics.calculateRandomNumberWithDeviation(100, 10));
+                parameters.setRenovationCycle(25);
+                parameters.setRenovationStdDev(8);
                 break;
 
             //Build Minimal-Scenario
             case "Minimal-Scenario":
                 buildPlan = computeMaterialListForMinimal();
                 parameters = computeKeyNumbers(buildPlan);
-                parameters.put("satisfactionIncrease", statistics.calculateRandomNumberWithDeviation(15, 3));
-                parameters.put("initialResidentSatisfaction", statistics.calculateRandomNumberWithDeviation(65, 5));
-                parameters.put("averageSatisfactionDeclinePerYear", statistics.calculateRandomNumberWithDeviation(3, 1));
-                parameters.put("lifetime", statistics.calculateRandomNumberWithDeviation(50, 5));
-                parameters.put("renovationCycle", 20);
-                parameters.put("renovationStdDev", 5);
+                parameters.setSatisfactionIncrease(statistics.calculateRandomNumberWithDeviation(15, 3));
+                parameters.setInitialResidentSatisfaction(statistics.calculateRandomNumberWithDeviation(65, 5));
+                parameters.setAverageSatisfactionDeclinePerYear(statistics.calculateRandomNumberWithDeviation(3, 1));
+                parameters.setLifetime( statistics.calculateRandomNumberWithDeviation(50, 5));
+                parameters.setRenovationCycle(20);
+                parameters.setRenovationStdDev(5);
                 break;
             // Throw an error for unknown scenarios.
             default:
@@ -174,22 +174,20 @@ public class BuildScenario {
      * @param buildPlan The build plan map containing materials and their quantities.
      * @return A map containing calculated parameters such as costs in euro, emissions in kg, and waste in kg.
      */
-    private static Map<String, Integer> computeKeyNumbers(Map<Material, Double> buildPlan) {
-        Map<String, Integer> parameters = new HashMap<>();
-        parameters.put("constructionCosts", computeConstructionCost(buildPlan));
-        parameters.put("constructionEmissions", computeConstructionEmissions(buildPlan));
-        parameters.put("renovationCosts", computeRenovationCosts(buildPlan));
-
-        parameters.put("renovationWaste", computeRenovationWaste(buildPlan));
-        parameters.put("operatingEmissions", statistics.calculateRandomNumberWithDeviation((int) (600 * computeInsulationFactor(buildPlan)), 50));
-        parameters.put("operatingCosts", statistics.calculateRandomNumberWithDeviation((int) (1500 * computeInsulationFactor(buildPlan)), 150));
-        //lifetime
-        parameters.put("demolitionCosts", computeDemolitionCosts(buildPlan));
-        parameters.put("demolitionEmissions", computeDemolitionEmissions(buildPlan));
-        parameters.put("demolitionWaste", computeDemolitionWaste(buildPlan));
-        parameters.put("renovationEmissions", computeRenovationEmissions(buildPlan));
-
-        return parameters;
+    private static Parameters computeKeyNumbers(Map<Material, Double> buildPlan) {
+        return new Parameters(
+                50,
+                computeConstructionCost(buildPlan),
+                computeConstructionEmissions(buildPlan),
+                computeRenovationCosts(buildPlan),
+                computeRenovationEmissions(buildPlan),
+                computeRenovationWaste(buildPlan),
+                statistics.calculateRandomNumberWithDeviation((int) (600 * computeInsulationFactor(buildPlan)), 50),
+                statistics.calculateRandomNumberWithDeviation((int) (1500 * computeInsulationFactor(buildPlan)), 150),
+                computeDemolitionCosts(buildPlan),
+                computeDemolitionEmissions(buildPlan),
+                computeDemolitionWaste(buildPlan)
+                );
     }
 
     /**

@@ -25,24 +25,7 @@ import java.util.Map;
 
 public class DynamicScenario extends Scenario {
     private String name;
-    private int numberOfResidents;
-    private int constructionCosts;
-    private int constructionEmissions;
-    private int renovationCosts;
-    private int renovationEmissions;
-    private int renovationWaste;
-    private int operatingEmissions;
-    private int operatingCosts;
-    private int lifetime;
-    private int demolitionCosts;
-    private int demolitionEmissions;
-    private int demolitionWaste;
-    private int initialResidentSatisfaction;
-    private int averageSatisfactionDeclinePerYear;
-    private int satisfactionIncrease;
-    private int renovationCycle;
-    private int renovationStdDev;
-    private Map<String, Integer> parameters;
+    private Parameters parameters;
 
     private ArchitecturalQuality architecturalQuality;
     private Map<Material, Double> buildPlan;
@@ -59,41 +42,13 @@ public class DynamicScenario extends Scenario {
      * @param name       the name of the scenario
      * @param parameters the scenario parameters
      */
-    public DynamicScenario(String name, Map<String, Integer> parameters, Map<Material, Double> buildPlan) {
+    public DynamicScenario(String name, Parameters parameters, Map<Material, Double> buildPlan) {
         this.name = name;
         this.parameters = parameters;
         this.architecturalQuality = new ArchitecturalQuality();
         this.buildPlan = buildPlan;
-        initiate();
     }
 
-    /**
-     * Initializes all scenario values by computing each one based on parameters.
-     *
-     * PRECONDITION: the parameters map is initialized and contains valid values for all required keys.
-     * POSTCONDITION: Scenario attributes such as numberOfResidents, constructionCosts, renovationCosts, emissions, waste, satisfaction metrics,
-     *          and lifecycle parameters are set based on parameter values.
-     */
-    @Override
-    public void initiate() {
-        numberOfResidents = parameters.getOrDefault("numberOfResidents", 50);
-        constructionCosts = parameters.get("constructionCosts") * numberOfResidents;
-        constructionEmissions = parameters.get("constructionEmissions") * numberOfResidents;
-        renovationCosts = parameters.get("renovationCosts") * numberOfResidents;
-        renovationEmissions = parameters.get("renovationEmissions") * numberOfResidents;
-        renovationWaste = parameters.get("renovationWaste") * numberOfResidents;
-        operatingEmissions = parameters.get("operatingEmissions") * numberOfResidents;
-        operatingCosts = parameters.get("operatingCosts") * numberOfResidents;
-        demolitionCosts = parameters.get("demolitionCosts") * numberOfResidents;
-        demolitionWaste = parameters.get("demolitionWaste") * numberOfResidents;
-        demolitionEmissions = parameters.get("demolitionEmissions") * numberOfResidents;
-        initialResidentSatisfaction = parameters.get("initialResidentSatisfaction");
-        averageSatisfactionDeclinePerYear = parameters.get("averageSatisfactionDeclinePerYear");
-        satisfactionIncrease = parameters.get("satisfactionIncrease");
-        renovationCycle = parameters.get("renovationCycle");
-        renovationStdDev = parameters.get("renovationStdDev");
-        lifetime = parameters.get("lifetime");
-    }
 
     // Getters for various scenario attributes
 
@@ -119,7 +74,7 @@ public class DynamicScenario extends Scenario {
      * @return a Map containing the parameter names as keys and their corresponding integer values.
      */
 
-    public Map<String, Integer> getParameters() {
+    public Parameters getParameters() {
         return parameters;
     }
 
@@ -133,7 +88,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getConstructionCosts() {
-        return constructionCosts;
+        return parameters.getConstructionCosts();
     }
 
     /**
@@ -146,7 +101,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getConstructionEmissions() {
-        return constructionEmissions;
+        return parameters.getConstructionEmissions();
     }
 
     /**
@@ -159,7 +114,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getRenovationCosts() {
-        return renovationCosts;
+        return parameters.getRenovationCosts();
     }
 
     /**
@@ -172,7 +127,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getRenovationEmissions() {
-        return renovationEmissions;
+        return parameters.getRenovationEmissions();
     }
 
     /**
@@ -185,7 +140,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getRenovationWaste() {
-        return renovationWaste;
+        return parameters.getRenovationWaste();
     }
 
     /**
@@ -198,7 +153,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getOperatingEmissions() {
-        return operatingEmissions;
+        return parameters.getOperatingEmissions();
     }
 
     /**
@@ -211,7 +166,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getOperatingCosts() {
-        return operatingCosts;
+        return parameters.getOperatingCosts();
     }
 
     /**
@@ -224,7 +179,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getNumberOfResidents() {
-        return numberOfResidents;
+        return parameters.getNumberOfResidents();
     }
 
     /**
@@ -237,7 +192,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getLifetime() {
-        return lifetime;
+        return parameters.getLifetime();
     }
 
     /**
@@ -250,7 +205,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getDemolitionCosts() {
-        return demolitionCosts;
+        return parameters.getDemolitionCosts();
     }
 
     /**
@@ -263,7 +218,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getDemolitionEmissions() {
-        return demolitionEmissions;
+        return parameters.getDemolitionEmissions();
     }
 
     /**
@@ -276,7 +231,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getDemolitionWaste() {
-        return demolitionWaste;
+        return parameters.getDemolitionWaste();
     }
 
     /**
@@ -289,7 +244,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getInitialResidentSatisfaction() {
-        return initialResidentSatisfaction;
+        return parameters.getInitialResidentSatisfaction();
     }
 
     /**
@@ -302,7 +257,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getAverageSatisfactionDeclinePerYear() {
-        return averageSatisfactionDeclinePerYear;
+        return parameters.getAverageSatisfactionDeclinePerYear();
     }
 
     /**
@@ -315,7 +270,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getSatisfactionIncrease() {
-        return satisfactionIncrease;
+        return parameters.getSatisfactionIncrease();
     }
 
     /**
@@ -328,7 +283,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getRenovationCycle() {
-        return renovationCycle;
+        return parameters.getRenovationCycle();
     }
 
     /**
@@ -341,7 +296,7 @@ public class DynamicScenario extends Scenario {
      */
     @Override
     public int getRenovationStandardDeviation() {
-        return renovationStdDev;
+        return parameters.getRenovationStdDev();
     }
 
     /**

@@ -23,11 +23,6 @@ import java.util.Map;
  */
 public abstract class Scenario {
 
-    /**
-     * Initializes the scenario setup
-     */
-    public abstract void initiate();
-
     //Getter for computed information
 
     /**
@@ -38,7 +33,7 @@ public abstract class Scenario {
     /**
      * Returns the parameters of the scenario.
      */
-    public abstract Map<String, Integer> getParameters();
+    public abstract Parameters getParameters();
 
     /**
      * Returns computed total construction costs associated with the scenario
