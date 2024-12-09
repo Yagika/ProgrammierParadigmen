@@ -86,7 +86,7 @@ import test.java.unforeseenEvents.UnforeseenEventsStoreTest;
  * Minimal, Ecological, and High Quality, initializing the necessary
  * components and executing each scenario a specified number of times.
  */
-public class Test_1 {
+public class Test {
     public static void main(String[] args) {
         //Startet die Simulationen.
         int simulationen = 15;
