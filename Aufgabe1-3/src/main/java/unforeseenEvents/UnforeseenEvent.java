@@ -40,7 +40,6 @@ public abstract class UnforeseenEvent {
      * @param eventStrength an integer representing the strength of the event.
      *                      Higher values indicate more significant impacts on metrics.
      */
-
     public UnforeseenEvent(int eventStrength) {
         this.eventStrength = eventStrength;
         calculateImpact();

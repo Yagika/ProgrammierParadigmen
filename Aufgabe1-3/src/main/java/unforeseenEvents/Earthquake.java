@@ -1,10 +1,29 @@
 package src.main.java.unforeseenEvents;
 
+/**
+ * MAIN CLASS Author: Yana.
+ * <p>
+ * JAVA DOC Author: Yana.
+ * <p>
+ * STYLE: OBJECT-ORIENTED
+ * <p>
+ * The Earthquake class represents an earthquake event, extending the UnforeseenEvent class.It calculates the impact
+ * of an earthquake on key metrics: waste increase, cost increase, satisfaction decrease, and emissions.
+ */
 public class Earthquake extends UnforeseenEvent {
+    /**
+     * Constructor to create an Earthquake event.
+     *
+     * @param eventStrength the strength of the earthquake, which affects calculations.
+     */
     public Earthquake(int eventStrength) {
         super(eventStrength);
     }
 
+    /**
+     * The calculateImpact method computes the earthquake's impact on waste increase, cost, satisfaction decrease,
+     * and emissions using random deviations based on the event strength.
+     */
     @Override
     protected void calculateImpact() {
         int baseWaste = 500;

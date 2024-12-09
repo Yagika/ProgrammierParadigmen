@@ -1,10 +1,29 @@
 package src.main.java.unforeseenEvents;
 
+/**
+ * MAIN CLASS Author: Yana.
+ * <p>
+ * JAVA DOC Author: Yana.
+ * <p>
+ * STYLE: OBJECT-ORIENTED
+ * <p>
+ * The Hurricane class represents a hurricane event, extending the UnforeseenEvent class.
+ * It calculates the impact of a hurricane on key metrics: waste increase, cost increase, satisfaction decrease, and emissions.
+ */
 public class Hurricane extends UnforeseenEvent {
+    /**
+     * Constructor to create a Hurricane event.
+     *
+     * @param eventStrength the strength of the hurricane, which affects the impact calculations.
+     */
     public Hurricane(int eventStrength) {
         super(eventStrength);
     }
 
+    /**
+     * The calculateImpact method computes the hurricane's impact on waste increase, cost increase, satisfaction
+     * decrease, and emissions using random deviations based on the event strength.
+     */
     @Override
     protected void calculateImpact() {
         int baseWaste = 100;

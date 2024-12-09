@@ -1,10 +1,29 @@
 package src.main.java.unforeseenEvents;
 
+/**
+ * MAIN CLASS Author: Yana.
+ * <p>
+ * JAVA DOC Author: Yana.
+ * <p>
+ * STYLE: OBJECT-ORIENTED
+ * <p>
+ * The Flood class represents a flood event, extending the UnforeseenEvent class.
+ * It calculates the impact of a flood on key metrics: waste increase,cost increase, satisfaction decrease, and emissions.
+ */
 public class Flood extends UnforeseenEvent {
+    /**
+     * Constructor to create a Flood event.
+     *
+     * @param eventStrength the strength of the flood, which affects the impact calculations.
+     */
     public Flood(int eventStrength) {
         super(eventStrength);
     }
 
+    /**
+     * The calculateImpact method computes the flood's impact on waste increase, cost increase, satisfaction decrease,
+     * and emissions using random deviations based on the event strength.
+     */
     @Override
     protected void calculateImpact() {
         int baseWaste = 300;
