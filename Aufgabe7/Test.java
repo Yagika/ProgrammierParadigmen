@@ -80,7 +80,9 @@ public class Test {
         }
 
         ReflectionUtil.countGroupMemberData(classes, "Yana");
+        System.out.println("\n*********************************************************\n");
         ReflectionUtil.countGroupMemberData(classes, "Larissa");
+        System.out.println("\n*********************************************************\n");
         ReflectionUtil.countGroupMemberData(classes, "Moritz");
     }
 }
