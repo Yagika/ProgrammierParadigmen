@@ -2,45 +2,24 @@ package contextA;
 
 import contextB.Responsible;
 
-@Responsible(author = "Yana")
-public class Office {
-    private String heatingType;
-    private String size;
-    private HeatPump installedHeatPump;
+@Responsible(author = "Larissa")
+public interface Office {
 
-    public Office(String heatingType, String size) {
-        this.heatingType = heatingType;
-        this.size = size;
-        this.installedHeatPump = null;
-    }
+    String getHeatingType();
 
-    public String getHeatingType() {
-        return heatingType;
-    }
+    String getSize();
 
-    public String getSize() {
-        return size;
-    }
+    HeatPump getInstalledHeatPump();
 
-    public HeatPump getInstalledHeatPump() {
-        return installedHeatPump;
-    }
+    void installHeatPump(HeatPump pump);
 
-    public void installHeatPump(HeatPump pump) {
-        this.installedHeatPump = pump;
-    }
-
-    public void removeHeatPump() {
-        this.installedHeatPump = null;
-    }
+    void removeHeatPump();
 
     @Override
-    public String toString() {
-        return "Office{" +
-                "heatingType='" + heatingType + '\'' +
-                ", size='" + size + '\'' +
-                ", installedHeatPump=" + installedHeatPump +
-                '}';
-    }
+    String toString();
+
+    boolean accept(LowTemperaturePump heatPump);
+
+    boolean accept(HighTemperaturePump heatPump);
 }
 

@@ -38,6 +38,7 @@ public class OfficeManager {
         return null;
     }
 
+
     public void returnHeatPump(Office office) {
         HeatPump pump = office.getInstalledHeatPump();
         if (pump != null) {

@@ -25,12 +25,12 @@ public class Test {
         HeatPump highPump3 = new HighTemperaturePump(1300);
         HeatPump highPump4 = new HighTemperaturePump(700);
 
-        Office office1 = new Office("Fußboden", "klein");
-        Office office2 = new Office("Fußboden", "mittel");
-        Office office3 = new Office("Fußboden", "groß");
-        Office office4 = new Office("Rippenheizkörper", "klein");
-        Office office5 = new Office("Rippenheizkörper", "mittel");
-        Office office6 = new Office("Rippenheizkörper", "groß");
+        Office office1 = new FloorHeatingOffice("klein");
+        Office office2 = new FloorHeatingOffice( "mittel");
+        Office office3 = new FloorHeatingOffice("groß");
+        Office office4 = new RadiatorOffice("klein");
+        Office office5 = new RadiatorOffice("mittel");
+        Office office6 = new RadiatorOffice("groß");
 
 
         OfficeManager manager = new OfficeManager();
@@ -68,7 +68,9 @@ public class Test {
                 Office.class,
                 HeatPump.class,
                 LowTemperaturePump.class,
-                HighTemperaturePump.class
+                HighTemperaturePump.class,
+                FloorHeatingOffice.class,
+                RadiatorOffice.class
         };
 
         for (Class<?> clazz : classes) {

@@ -11,6 +11,6 @@ public class HighTemperaturePump extends HeatPump {
 
     @Override
     public boolean isCompatible(Office office) {
-        return office.getHeatingType().equals("Rippenheizkörper");
+        return office.accept(this);
     }
 }
