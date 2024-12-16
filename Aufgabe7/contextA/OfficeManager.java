@@ -38,7 +38,7 @@ public class OfficeManager {
         return null;
     }
 
-
+    @PostCondition("The heatPump is removed from the given office and added to the inventory")
     public void returnHeatPump(Office office) {
         HeatPump pump = office.getInstalledHeatPump();
         if (pump != null) {
@@ -47,6 +47,7 @@ public class OfficeManager {
         }
     }
 
+    @PostCondition("Prints the sum of the prices of the heat pumps in the inventory")
     public void priceAvailable() {
         double total = 0;
         for (HeatPump pump : inventory) {
@@ -55,6 +56,7 @@ public class OfficeManager {
         System.out.println("Total price of available heat pumps: " + total);
     }
 
+    @PostCondition("Prints the sum of the prices of the heat pumps installed in offices")
     public void priceInstalled() {
         double total = 0;
         for (Office office : offices) {
@@ -66,19 +68,21 @@ public class OfficeManager {
         System.out.println("Total price of installed heat pumps: " + total);
     }
 
-    @Invariant("Inventory list must never contain null elements")
+    @PostCondition("Prints all the information on all heatpumps in the inventory")
     public void showHeatPumps() {
         for (HeatPump pump : inventory) {
             System.out.println(pump);
         }
     }
-    @Invariant("Offices list must never contain null elements")
+    @PostCondition("Prints all offices of an office manager including information on the offices and its heatpumps")
     public void showOffices() {
         for (Office office : offices) {
             System.out.println(office);
         }
     }
 
+    @PreCondition("Office must not be null")
+    @PostCondition("Adds the given office to the list of offices")
     public void addOffice(Office office) {
         offices.add(office);
     }

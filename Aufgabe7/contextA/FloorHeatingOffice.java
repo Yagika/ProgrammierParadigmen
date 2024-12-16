@@ -1,10 +1,12 @@
 package contextA;
 
+import contextB.Invariant;
 import contextB.PostCondition;
 import contextB.PreCondition;
 import contextB.Responsible;
 
 @Responsible(author = "Moritz")
+@Invariant("FloorHeatingOffice accepts only LowTemperaturePumps")
 public class FloorHeatingOffice implements Office{
 
     private String size;
@@ -25,19 +27,19 @@ public class FloorHeatingOffice implements Office{
     }
 
     @PreCondition("Pump is not null")
-    @PostCondition("Pump should be set as installedHeatPump")
+    @PostCondition("The given Heatpump is installed in the office")
     public void installHeatPump(HeatPump pump) {
         this.installedHeatPump = pump;
     }
 
-    @PostCondition("Pump should be deleted")
+    @PostCondition("The HeatPump is deleted")
     public void removeHeatPump() {
         this.installedHeatPump = null;
     }
 
     @Override
     @PreCondition("installed HeatPump is not null and size is not empty")
-    @PostCondition("should return String with Office size, heatingType and installed HeatPump")
+    @PostCondition("returns a String with basic information on the office: size, heatingType and installed HeatPump")
     public String toString() {
         return "Office{" +
                 "heatingType='" + "Fußboden" + '\'' +
@@ -48,14 +50,14 @@ public class FloorHeatingOffice implements Office{
 
     @Override
     @PreCondition("HeatPump is not null")
-    @PostCondition("should return true")
+    @PostCondition("returns true")
     public boolean accept(LowTemperaturePump heatPump) {
         return true;
     }
 
     @Override
     @PreCondition("HeatPump is not null")
-    @PostCondition("should return false")
+    @PostCondition("returns false")
     public boolean accept(HighTemperaturePump heatPump) {
         return false;
     }
