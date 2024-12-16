@@ -4,7 +4,7 @@ import contextB.PostCondition;
 import contextB.PreCondition;
 import contextB.Responsible;
 
-@Responsible(author = "Larissa")
+@Responsible(author = "Moritz")
 public class FloorHeatingOffice implements Office{
 
     private String size;
@@ -14,10 +14,6 @@ public class FloorHeatingOffice implements Office{
     public FloorHeatingOffice(String size) {
         this.size = size;
         this.installedHeatPump = null;
-    }
-
-    public String getHeatingType() {
-        return "FloorHeating";
     }
 
     public String getSize() {

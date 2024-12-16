@@ -5,8 +5,6 @@ import contextB.Responsible;
 @Responsible(author = "Larissa")
 public interface Office {
 
-    String getHeatingType();
-
     String getSize();
 
     HeatPump getInstalledHeatPump();

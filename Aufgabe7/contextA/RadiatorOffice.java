@@ -15,10 +15,6 @@ public class RadiatorOffice  implements Office{
         this.installedHeatPump = null;
     }
 
-    public String getHeatingType() {
-        return "Rippenheizkörper";
-    }
-
     public String getSize() {
         return size;
     }
