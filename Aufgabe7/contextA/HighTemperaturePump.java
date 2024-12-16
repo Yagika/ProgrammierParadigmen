@@ -2,7 +2,7 @@ package contextA;
 
 import contextB.Responsible;
 
-@Responsible(author = "Yana")
+@Responsible(author = "Moritz")
 public class HighTemperaturePump extends HeatPump {
 
     public HighTemperaturePump(double price) {

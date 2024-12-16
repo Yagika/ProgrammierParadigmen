@@ -4,7 +4,7 @@ import contextB.PostCondition;
 import contextB.PreCondition;
 import contextB.Responsible;
 
-@Responsible(author = "Moritz")
+@Responsible(author = "Yana")
 public abstract class HeatPump {
     private double price;
 
