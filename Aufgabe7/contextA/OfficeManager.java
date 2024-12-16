@@ -1,6 +1,5 @@
 package contextA;
 
-import contextB.Invariant;
 import contextB.PreCondition;
 import contextB.PostCondition;
 import contextB.Responsible;

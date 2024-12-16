@@ -1,7 +1,5 @@
 package contextA;
 
-import contextB.PostCondition;
-import contextB.PreCondition;
 import contextB.Responsible;
 
 @Responsible(author = "Yana")
