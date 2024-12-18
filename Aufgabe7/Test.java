@@ -5,12 +5,12 @@ import contextB.ReflectionUtil;
  * Aufgabenaufteilung:
  * <p>
  * (mehrfaches) dynamisches Binden richtig verwendet, sinnvolle minimale Typhierarchie, möglichst geringe
- * Anzahl von Methoden und gute Wiederverwendung:
- * Annotationen und Reflexion richtig verwendet:
- * Lösung wie vorgeschrieben und sinnvoll getestet:
- * Geforderte Funktionalität vorhanden (so wie in der Aufgabenstellung beschrieben):
- * Zusicherungen richtig und sinnvoll eingesetzt:
- * Sichtbarkeit auf kleinstmögliche Bereiche beschränkt:
+ * Anzahl von Methoden und gute Wiederverwendung: Yana, Larissa
+ * Annotationen und Reflexion richtig verwendet: Moitz
+ * Lösung wie vorgeschrieben und sinnvoll getestet: Yana
+ * Geforderte Funktionalität vorhanden (so wie in der Aufgabenstellung beschrieben): Yana
+ * Zusicherungen richtig und sinnvoll eingesetzt: Moritz
+ * Sichtbarkeit auf kleinstmögliche Bereiche beschränkt: Larissa
  */
 
 public class Test {
