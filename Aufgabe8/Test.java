@@ -5,7 +5,7 @@ public class Test {
     //Achtung: hier wird die funktionale Programmierung verlassen!
 
     public static void main(String[] args) {
-        int n = 5;  // Anzahl der Würfel
+        int n = 1;  // Anzahl der Würfel
         int m = 3;  // Maximale Höhe der Würfel
         int k = 3;  // Anzahl der zurückzugebenden Lösungen
 

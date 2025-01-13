@@ -1,49 +1,54 @@
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Collectors;
-import java.awt.Point;
 
 public class Evaluation {
+    // Berechnet die thermische Bewertung eines Würfels
+    private static Function<Point, Function<Integer, Function<Map<Point, Integer>, Integer>>> calculateThermalScore =
+            position -> height -> solution -> {
+                return solution.keySet().stream()
+                        .filter(neighbor -> manhattanDistance(position, neighbor) <= 1)
+                        .mapToInt(neighbor -> {
+                            int neighborHeight = solution.get(neighbor);
+                            return Math.abs(neighborHeight - height) <= 1 ? 2 : 1;
+                        })
+                        .sum();
+            };
 
-    public static Function<Map<Point, Integer>, Integer> evaluateSolution = solution -> {
-        return evaluateThermalProperties(solution) + evaluateView(solution);
-    };
+    // Berechnet die Aussichtsbewertung eines Würfels
+    private static Function<Point, Function<Integer, Function<Map<Point, Integer>, Integer>>> calculateViewScore =
+            position -> height -> solution -> {
+                int baseViewScore = height * 3;
 
-    public static int evaluateThermalProperties(Map<Point, Integer> solution) {
-        return solution.entrySet().stream()
-                .mapToInt(entry -> calculateThermalScore(entry.getKey(), entry.getValue(), solution))
-                .sum();  // Summiert alle individuellen Scores der Würfel
-    }
+                int blockedViewScore = solution.keySet().stream()
+                        .filter(neighbor -> manhattanDistance(position, neighbor) <= 2)
+                        .mapToInt(neighbor -> {
+                            int neighborHeight = solution.get(neighbor);
+                            return neighborHeight > height ? (neighborHeight - height) * 2 : 0;
+                        })
+                        .sum();
 
-    public static int evaluateView(Map<Point, Integer> solution) {
-        return solution.entrySet().stream()
-                .mapToInt(entry -> calculateViewScore(entry.getKey(), entry.getValue(), solution))
-                .sum();  // Summiert alle individuellen Scores der Würfel
-    }
+                return Math.max(baseViewScore - blockedViewScore, 0);
+            };
 
-    private static int calculateThermalScore(Point position, int height, Map<Point, Integer> solution) {
-        //TODO: Bewertungsfunktion für thermische Eigenschaften
-        return solution.keySet().stream()
-                .filter(neighbor -> position.distance(neighbor) <= 1)
-                .mapToInt(neighbor -> {
-                    int neighborHeight = solution.get(neighbor);
-                    return Math.abs(neighborHeight - height) <= 1 ? 2 : 1;
-                })
-                .sum();
-    }
+    // Bewertet die Aussicht einer Lösung
+    public static Function<Map<Point, Integer>, Integer> evaluateView = solution ->
+            solution.entrySet().stream()
+                    .mapToInt(entry -> calculateViewScore.apply(entry.getKey()).apply(entry.getValue()).apply(solution))
+                    .sum();
 
-    private static int calculateViewScore(Point position, int height, Map<Point, Integer> solution) {
-        //TODO Bewertungsfunktion für View
-        int baseViewScore = height * 3;
+    // Bewertet die thermischen Eigenschaften einer Lösung
+    public static Function<Map<Point, Integer>, Integer> evaluateThermalProperties = solution ->
+            solution.entrySet().stream()
+                    .mapToInt(entry -> calculateThermalScore.apply(entry.getKey()).apply(entry.getValue()).apply(solution))
+                    .sum();
 
-        int blockedViewScore = solution.keySet().stream()
-                .filter(neighbor -> position.distance(neighbor) <= 2)
-                .mapToInt(neighbor -> {
-                    int neighborHeight = solution.get(neighbor);
-                    return neighborHeight > height ? (neighborHeight - height) * 2 : 0;
-                })
-                .sum();
+    // Hauptbewertungsfunktion, die beide Teilbewertungen summiert
+    public static Function<Map<Point, Integer>, Integer> evaluateSolution = solution ->
+            evaluateThermalProperties.apply(solution) + evaluateView.apply(solution);
 
-        return Math.max(baseViewScore - blockedViewScore, 0);
+
+    // Hilfsfunktion zur Berechnung der Manhattan-Distanz zwischen zwei Pointen
+    private static int manhattanDistance(Point p1, Point p2) {
+        return Math.abs(p1.x() - p2.x()) + Math.abs(p1.y() - p2.y());
     }
 }
