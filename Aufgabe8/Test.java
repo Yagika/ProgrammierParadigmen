@@ -1,0 +1,53 @@
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
+
+public class Test {
+    //Achtung: hier wird die funktionale Programmierung verlassen!
+
+    public static void main(String[] args) {
+        int n = 5;  // Anzahl der Würfel
+        int m = 3;  // Maximale Höhe der Würfel
+        int k = 3;  // Anzahl der zurückzugebenden Lösungen
+
+        List<Map<Point, Integer>> solutions = Algorithm.solve().apply(n).apply(m).apply(k);
+
+        printSolutions(solutions, n, m, k);
+    }
+
+
+    public static void printSolutions(List<Map<Point, Integer>> solutions, int n, int m, int k) {
+        solutions.forEach(solution -> {
+            // Bestimme die maximalen Koordinaten für die Ausgabe
+            int maxX = solution.keySet().stream().mapToInt(Point::x).max().orElse(0);
+            int maxY = solution.keySet().stream().mapToInt(Point::y).max().orElse(0);
+
+            // Erstelle ein Raster mit der maximalen Größe
+            String[][] grid = new String[maxY + 1][maxX + 1];
+
+            // Fülle das Raster mit Werten: "0" für leere Felder, andere Werte für Würfelhöhen
+            for (int y = 0; y <= maxY; y++) {
+                for (int x = 0; x <= maxX; x++) {
+                    Point point = new Point(x, y);
+                    grid[y][x] = solution.getOrDefault(point, 0) == 0 ? " " : getCubeSymbol(solution.get(point));
+                }
+            }
+
+            // Ausgabe der Landkarte
+            System.out.println("Für die Parameter n=" + n + ", m=" + m + ", k=" + k + " sind die folgenden Lösungen:");
+            solution.forEach((point, height) -> System.out.println("Position: " + point + ", Höhe: " + height));
+            System.out.println("Landkarte:");
+            Arrays.stream(grid).map(row -> String.join("", row)).forEach(System.out::println);
+            System.out.println("-----------");
+        });
+    }
+
+    private static String getCubeSymbol(int height) {
+        if (height <= 9) {
+            return String.valueOf(height);  // Ziffern für Höhen <= 9
+        } else {
+            return String.valueOf((char) ('A' + height - 10));  // Buchstaben für Höhen > 9
+        }
+    }
+}
