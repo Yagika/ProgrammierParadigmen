@@ -5,10 +5,10 @@ public class Algorithm {
 
     // Funktion, die den Algorithmus rekursiv ausführt und Lösungen generiert
     public static Function<Integer, Function<Integer, Function<Integer, List<Map<Point, Integer>>>>> solve() {
-        return n -> m -> k -> solveRecursive(n, m, k, new ArrayList<>());
+        return n -> m -> k -> solveRecursive(n, m, k);
     }
 
-    private static List<Map<Point, Integer>> solveRecursive(int n, int m, int k, List<Map<Point, Integer>> solutions) {
+    private static List<Map<Point, Integer>> solveRecursive(int n, int m, int k) {
         if (n == 1) {
             //TODO n = 1 auslagern in Supplier, dann ifThenElse verwenden
 
@@ -19,8 +19,16 @@ public class Algorithm {
         } else {
             //TODO analog zu n = 1 auslagern/ ifThenElse verwenden.
 
-            List<Map<Point, Integer>> previousSolutions = solveRecursive(n - 1, m, k, solutions);
             //TODO: hier ist eigentliche Berechnung von newSolutions!
+            //1. Berechne Lösungen für n-1
+            // 2. Für jede Lösung einen Würfel hinzufügen an einer legalen Position, je Position eine neue Lösung. (Problem: was ist legal?)
+               // Anzahl Lösungen sind: Summe (Anzahl legaler Positionen je Lösung aus Schritt "n-1 Lösung")
+            // 3. Bewerte die Lösungen
+            // 4. Entferne beliebige Lösungen (außer die beste), bis k Lösungen übrig sind.
+                // Zum Entfernen: Lösungen können so gewählt werden, dass besser bewertete Lösungen mit höherer
+                    // Wahrscheinlichkeit zurückgegeben werden als schlecht bewertete.
+                    // Zurückgegebenen Lösungen sollen unterschiedliche Bewertungen haben,
+            List<Map<Point, Integer>> previousSolutions = solveRecursive(n - 1, m, k);
             List<Map<Point, Integer>> newSolutions = new ArrayList<>();
 
             //TODO: for-Schleife durch Stream ersetzen
