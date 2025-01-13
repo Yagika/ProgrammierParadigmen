@@ -1,6 +1,4 @@
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 
 public class Test {
@@ -13,6 +11,7 @@ public class Test {
 
         List<Map<Point, Integer>> solutions = Algorithm.solve().apply(n).apply(m).apply(k);
 
+        //TODO Bewertung dazu mit ausgeben.
         printSolutions(solutions, n, m, k);
     }
 
@@ -23,20 +22,22 @@ public class Test {
             int maxX = solution.keySet().stream().mapToInt(Point::x).max().orElse(0);
             int maxY = solution.keySet().stream().mapToInt(Point::y).max().orElse(0);
 
+            int minX = solution.keySet().stream().mapToInt(Point::x).min().orElse(0);
+            int minY = solution.keySet().stream().mapToInt(Point::y).min().orElse(0);
+
             // Erstelle ein Raster mit der maximalen Größe
-            String[][] grid = new String[maxY + 1][maxX + 1];
+            String[][] grid = new String[maxY - minY + 1][maxX - minX + 1];
 
             // Fülle das Raster mit Werten: "0" für leere Felder, andere Werte für Würfelhöhen
-            for (int y = 0; y <= maxY; y++) {
-                for (int x = 0; x <= maxX; x++) {
+            for (int y = minY; y < maxY-minY; y++) {
+                for (int x = minX; x < maxX-minX; x++) {
                     Point point = new Point(x, y);
-                    grid[y][x] = solution.getOrDefault(point, 0) == 0 ? " " : getCubeSymbol(solution.get(point));
+                    grid[y-minY][x-minX] = solution.getOrDefault(point, 0) == 0 ? " " : getCubeSymbol(solution.get(point));
                 }
             }
 
             // Ausgabe der Landkarte
             System.out.println("Für die Parameter n=" + n + ", m=" + m + ", k=" + k + " sind die folgenden Lösungen:");
-            solution.forEach((point, height) -> System.out.println("Position: " + point + ", Höhe: " + height));
             System.out.println("Landkarte:");
             Arrays.stream(grid).map(row -> String.join("", row)).forEach(System.out::println);
             System.out.println("-----------");
