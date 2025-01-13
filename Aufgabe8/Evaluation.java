@@ -1,6 +1,7 @@
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.awt.Point;
 
 public class Evaluation {
 
@@ -22,11 +23,27 @@ public class Evaluation {
 
     private static int calculateThermalScore(Point position, int height, Map<Point, Integer> solution) {
         //TODO: Bewertungsfunktion für thermische Eigenschaften
-        return 1;
+        return solution.keySet().stream()
+                .filter(neighbor -> position.distance(neighbor) <= 1)
+                .mapToInt(neighbor -> {
+                    int neighborHeight = solution.get(neighbor);
+                    return Math.abs(neighborHeight - height) <= 1 ? 2 : 1;
+                })
+                .sum();
     }
 
     private static int calculateViewScore(Point position, int height, Map<Point, Integer> solution) {
         //TODO Bewertungsfunktion für View
-        return 1;
+        int baseViewScore = height * 3;
+
+        int blockedViewScore = solution.keySet().stream()
+                .filter(neighbor -> position.distance(neighbor) <= 2)
+                .mapToInt(neighbor -> {
+                    int neighborHeight = solution.get(neighbor);
+                    return neighborHeight > height ? (neighborHeight - height) * 2 : 0;
+                })
+                .sum();
+
+        return Math.max(baseViewScore - blockedViewScore, 0);
     }
 }
