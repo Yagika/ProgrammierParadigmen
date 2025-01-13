@@ -1,92 +1,108 @@
 import java.util.*;
 import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class Algorithm {
 
     // Funktion, die den Algorithmus rekursiv ausführt und Lösungen generiert
     public static Function<Integer, Function<Integer, Function<Integer, List<Map<Point, Integer>>>>> solve() {
-        return n -> m -> k -> solveRecursive(n, m, k);
+        return n -> m -> k -> solveRecursive().apply(n).apply(m).apply(k);
     }
 
-    private static List<Map<Point, Integer>> solveRecursive(int n, int m, int k) {
-        if (n == 1) {
-            //TODO n = 1 auslagern in Supplier, dann ifThenElse verwenden
+    private static Function<Integer, Function<Integer, Function<Integer, List<Map<Point, Integer>>>>> solveRecursive(/*int n, int m, int k*/) {
+        return n -> m -> k -> {
+            LazyBool isBaseCase = () -> n == 1 ? LazyBool.TRUE.get() : LazyBool.FALSE.get();
 
-            // Basisfall: Wenn nur 1 Würfel übrig ist, gebe eine Lösung zurück
-            Map<Point, Integer> firstSolution = new HashMap<>();
-            firstSolution.put(new Point(0, 0), 1); // Platzierung des ersten Würfels
-            return Collections.singletonList(firstSolution);
-        } else {
-            //TODO analog zu n = 1 auslagern/ ifThenElse verwenden.
+            return isBaseCase.ifThenElse(
+                () -> {
+                    // Basisfall: Wenn nur 1 Würfel übrig ist, gebe eine Lösung zurück
+                    Map<Point, Integer> firstSolution = new HashMap<>();
+                    firstSolution.put(new Point(0, 0), 1); // Platzierung des ersten Würfels
+                    return Collections.singletonList(firstSolution);
+                },
+                    () -> {
 
-            //TODO: hier ist eigentliche Berechnung von newSolutions!
-            //1. Berechne Lösungen für n-1
-            // 2. Für jede Lösung einen Würfel hinzufügen an einer legalen Position, je Position eine neue Lösung. (Problem: was ist legal?)
-               // Anzahl Lösungen sind: Summe (Anzahl legaler Positionen je Lösung aus Schritt "n-1 Lösung")
-            // 3. Bewerte die Lösungen
-            // 4. Entferne beliebige Lösungen (außer die beste), bis k Lösungen übrig sind.
-                // Zum Entfernen: Lösungen können so gewählt werden, dass besser bewertete Lösungen mit höherer
-                    // Wahrscheinlichkeit zurückgegeben werden als schlecht bewertete.
-                    // Zurückgegebenen Lösungen sollen unterschiedliche Bewertungen haben,
-            List<Map<Point, Integer>> previousSolutions = solveRecursive(n - 1, m, k);
-            List<Map<Point, Integer>> newSolutions = new ArrayList<>();
-
-            //TODO: for-Schleife durch Stream ersetzen
-            for (Map<Point, Integer> solution : previousSolutions) {
-                for (Point position : getValidPositions(solution, m)) {
-                    // Lazy Evaluation prüfen
-                    checkValidPosition(solution, position).ifThenElse(
-                            () -> {
-                                //TODO ist das wirklich funktional?
-                                Map<Point, Integer> newSolution = new HashMap<>(solution);
-                                newSolution.put(position, getNewHeight(solution, position));
-                                newSolutions.add(newSolution);
-                                return null;
-                            },
-                            () -> null
-                    );
-                    /*TODO remove old code
-                    isValid.ifThenElse(
-                            () -> {
-                                Map<Point, Integer> newSolution = new HashMap<>(solution);
-                                newSolution.put(position, getNewHeight(solution, position));
-                                newSolutions.add(newSolution);
-                                return null;
-                            },
-                            () -> null // Keine Aktion, wenn die Position ungültig ist
-                    );*/
-                }
-            }
-
-            // Bewerte die neuen Lösungen und wähle die besten k aus
-            //TODO evaluateAndSelectBest geht sicher auch funktional!
-            return evaluateAndSelectBest(newSolutions, k);
-        }
+                        return solveRecursive().apply(n - 1).apply(m).apply(k).stream()
+                                // Zuerst: Berechne Lösungen für n-1
+                                // dann für jede Lösung die möglichen Positionen für den nächsten Würfel berechnen
+                                // anschließend die Lösungen bewerten und die k Lösungen zurückgeben, darunter auch die beste
+                                .flatMap(solution -> getValidPositions(m).apply(solution).stream())
+                                .distinct().sorted((sol1, sol2) -> evaluateSolution.apply(sol2).compareTo(evaluateSolution.apply(sol1))).limit(k)
+                                .collect(Collectors.toList());
+                    }
+            ).get();
+        };
     }
 
-    private static List<Point> getValidPositions(Map<Point, Integer> solution, int maxHeight) {
-        List<Point> validPositions = new ArrayList<>();
-        // Hier könnte eine Funktion kommen, die prüft, ob die benachbarten Positionen gültig sind
-        return validPositions;
+    private static Function<Map<Point,Integer>,List<Map<Point,Integer>>> getValidPositions(int m) {
+        return solution -> {
+            //an jeder Stelle der Map einen Würfel aufsetzen oder an angrenzenden Stellen einen Würfel hinzufügen
+            return solution.entrySet().stream()
+                    .flatMap(entry -> {
+                        Point position = entry.getKey();
+                        return Stream.of(
+                                        new Point(position.x(), position.y()), // current position
+                                        new Point(position.x() + 1, position.y()), // right
+                                        new Point(position.x() - 1, position.y()), // left
+                                        new Point(position.x(), position.y() + 1), // up
+                                        new Point(position.x(), position.y() - 1)  // down
+                                )
+                                .map(p -> {
+                                    Map<Point, Integer> newSolution = new HashMap<>(solution);
+                                    newSolution.put(p, entry.getValue() + 1);
+                                    return newSolution;
+                                })
+                                .filter(p -> checkValidSolution(solution, m).equals(LazyBool.TRUE));
+                    })
+                    .filter(position -> checkValidSolution(solution, m).equals(LazyBool.TRUE)).distinct().collect(Collectors.toList());
+        };
     }
 
-    private static int getNewHeight(Map<Point, Integer> solution, Point position) {
-        //TODO: was macht das, und wofür ist es gut?
-        return 1; // Beispielwert
+    public static Function<Map<Point, Integer>, Integer> evaluateSolution = solution -> {
+        // Deine Bewertungslogik hier
+        return solution.entrySet().stream()
+                .mapToInt(Map.Entry::getValue) // Beispiel: nur die Höhe summieren
+                .sum();
+    };
+
+    public static LazyBool checkValidSolution(Map<Point, Integer> solution, int m) {
+        //Vorgehen: für jede Position muss auf jeder "Höhe" geprüft werden, ob alle Würfel darin gültig platziert sind
+        // Eine Lösung ist an einer Position ist gültig, wenn die a) die Würfelhöhe <= m ist und
+        // b) der Würfel nicht von vier Würfeln umgeben sind, die mindestens so hoch sind wie er selbst
+        return () -> solution.entrySet().stream()
+                .map(entry -> {
+                    Point position = entry.getKey();
+                    int height = entry.getValue();
+                    LazyBool heightCheck = () -> height <= m ? LazyBool.TRUE.get() : LazyBool.FALSE.get();
+                    return heightCheck.and(checkSurroundingWuerfel(solution, position, height));
+                })
+                .reduce(LazyBool::and)
+                .orElse(LazyBool.TRUE)
+                .get();
     }
 
-    private static List<Map<Point, Integer>> evaluateAndSelectBest(List<Map<Point, Integer>> solutions, int k) {
-        solutions.sort(Comparator.comparingInt(Algorithm::evaluateSolution).reversed());
-        return solutions.stream().limit(k).toList();
-    }
 
-    private static int evaluateSolution(Map<Point, Integer> solution) {
-        // Berechne die Bewertung der Lösung basierend auf den thermischen und Sicht-Bewertungen
-        return 0; // Beispielwert
-    }
+    public static LazyBool checkSurroundingWuerfel(Map<Point, Integer> solution, Point position, int height) {
+        return () -> {
+            // Create pairs of directional offsets using streams
+            record DirectionOffset(int dx, int dy) {}
 
-    public static LazyBool checkValidPosition(Map<Point, Integer> solution, Point position) {
-        // Hier wird nur dann geprüft, ob die Position gültig ist, wenn es nötig ist
-        return LazyBool.TRUE; // Beispielwert, könnte komplexere Logik enthalten
+            return Stream.of(
+                    new DirectionOffset(1, 0),   // right
+                    new DirectionOffset(-1, 0),  // left
+                    new DirectionOffset(0, 1),   // up
+                    new DirectionOffset(0, -1)   // down
+            )
+                    .map(dir -> new Point(position.x() + dir.dx(), position.y() + dir.dy()))
+                    .map(neighborPos -> Optional.ofNullable(solution.get(neighborPos)))
+                    .map(neighborHeight -> neighborHeight.map(h -> h >= height)
+                            .orElse(false)
+                            ? LazyBool.FALSE
+                            : LazyBool.TRUE)
+                    .reduce((lazy1, lazy2) -> lazy1.and(lazy2))
+                    .orElse(LazyBool.TRUE)
+                    .get();
+        };
     }
 }
