@@ -40,6 +40,14 @@ public class Test {
             System.out.println("Für die Parameter n=" + n + ", m=" + m + ", k=" + k + " sind die folgenden Lösungen:");
             System.out.println("Landkarte:");
             Arrays.stream(grid).map(row -> String.join("", row)).forEach(System.out::println);
+//            int thermalScore = Evaluation.evaluateThermalProperties(solution);
+//            int viewScore = Evaluation.evaluateView(solution);
+//            int totalScore = thermalScore + viewScore;
+//
+//            System.out.println("Thermal Score: " + thermalScore);
+//            System.out.println("View Score: " + viewScore);
+//            System.out.println("Gesamtbewertung: " + totalScore);
+
             System.out.println("-----------");
         });
     }
